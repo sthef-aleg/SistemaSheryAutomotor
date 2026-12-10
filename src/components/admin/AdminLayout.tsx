@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   LayoutDashboard,
   Car,
@@ -9,70 +9,63 @@ import {
   Percent,
   Compass,
   BarChart3,
-  ShieldAlert,
   Sliders,
   ExternalLink,
   LogOut,
-  RefreshCw,
-  Sparkles
+  Menu,
+  X,
+  KeyRound
 } from 'lucide-react';
-import { UserRole } from '../../types';
+import { UserProfile } from '../../types';
+import { ROLE_LABELS, can } from '../../services/permissions';
 
 interface AdminLayoutProps {
   currentModule: string;
   onSelectModule: (module: string) => void;
-  currentRole: UserRole;
-  onChangeRole: (role: UserRole) => void;
-  onReturnToWeb: () => void;
-  onSeedData: () => void;
-  isSeeding: boolean;
+  profile: UserProfile;
+  onLogout: () => void;
   children: React.ReactNode;
 }
 
 export const AdminLayout: React.FC<AdminLayoutProps> = ({
   currentModule,
   onSelectModule,
-  currentRole,
-  onChangeRole,
-  onReturnToWeb,
-  onSeedData,
-  isSeeding,
+  profile,
+  onLogout,
   children
 }) => {
-  // Role permission filters
-  const canSeeFinances = currentRole === 'SUPERADMIN' || currentRole === 'GERENTE';
-  const canSeeCommissions = currentRole !== 'MARKETING';
-  const canSeeInventory = true;
-  const canSeeCRM = currentRole !== 'MARKETING';
-  const canSeeImports = currentRole !== 'MARKETING';
-  const canSeeSettings = currentRole === 'SUPERADMIN' || currentRole === 'GERENTE';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const role = profile.role;
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, visible: true },
-    { id: 'inventario', label: 'Inventario', icon: Car, visible: canSeeInventory },
-    { id: 'importaciones', label: 'Importación 13 Etapas', icon: Compass, visible: canSeeImports },
-    { id: 'crm', label: 'Clientes & CRM', icon: Users, visible: canSeeCRM },
-    { id: 'vendedores', label: 'Vendedores', icon: UserCheck, visible: canSeeCommissions },
-    { id: 'reservas', label: 'Reservas', icon: CalendarCheck, visible: canSeeCRM },
-    { id: 'ventas', label: 'Ventas Realizadas', icon: ShoppingBag, visible: canSeeCRM },
-    { id: 'comisiones', label: 'Comisiones %', icon: Percent, visible: canSeeCommissions },
-    { id: 'finanzas', label: 'Finanzas & Reportes', icon: BarChart3, visible: canSeeFinances },
-    { id: 'configuracion', label: 'Auditoría & Ajustes', icon: Sliders, visible: canSeeSettings }
+    { id: 'inventario', label: 'Inventario', icon: Car, visible: can(role, 'inventario') },
+    { id: 'importaciones', label: 'Importación 13 Etapas', icon: Compass, visible: can(role, 'importaciones') },
+    { id: 'crm', label: 'Clientes & CRM', icon: Users, visible: can(role, 'crm') },
+    { id: 'vendedores', label: 'Vendedores', icon: UserCheck, visible: can(role, 'vendedores') },
+    { id: 'reservas', label: 'Reservas', icon: CalendarCheck, visible: can(role, 'reservas') },
+    { id: 'ventas', label: 'Ventas Realizadas', icon: ShoppingBag, visible: can(role, 'ventas') },
+    { id: 'comisiones', label: 'Comisiones %', icon: Percent, visible: can(role, 'comisiones') },
+    { id: 'finanzas', label: 'Finanzas & Reportes', icon: BarChart3, visible: can(role, 'finanzas') },
+    { id: 'usuarios', label: 'Usuarios & Accesos', icon: KeyRound, visible: can(role, 'usuarios') },
+    { id: 'configuracion', label: 'Auditoría & Ajustes', icon: Sliders, visible: can(role, 'configuracion') }
   ];
+
+  const selectModule = (id: string) => {
+    onSelectModule(id);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <div className="min-h-screen bg-[#07090E] text-white flex flex-col lg:flex-row font-sans">
-      {/* Sidebar Left */}
-      <aside className="w-full lg:w-72 bg-[#0C111A] border-r border-neutral-800/80 flex flex-col justify-between shrink-0">
+      {/* Sidebar */}
+      <aside className="w-full lg:w-72 lg:min-h-screen bg-[#0C111A] border-b lg:border-b-0 lg:border-r border-neutral-800/80 flex flex-col justify-between shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-40">
         <div>
-          {/* Brand header */}
-          <div className="p-5 border-b border-neutral-800 flex items-center justify-between">
+          {/* Marca */}
+          <div className="p-4 lg:p-5 border-b border-neutral-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img
-                src="/public/assets/aistudio/image_c96a00bb.png"
-                alt="Shery Logo"
-                className="w-10 h-10 object-contain"
-              />
+              <img src="/logo.svg" alt="Shery Automotores" className="w-10 h-10 object-contain" />
               <div>
                 <h1 className="font-extrabold text-sm text-white tracking-wider uppercase leading-none">
                   Shery Automotores
@@ -82,122 +75,80 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 </span>
               </div>
             </div>
-
             <button
-              onClick={onReturnToWeb}
-              title="Volver a la web pública"
-              className="lg:hidden text-neutral-400 hover:text-white p-1.5 rounded-lg bg-neutral-800"
+              onClick={() => setMenuOpen(o => !o)}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              className="lg:hidden text-neutral-300 hover:text-white p-2 rounded-lg bg-neutral-800"
             >
-              <ExternalLink size={16} />
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
 
-          {/* Role Simulator Switcher */}
-          <div className="p-4 bg-[#111723] border-b border-neutral-800/80">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                Rol Activo (Simulador):
+          <div className={`${menuOpen ? 'block' : 'hidden'} lg:block`}>
+            {/* Usuario conectado */}
+            <div className="p-4 bg-[#111723] border-b border-neutral-800/80">
+              <p className="text-sm font-bold text-white truncate">{profile.displayName || profile.email}</p>
+              <p className="text-[11px] text-neutral-400 truncate">{profile.email}</p>
+              <span className="inline-block mt-2 text-[10px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                {ROLE_LABELS[role]}
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
-            <select
-              value={currentRole}
-              onChange={e => onChangeRole(e.target.value as UserRole)}
-              className="w-full bg-[#182233] text-amber-400 text-xs font-bold py-2 px-2.5 rounded-lg border border-neutral-700/80 focus:outline-none cursor-pointer"
-            >
-              <option value="SUPERADMIN">1. Superadministrador (Total)</option>
-              <option value="GERENTE">2. Dueño / Gerente (Supervisión)</option>
-              <option value="ADMINISTRADOR">3. Administrador (Operativo)</option>
-              <option value="VENDEDOR">4. Vendedor (Comercial)</option>
-              <option value="MARKETING">5. Marketing (Catálogo & Fotos)</option>
-            </select>
-            <p className="text-[10px] text-neutral-400 mt-1 italic">
-              {currentRole === 'VENDEDOR' && 'Restricción activa: No accede a costos internos ni márgenes confidenciales.'}
-              {currentRole === 'MARKETING' && 'Restricción activa: Solo gestión de fotos y publicación en catálogo.'}
-              {(currentRole === 'SUPERADMIN' || currentRole === 'GERENTE') && 'Acceso total a finanzas, costos reales y auditoría.'}
-              {currentRole === 'ADMINISTRADOR' && 'Gestión completa de stock, CRM, reservas y ventas.'}
-            </p>
+
+            {/* Navegación */}
+            <nav className="p-3 space-y-1">
+              {menuItems.filter(m => m.visible).map(item => {
+                const Icon = item.icon;
+                const isActive = currentModule === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => selectModule(item.id)}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-amber-400 text-black shadow-md'
+                        : 'text-neutral-400 hover:text-white hover:bg-neutral-800/60'
+                    }`}
+                  >
+                    <Icon size={17} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="p-4 border-t border-neutral-800 space-y-2">
+              <a
+                href="/"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full flex items-center justify-center gap-2 border border-neutral-700 hover:border-neutral-500 bg-neutral-800/40 hover:bg-neutral-800 text-neutral-300 hover:text-white text-xs font-semibold py-2 px-3 rounded-xl transition-all"
+              >
+                <ExternalLink size={14} />
+                <span>Ver Web Pública</span>
+              </a>
+              <button
+                onClick={onLogout}
+                className="w-full flex items-center justify-center gap-2 border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-300 text-xs font-bold py-2 px-3 rounded-xl transition-all cursor-pointer"
+              >
+                <LogOut size={14} />
+                <span>Cerrar sesión</span>
+              </button>
+            </div>
           </div>
-
-          {/* Navigation Items */}
-          <nav className="p-3 space-y-1">
-            {menuItems.filter(m => m.visible).map(item => {
-              const Icon = item.icon;
-              const isActive = currentModule === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => onSelectModule(item.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                    isActive
-                      ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md shadow-amber-500/20 font-bold'
-                      : 'text-neutral-300 hover:text-white hover:bg-neutral-800/60'
-                  }`}
-                >
-                  <Icon size={16} className={isActive ? 'text-black' : 'text-neutral-400'} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Sidebar Footer */}
-        <div className="p-4 border-t border-neutral-800 space-y-2">
-          {/* Seed Demo Data Button */}
-          <button
-            onClick={onSeedData}
-            disabled={isSeeding}
-            className="w-full flex items-center justify-center gap-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 text-xs font-bold py-2 px-3 rounded-xl transition-all cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw size={14} className={isSeeding ? 'animate-spin' : ''} />
-            <span>{isSeeding ? 'Sembrando datos...' : 'Sembrar Datos Demo'}</span>
-          </button>
-
-          {/* Return to Public Web */}
-          <button
-            onClick={onReturnToWeb}
-            className="w-full flex items-center justify-center gap-2 border border-neutral-700 hover:border-neutral-500 bg-neutral-800/40 hover:bg-neutral-800 text-neutral-300 hover:text-white text-xs font-semibold py-2 px-3 rounded-xl transition-all cursor-pointer"
-          >
-            <ExternalLink size={14} />
-            <span>Ver Web Pública</span>
-          </button>
         </div>
       </aside>
 
-      {/* Main Content Area */}
+      {/* Contenido */}
       <div className="flex-1 flex flex-col min-h-screen overflow-x-hidden">
-        {/* Top Navbar */}
-        <header className="bg-[#0C111A]/80 backdrop-blur-md border-b border-neutral-800/80 px-6 py-3.5 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
-            <h2 className="text-base font-extrabold text-white capitalize">
-              {menuItems.find(m => m.id === currentModule)?.label || currentModule}
-            </h2>
-            <span className="text-[11px] text-neutral-400 hidden sm:inline">
-              · Shery Automotores Sistema Central
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 bg-[#121824] border border-neutral-700/80 px-3 py-1.5 rounded-full text-xs">
-              <span className="text-neutral-400">Usuario:</span>
-              <span className="font-bold text-amber-400">{currentRole}</span>
-            </div>
-
-            <button
-              onClick={onReturnToWeb}
-              className="text-xs bg-amber-400 text-black font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-amber-300 transition-colors shadow-sm"
-            >
-              <ExternalLink size={13} />
-              <span>Web Pública</span>
-            </button>
-          </div>
+        <header className="bg-[#0C111A]/80 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30">
+          <h2 className="text-base font-extrabold text-white">
+            {menuItems.find(m => m.id === currentModule)?.label || currentModule}
+          </h2>
+          <span className="hidden sm:inline text-xs text-neutral-400">
+            {ROLE_LABELS[role]}
+          </span>
         </header>
-
-        {/* Dynamic Module Content View */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#07090E]">
-          {children}
-        </main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#07090E]">{children}</main>
       </div>
     </div>
   );

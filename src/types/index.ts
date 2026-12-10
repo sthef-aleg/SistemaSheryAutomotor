@@ -219,4 +219,6 @@ export interface UserProfile {
   displayName: string;
   role: UserRole;
   sellerId?: string;
+  active: boolean;
+  createdAt?: string;
 }

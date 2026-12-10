@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-3 text-left group focus:outline-none"
         >
           <img
-            src="/public/assets/aistudio/image_c96a00bb.png"
+            src="/logo.svg"
             alt="Shery Automotores Logo"
             className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform group-hover:scale-105"
           />

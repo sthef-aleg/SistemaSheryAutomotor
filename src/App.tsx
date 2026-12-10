@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'firebase/auth';
-import { auth, db } from './firebase';
-import { collection, onSnapshot } from 'firebase/firestore';
+import { db } from './firebase';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
 
 // Types
 import {
@@ -13,7 +12,8 @@ import {
   Commission,
   ImportRequest,
   CompanyConfig,
-  UserRole
+  UserRole,
+  UserProfile
 } from './types';
 
 // Data & Services
@@ -26,13 +26,12 @@ import {
   getCommissions,
   getImportRequests,
   getCompanyConfig,
-  seedDemoData
+  getPublicVehicles
 } from './services/db';
+import { can } from './services/permissions';
+import { UsersModule } from './components/admin/UsersModule';
 
-import {
-  initialVehicles,
-  initialCompanyConfig
-} from './data/mockData';
+import { initialCompanyConfig } from './data/mockData';
 
 // Public Components
 import { Navbar } from './components/public/Navbar';
@@ -72,21 +71,21 @@ import {
   X
 } from 'lucide-react';
 
-export default function App() {
-  // Navigation & View Mode: Default to true so user immediately sees the system module
-  const [isAdminMode, setIsAdminMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.hash === '#web') return false;
-      if (window.location.hash === '#admin') return true;
-    }
-    return true; // Show the system module as requested
-  });
+interface AppProps {
+  mode: 'public' | 'admin';
+  profile?: UserProfile;
+  onLogout?: () => void;
+}
+
+export default function App({ mode, profile, onLogout }: AppProps) {
+  const isAdminMode = mode === 'admin';
+  const goToAdmin = () => window.open('/admin', '_blank');
   const [adminModule, setAdminModule] = useState('dashboard');
-  const [currentRole, setCurrentRole] = useState<UserRole>('SUPERADMIN');
+  const currentRole: UserRole = profile?.role ?? 'VENDEDOR';
   const [activePublicSection, setActivePublicSection] = useState('inicio');
 
   // Application Data States
-  const [vehicles, setVehicles] = useState<Vehicle[]>(initialVehicles);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
   const [sellers, setSellers] = useState<Seller[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -98,7 +97,6 @@ export default function App() {
   // UI Interactive States
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [isSeeding, setIsSeeding] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   // Filters State
@@ -119,6 +117,13 @@ export default function App() {
   // Load all data on mount
   const refreshAllData = async () => {
     try {
+      if (!isAdminMode) {
+        // La web pública solo lee el catálogo publicado y los datos de contacto.
+        const [vList, cfg] = await Promise.all([getPublicVehicles(), getCompanyConfig()]);
+        setVehicles(vList);
+        if (cfg) setConfig(cfg);
+        return;
+      }
       const [vList, cList, sList, rList, slList, comList, impList, cfg] = await Promise.all([
         getVehicles(),
         getClients(),
@@ -130,13 +135,13 @@ export default function App() {
         getCompanyConfig()
       ]);
 
-      if (vList && vList.length > 0) setVehicles(vList);
-      if (cList) setClients(cList);
-      if (sList) setSellers(sList);
-      if (rList) setReservations(rList);
-      if (slList) setSales(slList);
-      if (comList) setCommissions(comList);
-      if (impList) setImportRequests(impList);
+      setVehicles(vList);
+      setClients(cList);
+      setSellers(sList);
+      setReservations(rList);
+      setSales(slList);
+      setCommissions(comList);
+      setImportRequests(impList);
       if (cfg) setConfig(cfg);
     } catch (err) {
       console.warn('Data load error:', err);
@@ -147,47 +152,18 @@ export default function App() {
 
   useEffect(() => {
     refreshAllData();
+    if (isAdminMode) return;
 
-    // Check if initial seeding is needed
-    getVehicles().then(v => {
-      if (!v || v.length <= 3) {
-        seedDemoData().then(() => refreshAllData());
-      }
-    });
-
-    // Optional Firestore live listener for inventory with error handler
-    try {
-      const unsubscribe = onSnapshot(
-        collection(db, 'inventory'),
-        snapshot => {
-          if (!snapshot.empty) {
-            const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Vehicle));
-            setVehicles(list);
-          }
-        },
-        error => {
-          // Gracefully continue with cached or initial data if offline
-          console.warn('Firestore live listener notice (operating with local cache):', error.message);
-        }
-      );
-      return () => unsubscribe();
-    } catch (e) {
-      console.warn('Live listener not available, operating in cache mode', e);
-    }
+    // Catálogo público en vivo: los cambios del inventario aparecen sin recargar.
+    const unsubscribe = onSnapshot(
+      query(collection(db, 'inventory'), where('published', '==', true)),
+      snapshot => {
+        setVehicles(snapshot.docs.map(d => ({ id: d.id, buyPriceGs: 0, expensesGs: 0, ...d.data() } as Vehicle)));
+      },
+      error => console.warn('Catálogo en vivo no disponible:', error.message)
+    );
+    return () => unsubscribe();
   }, []);
-
-  // Handle Seeding Action
-  const handleSeedAction = async () => {
-    setIsSeeding(true);
-    try {
-      await seedDemoData();
-      await refreshAllData();
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsSeeding(false);
-    }
-  };
 
   // Public Catalog Filtered & Sorted List
   // Rules (§3.2): Only show published vehicles with status 'disponible' in public stock
@@ -254,36 +230,11 @@ export default function App() {
   if (isAdminMode) {
     return (
       <div className="min-h-screen bg-[#07090E] text-white flex flex-col font-sans">
-        {/* Global Platform Mode Switcher */}
-        <div className="bg-[#05070B] border-b border-amber-500/25 px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-50">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-neutral-400 font-semibold">Plataforma Conectada:</span>
-            <span className="text-amber-400 font-mono font-bold">
-              💼 Sistema de Gestión Administrativo & Comercial (Firebase Firestore)
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsAdminMode(false)}
-              className="px-3 py-1 rounded-full font-bold transition-all text-xs flex items-center gap-1.5 cursor-pointer bg-[#121824] text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500"
-            >
-              <span>🌐 Cambiar a Web Pública</span>
-            </button>
-            <span className="bg-amber-400 text-black px-3 py-1 rounded-full font-extrabold text-xs shadow-sm">
-              ✓ Panel Administrativo Activo
-            </span>
-          </div>
-        </div>
-
         <AdminLayout
           currentModule={adminModule}
           onSelectModule={setAdminModule}
-          currentRole={currentRole}
-          onChangeRole={setCurrentRole}
-          onReturnToWeb={() => setIsAdminMode(false)}
-          onSeedData={handleSeedAction}
-          isSeeding={isSeeding}
+          profile={profile!}
+          onLogout={onLogout ?? (() => {})}
         >
           {adminModule === 'dashboard' && (
             <DashboardModule
@@ -373,6 +324,10 @@ export default function App() {
             />
           )}
 
+          {adminModule === 'usuarios' && can(currentRole, 'usuarios') && (
+            <UsersModule currentUser={profile!} sellers={sellers} />
+          )}
+
           {adminModule === 'configuracion' && (
             <AuditSettingsModule
               config={config}
@@ -390,33 +345,11 @@ export default function App() {
      ========================================================================= */
   return (
     <div className="min-h-screen bg-[#070A0F] text-white font-sans selection:bg-amber-400 selection:text-black">
-      {/* Global Platform Mode Switcher */}
-      <div className="bg-[#05070B] border-b border-neutral-800 px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-50">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-          <span className="text-neutral-400 font-semibold">Plataforma Conectada:</span>
-          <span className="text-white font-mono font-bold">
-            🌐 Página Web Oficial Shery Automotores (Catálogo Público)
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="bg-blue-600 text-white px-3 py-1 rounded-full font-bold text-xs shadow-sm">
-            ✓ Web Pública Activa
-          </span>
-          <button
-            onClick={() => setIsAdminMode(true)}
-            className="px-3 py-1 rounded-full font-bold transition-all text-xs flex items-center gap-1.5 cursor-pointer bg-[#121824] hover:bg-[#1A2335] text-amber-400 hover:text-amber-300 border border-amber-500/30"
-          >
-            <span>💼 Cambiar al Sistema Administrativo</span>
-          </button>
-        </div>
-      </div>
-
       {/* 1. Header & Navigation */}
       <Navbar
         activeSection={activePublicSection}
         onNavigate={handleScrollTo}
-        onOpenAdmin={() => setIsAdminMode(true)}
+        onOpenAdmin={goToAdmin}
         onOpenContactModal={() => setIsContactModalOpen(true)}
         whatsappNumber={config.whatsapp}
       />
@@ -585,7 +518,7 @@ export default function App() {
       <Footer
         config={config}
         onNavigate={handleScrollTo}
-        onOpenAdmin={() => setIsAdminMode(true)}
+        onOpenAdmin={goToAdmin}
       />
 
       {/* 10. Floating WhatsApp Button */}

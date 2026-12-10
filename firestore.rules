@@ -1,35 +1,131 @@
 rules_version = '2';
+
+// Reglas de Shery Automotores. Deben coincidir con src/services/permissions.ts:
+// la interfaz oculta lo que un rol no ve; estas reglas lo impiden de verdad.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+    function signedIn() { return request.auth != null; }
+    function profilePath() { return /databases/$(database)/documents/usuarios/$(request.auth.uid); }
+    function profile() { return get(profilePath()).data; }
+    function isStaff() { return signedIn() && exists(profilePath()) && profile().active == true; }
+    function hasRole(roles) { return isStaff() && profile().role in roles; }
+
+    function managers()   { return ['SUPERADMIN', 'GERENTE']; }
+    function operations() { return ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR']; }
+    function commercial() { return ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR']; }
+    function catalog()    { return ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'MARKETING']; }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function shortText(v, max) { return v is string && v.size() <= max; }
+
+    // Todo lo no listado abajo queda cerrado.
     match /{document=**} {
       allow read, write: if false;
     }
+
+    // ---------- Arranque del sistema ----------
+    // Solo indica si ya existe el primer superadmin; no tiene datos sensibles.
+    match /sistema/estado {
+      allow read: if true;
+      allow create: if signedIn()
+        && getAfter(profilePath()).data.role == 'SUPERADMIN'
+        && request.resource.data.inicializado == true;
+    }
+
+    // ---------- Usuarios del personal ----------
+    match /usuarios/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || hasRole(['SUPERADMIN']);
+      // Alta normal: la hace el superadmin desde el módulo Usuarios.
+      allow create: if hasRole(['SUPERADMIN'])
+        // Primer arranque: el primer usuario se crea a sí mismo como superadmin,
+        // solo mientras el sistema no está inicializado y en la misma operación.
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == 'SUPERADMIN'
+            && request.resource.data.active == true
+            && !exists(/databases/$(database)/documents/sistema/estado)
+            && getAfter(/databases/$(database)/documents/sistema/estado).data.inicializado == true);
+      allow update: if hasRole(['SUPERADMIN']) && request.auth.uid != uid
+        || (hasRole(['SUPERADMIN']) && request.auth.uid == uid && changedOnly(['displayName']));
+      allow delete: if false;
+    }
+
+    // ---------- Inventario (datos públicos del vehículo) ----------
     match /inventory/{id} {
-      allow read, write: if true;
+      allow read: if resource.data.published == true || isStaff();
+      allow create, delete: if hasRole(operations());
+      allow update: if hasRole(operations())
+        // Marketing: fotos, textos y publicación; no precio ni estado.
+        || (hasRole(['MARKETING']) && changedOnly(['images', 'description', 'features', 'published', 'updatedAt', 'updatedBy']))
+        // Vendedor: solo el estado (reservar / vender).
+        || (hasRole(['VENDEDOR']) && changedOnly(['status', 'updatedAt', 'updatedBy']));
     }
+
+    // ---------- Costos confidenciales del vehículo ----------
+    match /inventory_costos/{id} {
+      allow read, write: if hasRole(operations());
+    }
+
+    // ---------- Clientes / CRM ----------
     match /clientes/{id} {
-      allow read, write: if true;
+      allow read, update: if hasRole(commercial());
+      allow delete: if hasRole(operations());
+      allow create: if hasRole(commercial())
+        // Formularios de la web pública: solo altas nuevas de origen Web.
+        || (request.resource.data.origin == 'Web'
+            && request.resource.data.status in ['Nuevo', 'Interesado', 'Reservado']
+            && shortText(request.resource.data.name, 120)
+            && shortText(request.resource.data.phone, 40)
+            && shortText(request.resource.data.email, 120)
+            && request.resource.data.notes.size() <= 1
+            && request.resource.data.assignedSellerId == '');
     }
+
+    // ---------- Solicitudes de importación ----------
+    match /solicitudes_importacion/{id} {
+      allow read, update: if hasRole(commercial());
+      allow delete: if hasRole(operations());
+      allow create: if hasRole(commercial())
+        || (request.resource.data.stage == 1
+            && request.resource.data.status == 'Activa'
+            && shortText(request.resource.data.clientName, 120)
+            && shortText(request.resource.data.clientPhone, 40)
+            && shortText(request.resource.data.comments, 2000));
+    }
+
+    // ---------- Comercial ----------
     match /vendedores/{id} {
-      allow read, write: if true;
+      allow read: if hasRole(commercial());
+      allow write: if hasRole(operations());
     }
     match /reservas/{id} {
-      allow read, write: if true;
+      allow read, create, update: if hasRole(commercial());
+      allow delete: if hasRole(operations());
     }
     match /ventas/{id} {
-      allow read, write: if true;
+      allow read, create: if hasRole(commercial());
+      allow update, delete: if hasRole(operations());
     }
     match /comisiones/{id} {
-      allow read, write: if true;
+      allow read, create: if hasRole(commercial());
+      // Marcar comisiones como pagadas: solo dirección.
+      allow update, delete: if hasRole(managers());
     }
-    match /solicitudes_importacion/{id} {
-      allow read, write: if true;
-    }
+
+    // ---------- Auditoría (solo se agrega, nunca se edita) ----------
     match /auditoria/{id} {
-      allow read, write: if true;
+      allow read: if hasRole(managers());
+      allow create: if isStaff() && request.resource.data.userEmail == request.auth.token.email;
+      allow update, delete: if false;
     }
+
+    // ---------- Configuración de la empresa (contacto, WhatsApp) ----------
     match /configuracion_sistema/{id} {
-      allow read, write: if true;
+      allow read: if true;
+      allow write: if hasRole(managers());
     }
   }
 }

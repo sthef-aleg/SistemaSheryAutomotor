@@ -12,7 +12,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { CompanyConfig, AuditLog, UserRole } from '../../types';
-import { saveCompanyConfig, getAuditLogs, seedDemoData } from '../../services/db';
+import { saveCompanyConfig, getAuditLogs } from '../../services/db';
 import { formatDateTime } from '../../utils/formatters';
 
 interface AuditSettingsModuleProps {
@@ -29,7 +29,6 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
   const [formConfig, setFormConfig] = useState<CompanyConfig>(config);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
   const [isSaving, setIsSaving] = useState(false);
-  const [isSeeding, setIsSeeding] = useState(false);
   const [savedFeedback, setSavedFeedback] = useState(false);
 
   useEffect(() => {
@@ -57,21 +56,6 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
     }
   };
 
-  const handleSeed = async () => {
-    if (window.confirm('¿Deseas inicializar los datos de demostración en Firestore (12 vehículos, 5 clientes, vendedores, importaciones y ventas)?')) {
-      setIsSeeding(true);
-      try {
-        await seedDemoData();
-        await onRefresh();
-        await loadLogs();
-        alert('Datos de demostración sembrados con éxito.');
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsSeeding(false);
-      }
-    }
-  };
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -197,23 +181,6 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
             </div>
           </form>
 
-          {/* Seed Demo Data Tool */}
-          <div className="mt-6 pt-5 border-t border-neutral-800 space-y-3 bg-[#0E1420] p-4 rounded-xl border border-neutral-800">
-            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-              Inicializador Controlado de Datos Ficticios
-            </h4>
-            <p className="text-[11px] text-neutral-400 leading-relaxed">
-              Carga instantáneamente 12 vehículos reales en Guaraníes, 5 clientes con historial, 3 vendedores con porcentajes de comisión, reservas, ventas y solicitudes de importación en Firestore.
-            </p>
-            <button
-              onClick={handleSeed}
-              disabled={isSeeding}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={14} className={isSeeding ? 'animate-spin' : ''} />
-              <span>{isSeeding ? 'Sembrando en Firestore...' : 'Restaurar / Sembrar Datos Demo'}</span>
-            </button>
-          </div>
         </div>
 
         {/* Audit Log Timeline (6 cols) */}

@@ -10,7 +10,8 @@ import {
   query,
   orderBy,
   limit,
-  serverTimestamp
+  where,
+  writeBatch
 } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
@@ -24,16 +25,7 @@ import {
   AuditLog,
   CompanyConfig
 } from '../types';
-import {
-  initialVehicles,
-  initialClients,
-  initialSellers,
-  initialReservations,
-  initialSales,
-  initialCommissions,
-  initialImportRequests,
-  initialCompanyConfig
-} from '../data/mockData';
+import { initialCompanyConfig } from '../data/mockData';
 
 // Local storage keys for resilient fallback
 const LS_VEHICLES = 'shery_vehicles_cache';
@@ -65,6 +57,12 @@ function loadCache<T>(key: string, fallback: T): T {
   }
 }
 
+// Usuario conectado, para firmar la auditoría (lo fija AuthGate al iniciar sesión).
+let auditUser = { email: 'web-publica', name: 'Web pública', role: 'PUBLICO' };
+export function setAuditUser(u: { email: string; name: string; role: string }) {
+  auditUser = u;
+}
+
 /* =========================================================================
    1. AUDIT LOGGING
    ========================================================================= */
@@ -72,9 +70,9 @@ export async function logAudit(
   action: string,
   details: string,
   entityType: AuditLog['entityType'],
-  userEmail = 'admin@sheryautomotores.com',
-  userName = 'Administrador',
-  userRole = 'SUPERADMIN'
+  userEmail = auditUser.email,
+  userName = auditUser.name,
+  userRole = auditUser.role
 ): Promise<void> {
   const logItem: AuditLog = {
     id: 'LOG-' + Date.now(),
@@ -115,80 +113,103 @@ export async function getAuditLogs(): Promise<AuditLog[]> {
 /* =========================================================================
    2. VEHICLES (INVENTORY)
    ========================================================================= */
+// Los costos (precio de compra y gastos) viven en `inventory_costos`, separados del
+// documento público del vehículo, para que la web ni los vendedores puedan leerlos.
+const COST_ROLES = ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR'];
+export function canSeeCosts(): boolean {
+  return COST_ROLES.includes(auditUser.role);
+}
+
+function stripCosts(v: Vehicle): Omit<Vehicle, 'buyPriceGs' | 'expensesGs'> {
+  const { buyPriceGs: _b, expensesGs: _e, ...rest } = v;
+  return rest;
+}
+
+/** Catálogo público: solo vehículos publicados, sin costos. */
+export async function getPublicVehicles(): Promise<Vehicle[]> {
+  const snap = await getDocs(query(collection(db, 'inventory'), where('published', '==', true)));
+  return snap.docs.map(d => ({ id: d.id, buyPriceGs: 0, expensesGs: 0, ...d.data() } as Vehicle));
+}
+
 export async function getVehicles(): Promise<Vehicle[]> {
   try {
     const snap = await getDocs(collection(db, 'inventory'));
-    if (!snap.empty) {
-      const list = snap.docs.map(d => ({ id: d.id, ...d.data() } as Vehicle));
-      saveCache(LS_VEHICLES, list);
-      return list;
+    const costs = new Map<string, { buyPriceGs: number; expensesGs: number }>();
+    if (canSeeCosts()) {
+      const costSnap = await getDocs(collection(db, 'inventory_costos'));
+      costSnap.docs.forEach(d => costs.set(d.id, d.data() as { buyPriceGs: number; expensesGs: number }));
     }
+    const list = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data(),
+      buyPriceGs: costs.get(d.id)?.buyPriceGs ?? 0,
+      expensesGs: costs.get(d.id)?.expensesGs ?? 0
+    } as Vehicle));
+    saveCache(LS_VEHICLES, list);
+    return list;
   } catch (err) {
-    console.warn('Firestore getVehicles failed, using cache/initial', err);
+    console.warn('Firestore getVehicles failed, using cache', err);
   }
-  return loadCache<Vehicle[]>(LS_VEHICLES, initialVehicles);
+  return loadCache<Vehicle[]>(LS_VEHICLES, []);
 }
 
 export async function getVehicleById(id: string): Promise<Vehicle | null> {
-  try {
-    const snap = await getDoc(doc(db, 'inventory', id));
-    if (snap.exists()) {
-      return { id: snap.id, ...snap.data() } as Vehicle;
-    }
-  } catch (err) {
-    console.warn('getVehicleById failed:', err);
-  }
   const all = await getVehicles();
   return all.find(v => v.id === id || v.vin === id) || null;
 }
 
 export async function saveVehicle(vehicle: Partial<Vehicle>): Promise<Vehicle> {
   const isNew = !vehicle.id;
-  const id = vehicle.id || 'VIN-' + (vehicle.vin ? vehicle.vin.substring(0, 8).toUpperCase() : Date.now());
+  const id = vehicle.id || 'VEH-' + (vehicle.vin ? vehicle.vin.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : Date.now());
   const now = new Date().toISOString();
 
   const fullVehicle: Vehicle = {
     id,
-    vin: vehicle.vin || 'VIN-' + Date.now(),
-    make: vehicle.make || 'Toyota',
-    model: vehicle.model || 'Modelo',
-    version: vehicle.version || 'Base',
+    vin: vehicle.vin || '',
+    make: vehicle.make || '',
+    model: vehicle.model || '',
+    version: vehicle.version || '',
     year: vehicle.year || new Date().getFullYear(),
     km: vehicle.km || 0,
     fuel: vehicle.fuel || 'Nafta',
     transmission: vehicle.transmission || 'Automático',
-    color: vehicle.color || 'Blanco',
-    cylinder: vehicle.cylinder || '2.000 cc',
+    color: vehicle.color || '',
+    cylinder: vehicle.cylinder || '',
     buyPriceGs: vehicle.buyPriceGs || 0,
     expensesGs: vehicle.expensesGs || 0,
     priceGs: vehicle.priceGs || 0,
     status: vehicle.status || 'disponible',
-    published: vehicle.published !== undefined ? vehicle.published : true,
-    location: vehicle.location || 'Showroom Central - Asunción',
-    images: vehicle.images && vehicle.images.length > 0 ? vehicle.images : [
-      'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80'
-    ],
+    published: vehicle.published !== undefined ? vehicle.published : false,
+    location: vehicle.location || '',
+    images: vehicle.images || [],
     description: vehicle.description || '',
     features: vehicle.features || [],
     createdAt: vehicle.createdAt || now,
     updatedAt: now,
-    updatedBy: 'admin@sheryautomotores.com'
+    updatedBy: auditUser.email
   };
 
   try {
-    await setDoc(doc(db, 'inventory', id), fullVehicle);
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'inventory', id), stripCosts(fullVehicle));
+    // Solo quien puede ver los costos los escribe: así un vendedor que reserva
+    // un auto no pisa el precio de compra con ceros.
+    if (canSeeCosts()) {
+      batch.set(doc(db, 'inventory_costos', id), {
+        buyPriceGs: fullVehicle.buyPriceGs,
+        expensesGs: fullVehicle.expensesGs
+      });
+    }
+    await batch.commit();
   } catch (err) {
-    console.warn('Firestore saveVehicle failed, storing in local cache', err);
+    console.error('Firestore saveVehicle failed', err);
+    throw err;
   }
 
-  // Update local cache
-  const list = loadCache<Vehicle[]>(LS_VEHICLES, initialVehicles);
+  const list = loadCache<Vehicle[]>(LS_VEHICLES, []);
   const idx = list.findIndex(v => v.id === id);
-  if (idx >= 0) {
-    list[idx] = fullVehicle;
-  } else {
-    list.unshift(fullVehicle);
-  }
+  if (idx >= 0) list[idx] = fullVehicle;
+  else list.unshift(fullVehicle);
   saveCache(LS_VEHICLES, list);
 
   await logAudit(
@@ -203,13 +224,16 @@ export async function saveVehicle(vehicle: Partial<Vehicle>): Promise<Vehicle> {
 export async function deleteVehicle(id: string): Promise<void> {
   const vehicle = await getVehicleById(id);
   try {
-    await deleteDoc(doc(db, 'inventory', id));
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'inventory', id));
+    if (canSeeCosts()) batch.delete(doc(db, 'inventory_costos', id));
+    await batch.commit();
   } catch (err) {
-    console.warn('Firestore deleteDoc failed', err);
+    console.error('Firestore deleteVehicle failed', err);
+    throw err;
   }
 
-  const list = loadCache<Vehicle[]>(LS_VEHICLES, initialVehicles).filter(v => v.id !== id);
-  saveCache(LS_VEHICLES, list);
+  saveCache(LS_VEHICLES, loadCache<Vehicle[]>(LS_VEHICLES, []).filter(v => v.id !== id));
 
   if (vehicle) {
     await logAudit(
@@ -234,7 +258,7 @@ export async function getClients(): Promise<Client[]> {
   } catch (err) {
     console.warn('Firestore getClients failed, using cache', err);
   }
-  return loadCache<Client[]>(LS_CLIENTS, initialClients);
+  return loadCache<Client[]>(LS_CLIENTS, []);
 }
 
 export async function saveClient(client: Partial<Client>): Promise<Client> {
@@ -262,10 +286,11 @@ export async function saveClient(client: Partial<Client>): Promise<Client> {
   try {
     await setDoc(doc(db, 'clientes', id), fullClient);
   } catch (err) {
-    console.warn('Firestore saveClient failed', err);
+    console.error('Firestore saveClient failed', err);
+    throw err;
   }
 
-  const list = loadCache<Client[]>(LS_CLIENTS, initialClients);
+  const list = loadCache<Client[]>(LS_CLIENTS, []);
   const idx = list.findIndex(c => c.id === id);
   if (idx >= 0) {
     list[idx] = fullClient;
@@ -303,7 +328,8 @@ export async function addClientNote(clientId: string, text: string, type: 'Llama
   try {
     await updateDoc(doc(db, 'clientes', clientId), { notes: updatedNotes, updatedAt: client.updatedAt });
   } catch (err) {
-    console.warn('Firestore updateClient failed', err);
+    console.error('Firestore updateClient failed', err);
+    throw err;
   }
 
   saveCache(LS_CLIENTS, clients);
@@ -323,7 +349,7 @@ export async function getSellers(): Promise<Seller[]> {
   } catch (err) {
     console.warn('Firestore getSellers failed, using cache', err);
   }
-  return loadCache<Seller[]>(LS_SELLERS, initialSellers);
+  return loadCache<Seller[]>(LS_SELLERS, []);
 }
 
 export async function saveSeller(seller: Partial<Seller>): Promise<Seller> {
@@ -343,10 +369,11 @@ export async function saveSeller(seller: Partial<Seller>): Promise<Seller> {
   try {
     await setDoc(doc(db, 'vendedores', id), fullSeller);
   } catch (err) {
-    console.warn('Firestore saveSeller failed', err);
+    console.error('Firestore saveSeller failed', err);
+    throw err;
   }
 
-  const list = loadCache<Seller[]>(LS_SELLERS, initialSellers);
+  const list = loadCache<Seller[]>(LS_SELLERS, []);
   const idx = list.findIndex(s => s.id === id);
   if (idx >= 0) list[idx] = fullSeller;
   else list.push(fullSeller);
@@ -369,7 +396,7 @@ export async function getReservations(): Promise<Reservation[]> {
   } catch (err) {
     console.warn('Firestore getReservations failed', err);
   }
-  return loadCache<Reservation[]>(LS_RESERVATIONS, initialReservations);
+  return loadCache<Reservation[]>(LS_RESERVATIONS, []);
 }
 
 export async function createReservation(res: Omit<Reservation, 'id' | 'createdAt'>): Promise<{ success: boolean; message: string; reservation?: Reservation }> {
@@ -395,14 +422,15 @@ export async function createReservation(res: Omit<Reservation, 'id' | 'createdAt
   try {
     await setDoc(doc(db, 'reservas', id), newRes);
   } catch (e) {
-    console.warn('Firestore createReservation error', e);
+    console.error('Firestore createReservation error', e);
+    throw e;
   }
 
   // Update vehicle status to 'reservado'
   await saveVehicle({ ...vehicle, status: 'reservado' });
 
   // Update local reservation list
-  const list = loadCache<Reservation[]>(LS_RESERVATIONS, initialReservations);
+  const list = loadCache<Reservation[]>(LS_RESERVATIONS, []);
   list.unshift(newRes);
   saveCache(LS_RESERVATIONS, list);
 
@@ -425,7 +453,8 @@ export async function updateReservationStatus(id: string, newStatus: Reservation
   try {
     await updateDoc(doc(db, 'reservas', id), { status: newStatus });
   } catch (err) {
-    console.warn('Firestore updateReservationStatus failed', err);
+    console.error('Firestore updateReservationStatus failed', err);
+    throw err;
   }
 
   // If expired or cancelled, check whether we should liberate the vehicle back to 'disponible'
@@ -453,7 +482,7 @@ export async function getSales(): Promise<Sale[]> {
   } catch (err) {
     console.warn('Firestore getSales failed', err);
   }
-  return loadCache<Sale[]>(LS_SALES, initialSales);
+  return loadCache<Sale[]>(LS_SALES, []);
 }
 
 export async function getCommissions(): Promise<Commission[]> {
@@ -467,7 +496,7 @@ export async function getCommissions(): Promise<Commission[]> {
   } catch (err) {
     console.warn('Firestore getCommissions failed', err);
   }
-  return loadCache<Commission[]>(LS_COMMISSIONS, initialCommissions);
+  return loadCache<Commission[]>(LS_COMMISSIONS, []);
 }
 
 export async function confirmSale(params: {
@@ -546,7 +575,8 @@ export async function confirmSale(params: {
     await setDoc(doc(db, 'ventas', saleId), newSale);
     await setDoc(doc(db, 'comisiones', commissionId), newCommission);
   } catch (err) {
-    console.warn('Firestore write for sale/commission failed', err);
+    console.error('Firestore write for sale/commission failed', err);
+    throw err;
   }
 
   // Transactionally update vehicle state to 'vendido' and unpublish from catalog
@@ -570,11 +600,11 @@ export async function confirmSale(params: {
   }
 
   // Save to local caches
-  const sales = loadCache<Sale[]>(LS_SALES, initialSales);
+  const sales = loadCache<Sale[]>(LS_SALES, []);
   sales.unshift(newSale);
   saveCache(LS_SALES, sales);
 
-  const comms = loadCache<Commission[]>(LS_COMMISSIONS, initialCommissions);
+  const comms = loadCache<Commission[]>(LS_COMMISSIONS, []);
   comms.unshift(newCommission);
   saveCache(LS_COMMISSIONS, comms);
 
@@ -604,7 +634,8 @@ export async function updateCommissionStatus(id: string, newStatus: Commission['
       paidAt: comm.paidAt || null
     });
   } catch (err) {
-    console.warn('Firestore updateCommissionStatus failed', err);
+    console.error('Firestore updateCommissionStatus failed', err);
+    throw err;
   }
 
   saveCache(LS_COMMISSIONS, comms);
@@ -630,7 +661,7 @@ export async function getImportRequests(): Promise<ImportRequest[]> {
   } catch (err) {
     console.warn('Firestore getImportRequests failed', err);
   }
-  return loadCache<ImportRequest[]>(LS_IMPORTS, initialImportRequests);
+  return loadCache<ImportRequest[]>(LS_IMPORTS, []);
 }
 
 export async function createImportRequest(req: Partial<ImportRequest>): Promise<ImportRequest> {
@@ -655,8 +686,8 @@ export async function createImportRequest(req: Partial<ImportRequest>): Promise<
     preferredCountry: req.preferredCountry || 'Estados Unidos',
     comments: req.comments || '',
     referencePhoto: req.referencePhoto || '',
-    assignedSellerId: req.assignedSellerId || 'SEL-001',
-    assignedSellerName: req.assignedSellerName || 'Marcos Benítez',
+    assignedSellerId: req.assignedSellerId || '',
+    assignedSellerName: req.assignedSellerName || '',
     stage: req.stage || 1, // Solicitud recibida
     status: req.status || 'Activa',
     createdAt: now,
@@ -666,7 +697,8 @@ export async function createImportRequest(req: Partial<ImportRequest>): Promise<
   try {
     await setDoc(doc(db, 'solicitudes_importacion', id), newReq);
   } catch (err) {
-    console.warn('Firestore createImportRequest failed', err);
+    console.error('Firestore createImportRequest failed', err);
+    throw err;
   }
 
   // Automatically register client in CRM if not already present
@@ -690,7 +722,7 @@ export async function createImportRequest(req: Partial<ImportRequest>): Promise<
     ]
   });
 
-  const list = loadCache<ImportRequest[]>(LS_IMPORTS, initialImportRequests);
+  const list = loadCache<ImportRequest[]>(LS_IMPORTS, []);
   list.unshift(newReq);
   saveCache(LS_IMPORTS, list);
 
@@ -710,10 +742,11 @@ export async function updateImportRequest(req: ImportRequest): Promise<ImportReq
   try {
     await setDoc(doc(db, 'solicitudes_importacion', req.id), req);
   } catch (err) {
-    console.warn('Firestore updateImportRequest failed', err);
+    console.error('Firestore updateImportRequest failed', err);
+    throw err;
   }
 
-  const list = loadCache<ImportRequest[]>(LS_IMPORTS, initialImportRequests);
+  const list = loadCache<ImportRequest[]>(LS_IMPORTS, []);
   const idx = list.findIndex(r => r.id === req.id);
   if (idx >= 0) list[idx] = req;
   saveCache(LS_IMPORTS, list);
@@ -748,96 +781,10 @@ export async function saveCompanyConfig(cfg: CompanyConfig): Promise<CompanyConf
   try {
     await setDoc(doc(db, 'configuracion_sistema', 'general'), cfg);
   } catch (err) {
-    console.warn('Firestore saveCompanyConfig failed', err);
+    console.error('Firestore saveCompanyConfig failed', err);
+    throw err;
   }
   saveCache(LS_CONFIG, cfg);
   await logAudit('Configuración del Sistema', 'Datos de contacto y comerciales actualizados', 'Sistema');
   return cfg;
-}
-
-/* =========================================================================
-   9. INITIALIZE / SEED DEMO DATA
-   ========================================================================= */
-export async function seedDemoData(): Promise<void> {
-  console.log('Seeding initial demo data to Firestore and cache...');
-
-  // Seed vehicles
-  for (const v of initialVehicles) {
-    try {
-      await setDoc(doc(db, 'inventory', v.id), v);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_VEHICLES, initialVehicles);
-
-  // Seed clients
-  for (const c of initialClients) {
-    try {
-      await setDoc(doc(db, 'clientes', c.id), c);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_CLIENTS, initialClients);
-
-  // Seed sellers
-  for (const s of initialSellers) {
-    try {
-      await setDoc(doc(db, 'vendedores', s.id), s);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_SELLERS, initialSellers);
-
-  // Seed reservations
-  for (const r of initialReservations) {
-    try {
-      await setDoc(doc(db, 'reservas', r.id), r);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_RESERVATIONS, initialReservations);
-
-  // Seed sales
-  for (const sl of initialSales) {
-    try {
-      await setDoc(doc(db, 'ventas', sl.id), sl);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_SALES, initialSales);
-
-  // Seed commissions
-  for (const com of initialCommissions) {
-    try {
-      await setDoc(doc(db, 'comisiones', com.id), com);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_COMMISSIONS, initialCommissions);
-
-  // Seed imports
-  for (const imp of initialImportRequests) {
-    try {
-      await setDoc(doc(db, 'solicitudes_importacion', imp.id), imp);
-    } catch {
-      // Ignore
-    }
-  }
-  saveCache(LS_IMPORTS, initialImportRequests);
-
-  // Seed config
-  try {
-    await setDoc(doc(db, 'configuracion_sistema', 'general'), initialCompanyConfig);
-  } catch {
-    // Ignore
-  }
-  saveCache(LS_CONFIG, initialCompanyConfig);
-
-  await logAudit('Inicialización de Datos Demo', 'Cargados 12 vehículos, 5 clientes, 3 vendedores, reservas y cotizaciones.', 'Sistema');
 }

@@ -1,23 +1,31 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { initializeFirestore, getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 
-const app = initializeApp(firebaseConfig);
+// Configuración del proyecto Firebase propio de Shery (ver .env.example).
+export const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
+};
 
-// Initialize Firestore with long-polling to prevent WebSocket 10s connection timeouts in browser sandbox
-let firestoreDb;
-try {
-  firestoreDb = initializeFirestore(
-    app,
-    {
-      experimentalAutoDetectLongPolling: true
-    },
-    firebaseConfig.firestoreDatabaseId
-  );
-} catch {
-  firestoreDb = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+if (!firebaseConfigured) {
+  console.error('Falta la configuración de Firebase: copia .env.example a .env y completa los valores.');
 }
 
-export const db = firestoreDb;
+// Sin .env se inicializa con valores de relleno para que la app muestre el aviso
+// de configuración en lugar de romperse al cargar.
+const app = initializeApp(
+  firebaseConfigured ? firebaseConfig : { ...firebaseConfig, apiKey: 'sin-configurar', projectId: 'sin-configurar', appId: 'sin-configurar' }
+);
+
+// Caché local persistente: el sistema sigue mostrando datos sin conexión
+// y sincroniza al volver la red.
+export const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+});
 export const auth = getAuth(app);
