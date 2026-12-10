@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "shery-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/Users/macsthefy/github/SistemaSheryAutomotor"],
+      "port": 3000
+    }
+  ]
+}
