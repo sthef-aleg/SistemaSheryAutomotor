@@ -10,8 +10,7 @@ import {
   Image,
   CheckCircle2,
   AlertTriangle,
-  X,
-  Upload
+  X
 } from 'lucide-react';
 import { Vehicle, VehicleStatus, FuelType, TransmissionType, UserRole } from '../../types';
 import { formatGs, formatKm } from '../../utils/formatters';
@@ -58,26 +57,24 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
   const handleOpenCreate = () => {
     setEditingVehicle({
       vin: '',
-      make: 'Toyota',
+      make: '',
       model: '',
       version: '',
       year: new Date().getFullYear(),
       km: 0,
       fuel: 'Nafta',
       transmission: 'Automático',
-      color: 'Blanco',
-      cylinder: '2.000 cc',
-      buyPriceGs: 60000000,
-      expensesGs: 5000000,
-      priceGs: 85000000,
+      color: '',
+      cylinder: '',
+      buyPriceGs: 0,
+      expensesGs: 0,
+      priceGs: 0,
       status: 'disponible',
       published: true,
-      location: 'Showroom Central - Asunción',
-      images: [
-        'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80'
-      ],
+      location: '',
+      images: [],
       description: '',
-      features: ['Cámara de retroceso', 'Pantalla táctil', 'Llantas de aleación', 'Aire acondicionado digital']
+      features: []
     });
     setIsModalOpen(true);
   };
@@ -126,23 +123,6 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
     });
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      if (ev.target?.result) {
-        const dataUrl = ev.target.result as string;
-        const currentImgs = editingVehicle.images || [];
-        setEditingVehicle({
-          ...editingVehicle,
-          images: [dataUrl, ...currentImgs]
-        });
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   const handleAddFeature = () => {
     if (!newFeatureText.trim()) return;
     const currentFeats = editingVehicle.features || [];
@@ -163,8 +143,8 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
 
   const handleSaveSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingVehicle.make || !editingVehicle.model || !editingVehicle.vin) {
-      alert('Por favor complete VIN, Marca y Modelo.');
+    if (!editingVehicle.make || !editingVehicle.model || !editingVehicle.priceGs) {
+      alert('Por favor complete Marca, Modelo y Precio de venta.');
       return;
     }
 
@@ -413,11 +393,10 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
-                    VIN / Número de Chasis *
+                    VIN / Número de Chasis
                   </label>
                   <input
                     type="text"
-                    required
                     placeholder="2T1BURHE7NC..."
                     value={editingVehicle.vin || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, vin: e.target.value.toUpperCase() })}
@@ -738,11 +717,6 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     Agregar URL
                   </button>
 
-                  <label className="bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-xs font-bold py-2 px-4 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer justify-center">
-                    <Upload size={14} />
-                    <span>Subir archivo</span>
-                    <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
-                  </label>
                 </div>
               </div>
 
