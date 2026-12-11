@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, Car, Users, Mail, Compass, Shield, Sparkles, MessageCircle } from 'lucide-react';
-import { getWhatsAppLink } from '../../utils/formatters';
+import { getWhatsAppLink, whatsappLabel } from '../../utils/formatters';
 
 interface NavbarProps {
   activeSection: string;
@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-3 text-left group focus:outline-none"
         >
           <img
-            src="/logo.svg"
+            src="/logo.png"
             alt="Shery Automotores Logo"
             className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform group-hover:scale-105"
           />
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden sm:flex items-center gap-2 border border-neutral-700/80 bg-[#101622] hover:bg-neutral-800/70 text-neutral-200 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
           >
             <MessageCircle size={15} className="text-emerald-400" />
-            <span className="font-mono">{whatsappNumber}</span>
+            <span className="font-mono">{whatsappLabel(whatsappNumber)}</span>
           </a>
 
           <button

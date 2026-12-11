@@ -85,7 +85,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                 <Phone size={20} className="text-blue-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Línea Telefónica & WhatsApp</h4>
-                  <p className="text-neutral-300 font-mono">{config.phone}</p>
+                  {config.phone && <p className="text-neutral-300 font-mono">{config.phone}</p>}
                   <a
                     href={getWhatsAppLink(config.whatsapp, 'Hola Shery Automotores, me gustaría hacer una consulta.')}
                     target="_blank"
@@ -98,22 +98,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              {config.email && <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
                 <Mail size={20} className="text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Correo Electrónico</h4>
                   <p className="text-neutral-300 font-mono">{config.email}</p>
                 </div>
-              </div>
+              </div>}
 
-              <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              {(config.hoursWeekday || config.hoursSaturday) && <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
                 <Clock size={20} className="text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Horarios de Atención</h4>
                   <p className="text-neutral-400">{config.hoursWeekday}</p>
                   <p className="text-neutral-400">{config.hoursSaturday}</p>
                 </div>
-              </div>
+              </div>}
             </div>
           </div>
 

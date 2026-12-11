@@ -29,6 +29,7 @@ import {
   getPublicVehicles
 } from './services/db';
 import { can } from './services/permissions';
+import { getWhatsAppLink } from './utils/formatters';
 import { UsersModule } from './components/admin/UsersModule';
 
 import { initialCompanyConfig } from './data/mockData';
@@ -549,12 +550,12 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             </p>
             <div className="space-y-2 pt-2">
               <a
-                href={`https://wa.me/595${config.whatsapp.replace(/\D/g, '')}?text=Hola%20Shery%20Automotores,%20quisiera%20recibir%20asesoramiento%20comercial.`}
+                href={getWhatsAppLink(config.whatsapp, 'Hola Shery Automotores, quisiera recibir asesoramiento comercial.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs transition-colors"
               >
-                <span>Chatear por WhatsApp ({config.whatsapp})</span>
+                <span>Chatear por WhatsApp</span>
               </a>
               <button
                 onClick={() => {

@@ -2,16 +2,17 @@ import { Vehicle, Client, Seller, Reservation, Sale, Commission, ImportRequest, 
 
 export const initialCompanyConfig: CompanyConfig = {
   companyName: 'SHERY AUTOMOTORES',
-  phone: '0981 123 456',
-  whatsapp: '0981 123 456',
-  email: 'contacto@sheryautomotores.com.py',
-  address: 'Avda. Eusebio Ayala c/ Boggiani N° 3450',
+  // Datos públicos (Instagram @sheryautomotorespy). Se editan en Auditoría & Ajustes.
+  phone: '',
+  whatsapp: 'https://wa.me/message/HX3E3MU7IDWMG1',
+  email: '',
+  address: 'Av. Mariscal López',
   city: 'Asunción, Paraguay',
-  hoursWeekday: 'Lunes a Viernes: 08:00 - 18:00 hs',
-  hoursSaturday: 'Sábados: 08:00 - 13:00 hs',
-  instagram: 'https://instagram.com/sheryautomotores',
-  facebook: 'https://facebook.com/sheryautomotores',
-  tiktok: 'https://tiktok.com/@sheryautomotores',
+  hoursWeekday: '',
+  hoursSaturday: '',
+  instagram: 'https://www.instagram.com/sheryautomotorespy/',
+  facebook: '',
+  tiktok: '',
   defaultReservationDays: 7,
   defaultCommissionRate: 3.0
 };

@@ -120,7 +120,7 @@ const btnSecondary =
 const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="min-h-screen bg-[#07090E] text-white flex items-center justify-center p-4 font-sans">
     <div className="w-full max-w-sm bg-[#0C111A] border border-neutral-800 rounded-2xl p-6 shadow-2xl">
-      <img src="/logo.svg" alt="Shery Automotores" className="w-14 h-14 mx-auto mb-2" />
+      <img src="/logo.png" alt="Shery Automotores" className="w-14 h-14 mx-auto mb-2" />
       <p className="text-center text-[11px] text-amber-400 font-bold tracking-widest uppercase mb-5">
         Shery Automotores · Sistema
       </p>

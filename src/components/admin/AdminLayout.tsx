@@ -65,7 +65,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           {/* Marca */}
           <div className="p-4 lg:p-5 border-b border-neutral-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img src="/logo.svg" alt="Shery Automotores" className="w-10 h-10 object-contain" />
+              <img src="/logo.png" alt="Shery Automotores" className="w-10 h-10 object-contain" />
               <div>
                 <h1 className="font-extrabold text-sm text-white tracking-wider uppercase leading-none">
                   Shery Automotores

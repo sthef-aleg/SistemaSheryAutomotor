@@ -1,7 +1,7 @@
 // Service worker del sistema (/admin): permite instalarlo como app y abrirlo
 // aunque la conexión sea mala. Los datos los cachea Firestore por su cuenta.
-const CACHE = 'shery-admin-v1';
-const SHELL = ['/admin', '/logo.svg', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'shery-admin-v2';
+const SHELL = ['/admin', '/logo.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

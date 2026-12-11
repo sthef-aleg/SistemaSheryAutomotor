@@ -45,7 +45,19 @@ export function formatDateTime(dateString?: string): string {
   }
 }
 
+/** El WhatsApp puede ser un número o un enlace (wa.me/message/... de WhatsApp Business). */
+export function isWhatsAppUrl(value: string): boolean {
+  return /^https?:\/\//i.test((value || '').trim());
+}
+
+/** Texto a mostrar: el número, o "WhatsApp" si es un enlace. */
+export function whatsappLabel(value: string): string {
+  return isWhatsAppUrl(value) ? 'WhatsApp' : value;
+}
+
 export function getWhatsAppLink(phone: string, text: string): string {
+  // Los enlaces de WhatsApp Business no aceptan texto precargado: se usan tal cual.
+  if (isWhatsAppUrl(phone)) return phone.trim();
   const cleanPhone = phone.replace(/\D/g, '');
   // Default to Paraguay country code +595 if not prefixed
   const fullPhone = cleanPhone.startsWith('595')
