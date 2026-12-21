@@ -19,6 +19,8 @@ export interface Vehicle {
   priceGs: number; // Public sale price
   status: VehicleStatus;
   published: boolean;
+  // false = al venderse sale del catálogo; si no, se muestra con la etiqueta VENDIDO.
+  showWhenSold?: boolean;
   location: string;
   images: string[];
   description: string;

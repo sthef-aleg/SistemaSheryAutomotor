@@ -180,6 +180,8 @@ export async function saveVehicle(vehicle: Partial<Vehicle>): Promise<Vehicle> {
     priceGs: vehicle.priceGs || 0,
     status: vehicle.status || 'disponible',
     published: vehicle.published !== undefined ? vehicle.published : false,
+    // Solo se escribe si existe: agregar el campo de más rompería la regla del vendedor.
+    ...(vehicle.showWhenSold !== undefined && { showWhenSold: vehicle.showWhenSold }),
     location: vehicle.location || '',
     images: vehicle.images || [],
     description: vehicle.description || '',
@@ -579,11 +581,11 @@ export async function confirmSale(params: {
     throw err;
   }
 
-  // Transactionally update vehicle state to 'vendido' and unpublish from catalog
+  // El auto pasa a vendido y sigue en el catálogo con la etiqueta VENDIDO,
+  // salvo que tenga apagada esa opción (showWhenSold === false).
   await saveVehicle({
     ...vehicle,
-    status: 'vendido',
-    published: false
+    status: 'vendido'
   });
 
   // Update seller stats

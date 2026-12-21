@@ -105,7 +105,10 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
     }
   };
 
-  const waMessage = `Hola Shery Automotores, estoy viendo la ficha del ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). Quisiera coordinar una visita y conocer planes de financiación.`;
+  const isSold = vehicle.status === 'vendido';
+  const waMessage = isSold
+    ? `Hola Shery Automotores, vi que vendieron el ${vehicle.make} ${vehicle.model} ${vehicle.year}. ¿Pueden conseguirme uno similar?`
+    : `Hola Shery Automotores, estoy viendo la ficha del ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). Quisiera coordinar una visita y conocer planes de financiación.`;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
@@ -177,18 +180,29 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Quick Specs & Direct CTAs (5 cols) */}
             <div className="lg:col-span-5 bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-5">
               <div>
-                <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold block mb-1">
-                  Precio Contado / Financiado
-                </span>
-                <p className="text-3xl font-black text-[#38BDF8] font-mono tracking-tight">
-                  {formatGs(vehicle.priceGs)}
-                </p>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                    {vehicle.status === 'disponible' ? '✓ Disponible para entrega' : vehicle.status}
-                  </span>
-                  <span className="text-xs text-neutral-400">· Despacho incluido</span>
-                </div>
+                {isSold ? (
+                  <>
+                    <p className="text-3xl font-black text-red-400 tracking-[0.15em]">VENDIDO</p>
+                    <p className="text-xs text-neutral-300 mt-2">
+                      Este auto ya tiene dueño. Te conseguimos uno similar: escríbenos y te avisamos cuando llegue.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold block mb-1">
+                      Precio Contado / Financiado
+                    </span>
+                    <p className="text-3xl font-black text-[#38BDF8] font-mono tracking-tight">
+                      {formatGs(vehicle.priceGs)}
+                    </p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                        {vehicle.status === 'disponible' ? '✓ Disponible para entrega' : vehicle.status}
+                      </span>
+                      <span className="text-xs text-neutral-400">· Despacho incluido</span>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Quick Specs Icons */}
@@ -235,10 +249,10 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-sm transition-all shadow-md shadow-emerald-500/20"
                 >
                   <MessageCircle size={18} />
-                  <span>Consultar por WhatsApp</span>
+                  <span>{isSold ? 'Quiero uno similar' : 'Consultar por WhatsApp'}</span>
                 </a>
 
-                <button
+                {!isSold && <button
                   onClick={() => {
                     const formElement = document.getElementById('modal-lead-form');
                     if (formElement) formElement.scrollIntoView({ behavior: 'smooth' });
@@ -247,7 +261,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 >
                   <span>Solicitar Reserva / Visita</span>
                   <ArrowRight size={16} />
-                </button>
+                </button>}
               </div>
             </div>
           </div>
@@ -279,7 +293,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               )}
 
               {/* Simulator of Cuotas Estimadas */}
-              <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-4">
+              {!isSold && <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                   <Calculator size={17} />
                   <span>Simulador Estimado de Financiación (Gs.)</span>
@@ -332,7 +346,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                 <p className="text-[11px] text-neutral-500 italic">
                   * Valores referenciales sujetos a aprobación crediticia. Consulte opciones en guaraníes o dólares.
                 </p>
-              </div>
+              </div>}
             </div>
 
             {/* Technical Sheet & Lead Form (5 cols) */}
@@ -375,7 +389,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </div>
 
               {/* Lead Request / Reserve Form */}
-              <div id="modal-lead-form" className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
+              {!isSold && <div id="modal-lead-form" className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
                 <h4 className="text-sm font-bold text-white mb-1">
                   ¿Te interesa este {vehicle.make} {vehicle.model}?
                 </h4>
@@ -464,7 +478,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                     </button>
                   </form>
                 )}
-              </div>
+              </div>}
             </div>
           </div>
         </div>

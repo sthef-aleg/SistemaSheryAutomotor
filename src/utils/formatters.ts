@@ -7,8 +7,9 @@ export function formatGs(amount: number | string | undefined | null): string {
 }
 
 export function formatKm(km: number | string | undefined | null): string {
-  if (km === undefined || km === null || isNaN(Number(km))) {
-    return '0 km';
+  // 0 o vacío = kilometraje sin cargar: nunca mostrar "0 km" en autos usados.
+  if (km === undefined || km === null || km === '' || isNaN(Number(km)) || Number(km) <= 0) {
+    return 'Km a consultar';
   }
   return Number(km).toLocaleString('es-PY') + ' km';
 }

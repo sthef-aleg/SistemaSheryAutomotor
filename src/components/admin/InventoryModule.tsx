@@ -470,7 +470,8 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   <input
                     type="number"
                     min="0"
-                    value={editingVehicle.km || 0}
+                    placeholder="Ej: 85000"
+                    value={editingVehicle.km || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, km: Number(e.target.value) })}
                     className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
                   />
@@ -563,7 +564,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   >
                     <option value="disponible">Disponible (Visible en catálogo)</option>
                     <option value="reservado">Reservado (Oculto de disponibles)</option>
-                    <option value="vendido">Vendido (Retirado del catálogo)</option>
+                    <option value="vendido">Vendido</option>
                     <option value="en_preparacion">En preparación (Taller / Aduana)</option>
                     <option value="no_disponible">No disponible</option>
                   </select>
@@ -583,6 +584,32 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     <div
                       className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
                         editingVehicle.published ? 'translate-x-6' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="sm:col-span-2 flex items-center justify-between gap-4 pt-3 border-t border-neutral-800">
+                  <div>
+                    <label className="text-xs font-bold text-neutral-200 block">
+                      Cuando se venda, mostrarlo en la web como VENDIDO
+                    </label>
+                    <span className="text-[11px] text-neutral-400">
+                      Sigue en el catálogo con la etiqueta VENDIDO y sin precio, para que otros clientes vean lo que se vende.
+                      {editingVehicle.status === 'vendido' && !editingVehicle.published && ' Activa también “Publicar en Web”.'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Mostrar como vendido en la web"
+                    onClick={() => setEditingVehicle({ ...editingVehicle, showWhenSold: editingVehicle.showWhenSold === false })}
+                    className={`w-12 h-6 shrink-0 flex items-center rounded-full p-1 transition-colors ${
+                      editingVehicle.showWhenSold !== false ? 'bg-red-500' : 'bg-neutral-700'
+                    }`}
+                  >
+                    <div
+                      className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
+                        editingVehicle.showWhenSold !== false ? 'translate-x-6' : 'translate-x-0'
                       }`}
                     />
                   </button>

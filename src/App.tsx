@@ -167,9 +167,11 @@ export default function App({ mode, profile, onLogout }: AppProps) {
   }, []);
 
   // Public Catalog Filtered & Sorted List
-  // Rules (§3.2): Only show published vehicles with status 'disponible' in public stock
+  // Catálogo: publicados disponibles, más los vendidos (salvo que se apague "mostrar como VENDIDO").
   const availablePublicStock = useMemo(() => {
-    return vehicles.filter(v => v.published && v.status === 'disponible');
+    return vehicles.filter(
+      v => v.published && (v.status === 'disponible' || (v.status === 'vendido' && v.showWhenSold !== false))
+    );
   }, [vehicles]);
 
   const filteredStock = useMemo(() => {
@@ -187,11 +189,16 @@ export default function App({ mode, profile, onLogout }: AppProps) {
 
   const sortedStock = useMemo(() => {
     const list = [...filteredStock];
-    if (sortBy === 'precio_menor') return list.sort((a, b) => a.priceGs - b.priceGs);
-    if (sortBy === 'precio_mayor') return list.sort((a, b) => b.priceGs - a.priceGs);
-    if (sortBy === 'km_menor') return list.sort((a, b) => a.km - b.km);
-    // 'recientes' default
-    return list.sort((a, b) => (b.year || 0) - (a.year || 0));
+    // Km sin cargar (0) va al final al ordenar por kilometraje.
+    const km = (v: Vehicle) => (v.km > 0 ? v.km : Number.MAX_SAFE_INTEGER);
+    const compare =
+      sortBy === 'precio_menor' ? (a: Vehicle, b: Vehicle) => a.priceGs - b.priceGs
+      : sortBy === 'precio_mayor' ? (a: Vehicle, b: Vehicle) => b.priceGs - a.priceGs
+      : sortBy === 'km_menor' ? (a: Vehicle, b: Vehicle) => km(a) - km(b)
+      : (a: Vehicle, b: Vehicle) => (b.year || 0) - (a.year || 0);
+    // Los vendidos siempre al final, después de los disponibles.
+    const sold = (v: Vehicle) => (v.status === 'vendido' ? 1 : 0);
+    return list.sort((a, b) => sold(a) - sold(b) || compare(a, b));
   }, [filteredStock, sortBy]);
 
   // Paginated vehicles

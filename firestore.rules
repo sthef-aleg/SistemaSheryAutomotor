@@ -59,7 +59,7 @@ service cloud.firestore {
       allow create, delete: if hasRole(operations());
       allow update: if hasRole(operations())
         // Marketing: fotos, textos y publicación; no precio ni estado.
-        || (hasRole(['MARKETING']) && changedOnly(['images', 'description', 'features', 'published', 'updatedAt', 'updatedBy']))
+        || (hasRole(['MARKETING']) && changedOnly(['images', 'description', 'features', 'published', 'showWhenSold', 'updatedAt', 'updatedBy']))
         // Vendedor: solo el estado (reservar / vender).
         || (hasRole(['VENDEDOR']) && changedOnly(['status', 'updatedAt', 'updatedBy']));
     }
