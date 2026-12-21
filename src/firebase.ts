@@ -29,3 +29,10 @@ export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
 });
 export const auth = getAuth(app);
+
+// Firebase Storage (fotos de vehículos) se carga solo al subir una foto,
+// para no sumar peso a la web pública.
+export async function getAppStorage() {
+  const { getStorage } = await import('firebase/storage');
+  return getStorage(app);
+}

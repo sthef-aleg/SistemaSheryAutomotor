@@ -10,11 +10,15 @@ import {
   Image,
   CheckCircle2,
   AlertTriangle,
-  X
+  X,
+  Upload,
+  Camera,
+  Loader2
 } from 'lucide-react';
 import { Vehicle, VehicleStatus, FuelType, TransmissionType, UserRole } from '../../types';
 import { formatGs, formatKm } from '../../utils/formatters';
 import { saveVehicle, deleteVehicle } from '../../services/db';
+import { uploadVehiclePhoto } from '../../services/storage';
 
 interface InventoryModuleProps {
   vehicles: Vehicle[];
@@ -38,6 +42,8 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVehicle, setEditingVehicle] = useState<Partial<Vehicle>>({});
   const [newImageUrl, setNewImageUrl] = useState('');
+  const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
+  const [uploadError, setUploadError] = useState('');
   const [newFeatureText, setNewFeatureText] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
@@ -104,6 +110,27 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
       images: [...currentImgs, newImageUrl.trim()]
     });
     setNewImageUrl('');
+  };
+
+  const handleUploadFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+    setUploadError('');
+    setUploading({ done: 0, total: files.length });
+    const folder = editingVehicle.id || 'nuevos';
+    const errors: string[] = [];
+    for (const [i, file] of files.entries()) {
+      try {
+        const url = await uploadVehiclePhoto(folder, file);
+        setEditingVehicle(prev => ({ ...prev, images: [...(prev.images || []), url] }));
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
+      setUploading({ done: i + 1, total: files.length });
+    }
+    setUploading(null);
+    if (errors.length) setUploadError([...new Set(errors)].join(' '));
   };
 
   const handleRemoveImage = (idx: number) => {
@@ -705,7 +732,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                           Principal
                         </span>
                       )}
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-1.5 transition-opacity">
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:bg-black/30 [@media(hover:none)]:items-end [@media(hover:none)]:pb-1.5 flex items-center justify-center gap-1.5 transition-opacity">
                         {idx !== 0 && (
                           <button
                             type="button"
@@ -727,8 +754,29 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   ))}
                 </div>
 
+                {/* Subir desde la computadora o el celular */}
+                <div className="grid grid-cols-2 sm:flex gap-2 pt-2">
+                  <label className={`flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-black text-xs font-bold py-3 sm:py-2.5 px-4 rounded-xl cursor-pointer transition-colors ${uploading ? 'opacity-60 pointer-events-none' : ''}`}>
+                    <Upload size={14} />
+                    Subir fotos
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={handleUploadFiles} disabled={!!uploading} />
+                  </label>
+                  <label className={`sm:hidden flex items-center justify-center gap-2 bg-neutral-800 text-white text-xs font-bold py-3 px-4 rounded-xl cursor-pointer ${uploading ? 'opacity-60 pointer-events-none' : ''}`}>
+                    <Camera size={14} />
+                    Sacar foto
+                    <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleUploadFiles} disabled={!!uploading} />
+                  </label>
+                </div>
+                {uploading && (
+                  <p className="flex items-center gap-2 text-xs text-amber-400">
+                    <Loader2 size={14} className="animate-spin" />
+                    Subiendo {uploading.done + 1 > uploading.total ? uploading.total : uploading.done + 1} de {uploading.total}…
+                  </p>
+                )}
+                {uploadError && <p className="text-xs text-red-400">{uploadError}</p>}
+
                 {/* Add Image Inputs */}
-                <div className="flex flex-col sm:flex-row gap-2 pt-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="url"
                     placeholder="Pegar URL de fotografía..."
@@ -813,10 +861,10 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  disabled={isSaving}
+                  disabled={isSaving || !!uploading}
                   className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-xs py-2.5 px-6 rounded-xl transition-all shadow-md shadow-amber-500/20 disabled:opacity-50"
                 >
-                  {isSaving ? 'Guardando en base de datos...' : 'Guardar Vehículo'}
+                  {isSaving ? 'Guardando en base de datos...' : uploading ? 'Subiendo fotos...' : 'Guardar Vehículo'}
                 </button>
               </div>
             </form>
