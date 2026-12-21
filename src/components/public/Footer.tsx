@@ -89,6 +89,17 @@ export const Footer: React.FC<FooterProps> = ({ config, onNavigate }) => {
         <div className="text-[11px] text-slate-500 space-y-1">
           <p>© {new Date().getFullYear()} SHERY AUTOMOTORES S.A. Todos los derechos reservados.</p>
           <p>{config.address} · {config.city}</p>
+          <p className="pt-2">
+            Desarrollado por{' '}
+            <a
+              href="https://wa.me/595972887699?text=Hola%20%C3%93rbita%20System%2C%20vi%20la%20web%20de%20Shery%20Automotores%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-slate-700 hover:text-amber-600 transition-colors"
+            >
+              Órbita System · WhatsApp 0972 887 699
+            </a>
+          </p>
         </div>
       </div>
     </footer>
