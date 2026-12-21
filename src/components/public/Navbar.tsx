@@ -1,11 +1,10 @@
 import React from 'react';
-import { Phone, Car, Users, Mail, Compass, Shield, Sparkles, MessageCircle } from 'lucide-react';
+import { Phone, Car, Users, Mail, Compass, Sparkles, MessageCircle } from 'lucide-react';
 import { getWhatsAppLink, whatsappLabel } from '../../utils/formatters';
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (section: string) => void;
-  onOpenAdmin: () => void;
   onOpenContactModal: () => void;
   whatsappNumber: string;
 }
@@ -13,7 +12,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigate,
-  onOpenAdmin,
   onOpenContactModal,
   whatsappNumber
 }) => {
@@ -120,15 +118,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Sparkles size={14} />
             <span>Consultar</span>
-          </button>
-
-          <button
-            onClick={onOpenAdmin}
-            title="Ingreso al Sistema Administrativo Privado"
-            className="flex items-center gap-1.5 border border-amber-400 bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-black font-extrabold px-3 sm:px-4 py-2 rounded-full text-xs transition-all shadow-md shadow-amber-500/20 cursor-pointer"
-          >
-            <Shield size={14} />
-            <span>Sistema Admin</span>
           </button>
         </div>
       </div>

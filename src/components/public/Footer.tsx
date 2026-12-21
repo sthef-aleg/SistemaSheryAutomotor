@@ -1,14 +1,12 @@
 import React from 'react';
-import { Shield } from 'lucide-react';
 import { CompanyConfig } from '../../types';
 
 interface FooterProps {
   config: CompanyConfig;
   onNavigate: (section: string) => void;
-  onOpenAdmin: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ config, onNavigate, onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ config, onNavigate }) => {
   return (
     <footer className="bg-[#1A2333] text-white pt-12 pb-8 border-t border-neutral-900 relative overflow-hidden">
       {/* Decorative Brand Accent Arc matching reference mockup */}
@@ -39,13 +37,6 @@ export const Footer: React.FC<FooterProps> = ({ config, onNavigate, onOpenAdmin 
           </button>
           <button onClick={() => onNavigate('contacto')} className="hover:text-amber-400 transition-colors">
             Contacto
-          </button>
-          <button
-            onClick={onOpenAdmin}
-            className="flex items-center gap-1 text-amber-400/80 hover:text-amber-300 font-bold transition-colors"
-          >
-            <Shield size={12} />
-            <span>Sistema Privado</span>
           </button>
         </div>
 

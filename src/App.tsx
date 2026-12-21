@@ -80,7 +80,6 @@ interface AppProps {
 
 export default function App({ mode, profile, onLogout }: AppProps) {
   const isAdminMode = mode === 'admin';
-  const goToAdmin = () => window.open('/admin', '_blank');
   const [adminModule, setAdminModule] = useState('dashboard');
   const currentRole: UserRole = profile?.role ?? 'VENDEDOR';
   const [activePublicSection, setActivePublicSection] = useState('inicio');
@@ -357,7 +356,6 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       <Navbar
         activeSection={activePublicSection}
         onNavigate={handleScrollTo}
-        onOpenAdmin={goToAdmin}
         onOpenContactModal={() => setIsContactModalOpen(true)}
         whatsappNumber={config.whatsapp}
       />
@@ -526,7 +524,6 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       <Footer
         config={config}
         onNavigate={handleScrollTo}
-        onOpenAdmin={goToAdmin}
       />
 
       {/* 10. Floating WhatsApp Button */}
