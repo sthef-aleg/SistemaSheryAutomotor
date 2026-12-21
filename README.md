@@ -25,7 +25,7 @@ Web pública (catálogo de autos importados) y sistema interno de gestión, en u
    npx firebase-tools login
    npm run deploy
    ```
-7. Abrir `https://<proyecto>.web.app/admin` → **Configuración inicial** → crear el superadministrador.
+7. Abrir `https://sheryautomotores.com.py/admin` (o `https://<proyecto>.web.app/admin`) → **Configuración inicial** → crear el superadministrador.
    Después, el resto del personal se crea en **Usuarios & Accesos**.
 
 ## Roles
