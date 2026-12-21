@@ -1,0 +1,69 @@
+# Publica la web (Hosting) y las reglas de Firestore cada vez que se sube algo a main.
+# También se puede lanzar a mano: GitHub > Actions > "Publicar en Firebase" > Run workflow.
+#
+# Necesita un solo secreto en GitHub (Settings > Secrets and variables > Actions):
+#   FIREBASE_SERVICE_ACCOUNT = el archivo JSON de una cuenta de servicio de
+#   shery-automotores con el rol "Administrador de Firebase".
+# La configuración web de Firebase (lo que va en .env) se pide a Firebase al
+# momento de compilar, así que no se guarda en el repositorio.
+name: Publicar en Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_TOOLS: firebase-tools@16.0.1
+      PROJECT_ID: shery-automotores
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Credenciales de Firebase
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT en GitHub (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Crear .env con la configuración web de Firebase
+        run: |
+          npx -y "$FIREBASE_TOOLS" apps:sdkconfig WEB --project "$PROJECT_ID" --json > "$RUNNER_TEMP/sdk.json"
+          node -e '
+            const raw = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const find = o => o && typeof o === "object" ? (o.apiKey ? o : Object.values(o).map(find).find(Boolean)) : undefined;
+            const c = find(raw);
+            if (!c) { console.error("No se encontró la configuración web en la respuesta de Firebase"); process.exit(1); }
+            const keys = { apiKey: "API_KEY", authDomain: "AUTH_DOMAIN", projectId: "PROJECT_ID", storageBucket: "STORAGE_BUCKET", messagingSenderId: "MESSAGING_SENDER_ID", appId: "APP_ID" };
+            require("fs").writeFileSync(".env", Object.entries(keys).map(([k, v]) => `VITE_FIREBASE_${v}=${c[k] ?? ""}`).join("\n") + "\n");
+          ' "$RUNNER_TEMP/sdk.json"
+          cut -d= -f1 .env
+
+      - name: Revisar y compilar
+        run: npm run lint && npm run build
+
+      - name: Publicar web y reglas
+        run: npx -y "$FIREBASE_TOOLS" deploy --only hosting,firestore --project "$PROJECT_ID" --non-interactive
+
+      - name: Borrar credenciales
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
