@@ -28,10 +28,10 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     : `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en el showroom?`;
 
   return (
-    <div className="bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-slate-200 hover:border-slate-300 rounded-2xl p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-slate-300/60">
+    <div className="bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-slate-200 hover:border-slate-300 rounded-2xl p-2 sm:p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-slate-300/60">
       <div>
         {/* Top Image Container */}
-        <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3.5">
+        <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-2 sm:mb-3.5">
           <img
             src={primaryImage}
             alt={`${vehicle.make} ${vehicle.model} ${vehicle.year}`}
@@ -41,7 +41,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
 
           {isSold && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="-rotate-12 border-4 border-red-500 bg-red-600/85 text-white font-black text-2xl tracking-[0.2em] px-5 py-1 rounded-lg shadow-2xl">
+              <span className="-rotate-12 border-red-500 bg-red-600/85 text-white font-black text-sm sm:text-2xl tracking-[0.15em] sm:tracking-[0.2em] px-2.5 sm:px-5 py-0.5 sm:py-1 border-2 sm:border-4 rounded-lg shadow-2xl">
                 VENDIDO
               </span>
             </div>
@@ -51,24 +51,24 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
 
           {/* Status Badge */}
-          <div className="absolute top-2.5 left-2.5 z-10">
+          <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-10">
             {isAvailable && (
-              <span className="inline-flex items-center gap-1.5 bg-emerald-500/90 backdrop-blur-sm text-black font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-md">
+              <span className="inline-flex items-center gap-1.5 bg-emerald-500/90 backdrop-blur-sm text-black font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 <span>✓</span> Disponible
               </span>
             )}
             {isReserved && (
-              <span className="inline-flex items-center gap-1.5 bg-amber-500/90 backdrop-blur-sm text-black font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-md">
+              <span className="inline-flex items-center gap-1.5 bg-amber-500/90 backdrop-blur-sm text-black font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 Reservado
               </span>
             )}
             {isSold && (
-              <span className="inline-flex items-center gap-1.5 bg-red-600/90 backdrop-blur-sm text-white font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-md">
+              <span className="inline-flex items-center gap-1.5 bg-red-600/90 backdrop-blur-sm text-white font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 Vendido
               </span>
             )}
             {!isAvailable && !isReserved && !isSold && (
-              <span className="inline-flex items-center gap-1.5 bg-neutral-700/90 text-white font-medium text-[11px] px-2.5 py-0.5 rounded-full shadow-md">
+              <span className="inline-flex items-center gap-1.5 bg-neutral-700/90 text-white font-medium text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 {vehicle.status}
               </span>
             )}
@@ -81,7 +81,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
               setIsFavorite(!isFavorite);
             }}
             aria-label="Agregar a favoritos"
-            className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+            className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
           >
             <Heart
               size={16}
@@ -92,18 +92,18 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
 
         {/* Title: Make & Model */}
         <div className="mb-1.5">
-          <h3 className="font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+          <h3 className="font-extrabold text-sm sm:text-lg text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
             {vehicle.make} {vehicle.model}
           </h3>
           {vehicle.version && (
-            <p className="text-[11px] text-slate-600 font-medium truncate">
+            <p className="text-[10px] sm:text-[11px] text-slate-600 font-medium truncate">
               {vehicle.version}
             </p>
           )}
         </div>
 
         {/* Specs Metadata: Clean unboxed text with dots (§1.A Zero-Pill) */}
-        <div className="flex items-center gap-2 text-xs text-slate-600 mb-3.5 flex-wrap">
+        <div className="flex items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5 text-[10px] sm:text-xs text-slate-600 mb-2 sm:mb-3.5 flex-wrap">
           <span>{vehicle.year}</span>
           <span aria-hidden="true" className="text-slate-400">·</span>
           <span>{formatKm(vehicle.km)}</span>
@@ -113,39 +113,39 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
       </div>
 
       {/* Price & Action Row */}
-      <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+      <div className="pt-2 sm:pt-3 border-t border-slate-200 flex flex-col gap-2">
         <div>
           <span className="text-[10px] text-slate-500 uppercase font-semibold block leading-none mb-0.5">
             {isSold ? 'Estado' : 'Precio'}
           </span>
           {isSold ? (
-            <p className="font-extrabold text-base sm:text-lg text-red-400 tracking-tight leading-none">
+            <p className="font-extrabold text-sm sm:text-lg text-red-600 tracking-tight leading-none">
               Vendido
             </p>
           ) : (
-            <p className="font-extrabold text-base sm:text-lg text-sky-600 font-mono tracking-tight leading-none">
+            <p className="font-extrabold text-sm sm:text-lg text-sky-600 font-mono tracking-tight leading-none whitespace-nowrap">
               {formatGs(vehicle.priceGs)}
             </p>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <a
             href={getWhatsAppLink(whatsappNumber, waMessage)}
             target="_blank"
             rel="noopener noreferrer"
             title={isSold ? 'Pedir uno similar por WhatsApp' : 'Consultar por WhatsApp'}
-            className="w-8 h-8 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 flex items-center justify-center transition-colors"
+            className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 flex items-center justify-center transition-colors"
           >
             <MessageCircle size={15} />
           </a>
 
           <button
             onClick={() => onSelect(vehicle)}
-            className="inline-flex items-center gap-1.5 border border-slate-300 hover:border-slate-300 bg-slate-100 hover:bg-slate-100 text-slate-800 hover:text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-full transition-all"
+            className="flex-1 min-w-0 justify-center inline-flex items-center gap-1.5 border border-slate-300 hover:border-slate-300 bg-slate-100 hover:bg-slate-100 text-slate-800 hover:text-slate-900 text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-full transition-all whitespace-nowrap"
           >
             <span>Ver detalle</span>
-            <ArrowRight size={13} />
+            <ArrowRight size={13} className="hidden sm:block shrink-0" />
           </button>
         </div>
       </div>
