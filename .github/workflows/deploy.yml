@@ -1,4 +1,6 @@
-# Publica la web (Hosting) y las reglas de Firestore cada vez que se sube algo a main.
+# Publica la web (Hosting) cada vez que se sube algo a main.
+# Las reglas de Firestore (firestore.rules) se publican a mano: se pegan en
+# Consola de Firebase > Firestore > Reglas > Publicar.
 # También se puede lanzar a mano: GitHub > Actions > "Publicar en Firebase" > Run workflow.
 #
 # Necesita un solo secreto en GitHub (Settings > Secrets and variables > Actions):
@@ -63,15 +65,6 @@ jobs:
 
       - name: Publicar la web
         run: npx -y "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT_ID" --non-interactive
-
-      # Las reglas van aparte: si la cuenta de servicio no tiene permiso, la web
-      # igual queda publicada y aquí se avisa qué falta.
-      - name: Publicar reglas de Firestore
-        run: |
-          if ! npx -y "$FIREBASE_TOOLS" deploy --only firestore --project "$PROJECT_ID" --non-interactive; then
-            echo "::error::La web se publicó, pero las reglas no. A la cuenta de servicio le falta el rol 'Consumidor de Service Usage' (y 'Administrador de Firebase') en Google Cloud > IAM."
-            exit 1
-          fi
 
       - name: Borrar credenciales
         if: always()
