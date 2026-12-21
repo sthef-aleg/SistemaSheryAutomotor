@@ -9,7 +9,7 @@ interface TrustStripProps {
 export const TrustStrip: React.FC<TrustStripProps> = ({ whatsappNumber }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 my-12">
-      <div className="bg-[#121824] border border-neutral-800 rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="bg-[#283550] border border-neutral-800 rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
         {/* 4 Feature Items */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full lg:w-auto flex-1">
           <div className="flex items-center gap-3">

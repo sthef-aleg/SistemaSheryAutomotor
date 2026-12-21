@@ -89,7 +89,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
           return (
             <div
               key={seller.id}
-              className="bg-[#121824] border border-neutral-800 rounded-2xl p-6 space-y-4 hover:border-neutral-700 transition-colors shadow-xl relative"
+              className="bg-[#283550] border border-neutral-800 rounded-2xl p-6 space-y-4 hover:border-neutral-700 transition-colors shadow-xl relative"
             >
               {/* Header */}
               <div className="flex items-start justify-between">
@@ -117,7 +117,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
               </div>
 
               {/* Commission Rate Badge */}
-              <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800 flex items-center justify-between text-xs">
+              <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800 flex items-center justify-between text-xs">
                 <span className="text-neutral-400 font-medium">Comisión pactada:</span>
                 <span className="font-mono font-black text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-lg border border-amber-400/25">
                   {seller.commissionRate}% por venta
@@ -126,12 +126,12 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
 
               {/* Sales Metrics */}
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                   <span className="text-[10px] text-neutral-500 uppercase block mb-0.5">Operaciones</span>
                   <span className="font-mono font-black text-white text-base">{seller.salesCount}</span>
                 </div>
 
-                <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                   <span className="text-[10px] text-neutral-500 uppercase block mb-0.5">Total Vendido</span>
                   <span className="font-mono font-black text-blue-400 text-xs truncate block">
                     {formatGs(seller.totalSoldGs)}
@@ -160,7 +160,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0E1420] border border-neutral-700 p-6 rounded-2xl max-w-md w-full space-y-4 text-xs text-white">
+          <div className="bg-[#243147] border border-neutral-700 p-6 rounded-2xl max-w-md w-full space-y-4 text-xs text-white">
             <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
               <h3 className="font-bold text-base">
                 {editingSeller.id ? 'Editar Vendedor' : 'Registrar Nuevo Asesor'}
@@ -178,7 +178,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
                   required
                   value={editingSeller.name || ''}
                   onChange={e => setEditingSeller({ ...editingSeller, name: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -189,7 +189,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
                   required
                   value={editingSeller.email || ''}
                   onChange={e => setEditingSeller({ ...editingSeller, email: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -199,7 +199,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
                   type="tel"
                   value={editingSeller.phone || ''}
                   onChange={e => setEditingSeller({ ...editingSeller, phone: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                 />
               </div>
 
@@ -214,7 +214,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
                     required
                     value={editingSeller.commissionRate || 3.0}
                     onChange={e => setEditingSeller({ ...editingSeller, commissionRate: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-amber-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-amber-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -225,7 +225,7 @@ export const SellersModule: React.FC<SellersModuleProps> = ({
                     step="50000000"
                     value={editingSeller.targetGs || 800000000}
                     onChange={e => setEditingSeller({ ...editingSeller, targetGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
               </div>

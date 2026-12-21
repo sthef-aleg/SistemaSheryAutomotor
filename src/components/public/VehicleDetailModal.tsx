@@ -109,9 +109,9 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-      <div className="bg-[#0E1420] border border-neutral-700/80 rounded-2xl sm:rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-white">
+      <div className="bg-[#243147] border border-neutral-700/80 rounded-2xl sm:rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-white">
         {/* Top Header sticky bar */}
-        <div className="sticky top-0 z-20 bg-[#0E1420]/95 backdrop-blur-md border-b border-neutral-800 px-5 sm:px-8 py-4 flex items-center justify-between">
+        <div className="sticky top-0 z-20 bg-[#243147]/95 backdrop-blur-md border-b border-neutral-800 px-5 sm:px-8 py-4 flex items-center justify-between">
           <div>
             <span className="text-[10px] text-amber-400 font-bold uppercase tracking-widest block">
               Ficha Técnica Oficial
@@ -175,7 +175,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             </div>
 
             {/* Quick Specs & Direct CTAs (5 cols) */}
-            <div className="lg:col-span-5 bg-[#141C2A] border border-neutral-800 rounded-2xl p-5 space-y-5">
+            <div className="lg:col-span-5 bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-5">
               <div>
                 <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold block mb-1">
                   Precio Contado / Financiado
@@ -193,7 +193,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
               {/* Quick Specs Icons */}
               <div className="grid grid-cols-2 gap-2.5 text-xs text-neutral-300">
-                <div className="bg-[#0E1420] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
+                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
                   <Calendar size={16} className="text-amber-400 shrink-0" />
                   <div>
                     <span className="text-[10px] text-neutral-500 block">Año</span>
@@ -201,7 +201,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#0E1420] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
+                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
                   <Gauge size={16} className="text-amber-400 shrink-0" />
                   <div>
                     <span className="text-[10px] text-neutral-500 block">Kilometraje</span>
@@ -209,7 +209,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#0E1420] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
+                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
                   <Fuel size={16} className="text-amber-400 shrink-0" />
                   <div>
                     <span className="text-[10px] text-neutral-500 block">Combustible</span>
@@ -217,7 +217,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#0E1420] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
+                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
                   <MapPin size={16} className="text-amber-400 shrink-0" />
                   <div>
                     <span className="text-[10px] text-neutral-500 block">Ubicación</span>
@@ -279,7 +279,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               )}
 
               {/* Simulator of Cuotas Estimadas */}
-              <div className="bg-[#141C2A] border border-neutral-800 rounded-2xl p-5 space-y-4">
+              <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                   <Calculator size={17} />
                   <span>Simulador Estimado de Financiación (Gs.)</span>
@@ -323,7 +323,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-700/80 flex items-center justify-between">
+                <div className="bg-[#243147] p-3 rounded-xl border border-neutral-700/80 flex items-center justify-between">
                   <span className="text-xs text-neutral-400">Cuota mensual estimada:</span>
                   <span className="text-base sm:text-lg font-black text-amber-400 font-mono">
                     {formatGs(estimatedMonthlyGs)} / mes
@@ -338,7 +338,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Technical Sheet & Lead Form (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Detailed Specs Table */}
-              <div className="bg-[#141C2A] border border-neutral-800 rounded-2xl p-5">
+              <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
                 <h4 className="text-xs font-bold uppercase text-neutral-400 tracking-wider mb-3">
                   Especificaciones Detalladas
                 </h4>
@@ -375,7 +375,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               </div>
 
               {/* Lead Request / Reserve Form */}
-              <div id="modal-lead-form" className="bg-[#141C2A] border border-neutral-800 rounded-2xl p-5">
+              <div id="modal-lead-form" className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
                 <h4 className="text-sm font-bold text-white mb-1">
                   ¿Te interesa este {vehicle.make} {vehicle.model}?
                 </h4>
@@ -393,7 +393,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-3">
-                    <div className="flex gap-2 p-1 bg-[#0E1420] rounded-xl text-xs">
+                    <div className="flex gap-2 p-1 bg-[#243147] rounded-xl text-xs">
                       <button
                         type="button"
                         onClick={() => setRequestType('info')}
@@ -430,7 +430,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Nombre y Apellido *"
                         value={clientName}
                         onChange={e => setClientName(e.target.value)}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -441,7 +441,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Teléfono / WhatsApp (ej: 0981 123 456) *"
                         value={clientPhone}
                         onChange={e => setClientPhone(e.target.value)}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -451,7 +451,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Correo electrónico (opcional)"
                         value={clientEmail}
                         onChange={e => setClientEmail(e.target.value)}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 

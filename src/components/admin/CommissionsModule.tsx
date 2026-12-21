@@ -66,13 +66,13 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
 
       {/* KPI Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-neutral-400 font-semibold block mb-1">Total Comisiones Generadas</span>
           <p className="text-2xl font-black text-white font-mono">{formatGs(totalCommissionsGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">{commissions.length} registros</span>
         </div>
 
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-amber-400 font-semibold block mb-1">Pendientes de Aprobación</span>
           <p className="text-2xl font-black text-amber-400 font-mono">{formatGs(pendingCommissionsGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">
@@ -80,7 +80,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
           </span>
         </div>
 
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-emerald-400 font-semibold block mb-1">Comisiones Pagadas</span>
           <p className="text-2xl font-black text-emerald-400 font-mono">{formatGs(paidCommissionsGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">
@@ -91,7 +91,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
 
       {/* Seller Rates Config Strip */}
       {canManage && (
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl space-y-3">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
               <Percent size={14} className="text-amber-400" />
@@ -104,7 +104,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
             {sellers.map(s => (
               <div
                 key={s.id}
-                className="bg-[#0E1420] border border-neutral-800 p-3.5 rounded-xl flex items-center justify-between text-xs"
+                className="bg-[#243147] border border-neutral-800 p-3.5 rounded-xl flex items-center justify-between text-xs"
               >
                 <div>
                   <h4 className="font-bold text-white">{s.name}</h4>
@@ -131,7 +131,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
       )}
 
       {/* Filter row */}
-      <div className="bg-[#121824] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="bg-[#283550] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2">
           <Filter size={14} className="text-neutral-400" />
           <span className="font-bold text-neutral-300">Filtrar Comisiones:</span>
@@ -141,7 +141,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="bg-[#0E1420] text-neutral-300 py-2 px-3 rounded-xl border border-neutral-700"
+            className="bg-[#243147] text-neutral-300 py-2 px-3 rounded-xl border border-neutral-700"
           >
             <option value="all">Todos los estados</option>
             <option value="Pendiente">Pendiente</option>
@@ -153,7 +153,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
           <select
             value={sellerFilter}
             onChange={e => setSellerFilter(e.target.value)}
-            className="bg-[#0E1420] text-neutral-300 py-2 px-3 rounded-xl border border-neutral-700"
+            className="bg-[#243147] text-neutral-300 py-2 px-3 rounded-xl border border-neutral-700"
           >
             <option value="all">Todos los vendedores</option>
             {sellers.map(s => (
@@ -166,11 +166,11 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
       </div>
 
       {/* Commissions Table */}
-      <div className="bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#0E1420] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+              <tr className="bg-[#243147] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                 <th className="py-3 px-4">Operación</th>
                 <th className="py-3 px-3">Vendedor</th>
                 <th className="py-3 px-3">Vehículo</th>
@@ -190,7 +190,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
                 </tr>
               ) : (
                 filteredCommissions.map(com => (
-                  <tr key={com.id} className="hover:bg-[#161F2E] transition-colors">
+                  <tr key={com.id} className="hover:bg-[#2E3C58] transition-colors">
                     <td className="py-3 px-4 font-mono font-bold text-neutral-300">
                       {com.saleId}
                     </td>
@@ -264,7 +264,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
       {/* Adjust Rate Modal */}
       {editingSeller && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0E1420] border border-neutral-700 p-6 rounded-2xl max-w-sm w-full space-y-4 text-xs text-white">
+          <div className="bg-[#243147] border border-neutral-700 p-6 rounded-2xl max-w-sm w-full space-y-4 text-xs text-white">
             <h3 className="font-bold text-base">Ajustar Porcentaje de Comisión</h3>
             <p className="text-neutral-400">
               Vendedor: <strong className="text-white">{editingSeller.name}</strong>
@@ -279,7 +279,7 @@ export const CommissionsModule: React.FC<CommissionsModuleProps> = ({
                 max="10"
                 value={newRate}
                 onChange={e => setNewRate(Number(e.target.value))}
-                className="w-full bg-[#141C2A] text-amber-400 font-bold text-base py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                className="w-full bg-[#2B3954] text-amber-400 font-bold text-base py-2 px-3 rounded-xl border border-neutral-700 font-mono"
               />
             </div>
 

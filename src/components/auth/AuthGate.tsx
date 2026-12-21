@@ -111,15 +111,15 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
 /* ----------------------------------------------------------------------- */
 
 const input =
-  'w-full bg-[#121824] border border-neutral-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none';
+  'w-full bg-[#283550] border border-neutral-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none';
 const btnPrimary =
   'w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm py-2.5 rounded-xl transition-colors disabled:opacity-60 cursor-pointer';
 const btnSecondary =
   'w-full text-sm text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500 py-2.5 rounded-xl cursor-pointer';
 
 const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="min-h-screen bg-[#07090E] text-white flex items-center justify-center p-4 font-sans">
-    <div className="w-full max-w-sm bg-[#0C111A] border border-neutral-800 rounded-2xl p-6 shadow-2xl">
+  <div className="min-h-screen bg-[#1C2536] text-white flex items-center justify-center p-4 font-sans">
+    <div className="w-full max-w-sm bg-[#1F2839] border border-neutral-800 rounded-2xl p-6 shadow-2xl">
       <img src="/logo.png" alt="Shery Automotores" className="w-14 h-14 mx-auto mb-2" />
       <p className="text-center text-[11px] text-amber-400 font-bold tracking-widest uppercase mb-5">
         Shery Automotores · Sistema

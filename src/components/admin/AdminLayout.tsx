@@ -58,9 +58,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-white flex flex-col lg:flex-row font-sans">
+    <div className="min-h-screen bg-[#1C2536] text-white flex flex-col lg:flex-row font-sans">
       {/* Sidebar */}
-      <aside className="w-full lg:w-72 lg:min-h-screen bg-[#0C111A] border-b lg:border-b-0 lg:border-r border-neutral-800/80 flex flex-col justify-between shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-40">
+      <aside className="w-full lg:w-72 lg:min-h-screen bg-[#1F2839] border-b lg:border-b-0 lg:border-r border-neutral-800/80 flex flex-col justify-between shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-40">
         <div>
           {/* Marca */}
           <div className="p-4 lg:p-5 border-b border-neutral-800 flex items-center justify-between">
@@ -86,7 +86,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
           <div className={`${menuOpen ? 'block' : 'hidden'} lg:block`}>
             {/* Usuario conectado */}
-            <div className="p-4 bg-[#111723] border-b border-neutral-800/80">
+            <div className="p-4 bg-[#27344B] border-b border-neutral-800/80">
               <p className="text-sm font-bold text-white truncate">{profile.displayName || profile.email}</p>
               <p className="text-[11px] text-neutral-400 truncate">{profile.email}</p>
               <span className="inline-block mt-2 text-[10px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">
@@ -140,7 +140,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
       {/* Contenido */}
       <div className="flex-1 flex flex-col min-h-screen overflow-x-hidden">
-        <header className="bg-[#0C111A]/80 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30">
+        <header className="bg-[#1F2839]/80 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30">
           <h2 className="text-base font-extrabold text-white">
             {menuItems.find(m => m.id === currentModule)?.label || currentModule}
           </h2>
@@ -148,7 +148,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             {ROLE_LABELS[role]}
           </span>
         </header>
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#07090E]">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#1C2536]">{children}</main>
       </div>
     </div>
   );

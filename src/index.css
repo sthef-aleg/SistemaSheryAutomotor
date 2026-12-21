@@ -4,8 +4,8 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --color-shery-gold: #FFC107;
   --color-shery-blue: #007BFF;
-  --color-shery-dark: #07090E;
-  --color-shery-dark-card: #121824;
+  --color-shery-dark: #1C2536;
+  --color-shery-dark-card: #283550;
 }
 
 @keyframes fadeIn {
@@ -29,10 +29,10 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0E14;
+  background: #1C2536;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #3A4A66;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

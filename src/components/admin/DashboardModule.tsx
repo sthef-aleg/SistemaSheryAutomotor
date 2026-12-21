@@ -63,7 +63,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Top Welcome & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0E1420] border border-neutral-800 p-6 rounded-3xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#243147] border border-neutral-800 p-6 rounded-3xl">
         <div>
           <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1">
             Resumen General de Operaciones
@@ -112,7 +112,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         {/* Total Stock */}
         <div
           onClick={() => onNavigateModule('inventario')}
-          className="bg-[#121824] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#151D2C] group"
+          className="bg-[#283550] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#2C3A55] group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-neutral-400 font-semibold">Total Vehículos</span>
@@ -131,7 +131,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         {/* Solicitudes de Importación */}
         <div
           onClick={() => onNavigateModule('importaciones')}
-          className="bg-[#121824] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#151D2C] group"
+          className="bg-[#283550] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#2C3A55] group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-neutral-400 font-semibold">Importaciones por Pedido</span>
@@ -146,7 +146,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         {/* Clientes CRM */}
         <div
           onClick={() => onNavigateModule('crm')}
-          className="bg-[#121824] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#151D2C] group"
+          className="bg-[#283550] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#2C3A55] group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-neutral-400 font-semibold">Clientes en CRM</span>
@@ -161,7 +161,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         {/* Ventas o Comisiones según rol */}
         <div
           onClick={() => onNavigateModule(!isSeller ? 'finanzas' : 'comisiones')}
-          className="bg-[#121824] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#151D2C] group"
+          className="bg-[#283550] border border-neutral-800 hover:border-neutral-700 p-5 rounded-2xl cursor-pointer transition-all hover:bg-[#2C3A55] group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-neutral-400 font-semibold">
@@ -183,7 +183,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
       {/* Secondary Status Breakdown Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Fleet Distribution by Status (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 p-6 rounded-2xl space-y-4">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">Estado de la Flota e Inventario</h3>
             <span className="text-xs text-neutral-500 font-mono">{totalVehicles} unidades</span>
@@ -265,7 +265,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         </div>
 
         {/* Vehicles by Make (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 p-6 rounded-2xl space-y-4">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">Vehículos por Marca</h3>
             <button
@@ -281,7 +281,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
             {Object.entries(makeCounts).map(([make, count]) => (
               <div
                 key={make}
-                className="bg-[#0E1420] border border-neutral-800/80 p-3 rounded-xl flex items-center justify-between"
+                className="bg-[#243147] border border-neutral-800/80 p-3 rounded-xl flex items-center justify-between"
               >
                 <span className="text-xs font-semibold text-neutral-300">{make}</span>
                 <span className="text-xs font-black text-amber-400 font-mono bg-amber-400/10 px-2 py-0.5 rounded-md">
@@ -296,7 +296,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
       {/* Recent Import Requests & Reservations Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Latest Import Requests (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 p-6 rounded-2xl space-y-4">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Compass size={16} className="text-amber-400" />
@@ -334,7 +334,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         </div>
 
         {/* Current Active Reservations (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 p-6 rounded-2xl space-y-4">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <CalendarCheck size={16} className="text-emerald-400" />

@@ -144,7 +144,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-[#121824] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#283550] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex-1 min-w-[200px] relative">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -152,7 +152,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
             placeholder="Buscar por nombre, teléfono o email..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full bg-[#0E1420] text-white text-xs pl-9 pr-3 py-2.5 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+            className="w-full bg-[#243147] text-white text-xs pl-9 pr-3 py-2.5 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
           />
         </div>
 
@@ -160,7 +160,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="bg-[#0E1420] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+            className="bg-[#243147] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
           >
             <option value="all">Todos los estados</option>
             <option value="Nuevo">Nuevo</option>
@@ -176,7 +176,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
           <select
             value={originFilter}
             onChange={e => setOriginFilter(e.target.value)}
-            className="bg-[#0E1420] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+            className="bg-[#243147] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
           >
             <option value="all">Todos los orígenes</option>
             <option value="Web">Web</option>
@@ -192,11 +192,11 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
       {/* Main CRM Grid: Clients Table (7 cols) + Follow-up Details (5 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Clients Table (7 cols) */}
-        <div className="lg:col-span-7 bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="lg:col-span-7 bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#0E1420] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+                <tr className="bg-[#243147] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                   <th className="py-3 px-3.5">Cliente</th>
                   <th className="py-3 px-3">Estado</th>
                   <th className="py-3 px-3">Vehículo de Interés</th>
@@ -219,7 +219,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                         key={c.id}
                         onClick={() => setSelectedClient(c)}
                         className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-[#182335]' : 'hover:bg-[#151D2C]'
+                          isSelected ? 'bg-[#182335]' : 'hover:bg-[#2C3A55]'
                         }`}
                       >
                         <td className="py-3 px-3.5">
@@ -280,7 +280,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
         </div>
 
         {/* Client Detail & Follow-up Timeline Right (5 cols) */}
-        <div className="lg:col-span-5 bg-[#121824] border border-neutral-800 rounded-2xl p-5 space-y-5">
+        <div className="lg:col-span-5 bg-[#283550] border border-neutral-800 rounded-2xl p-5 space-y-5">
           {selectedClient ? (
             <>
               {/* Selected Client Card Header */}
@@ -304,7 +304,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
               </div>
 
               {/* Interest Vehicle */}
-              <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800 text-xs">
+              <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800 text-xs">
                 <span className="text-[10px] text-neutral-500 uppercase font-bold block mb-0.5">
                   Vehículo de Interés
                 </span>
@@ -343,7 +343,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                     placeholder={`Escribir detalle de ${newNoteType}...`}
                     value={newNoteText}
                     onChange={e => setNewNoteText(e.target.value)}
-                    className="flex-1 bg-[#0E1420] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="flex-1 bg-[#243147] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                   <button
                     type="submit"
@@ -368,7 +368,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                     selectedClient.notes.map(note => (
                       <div
                         key={note.id}
-                        className="bg-[#0E1420] border border-neutral-800/80 p-3 rounded-xl text-xs space-y-1"
+                        className="bg-[#243147] border border-neutral-800/80 p-3 rounded-xl text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between text-[10px] text-neutral-400">
                           <span className="font-bold text-blue-400">{note.type}</span>
@@ -394,7 +394,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
       {/* CREATE / EDIT CLIENT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-5 text-white">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-5 text-white">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <h3 className="text-lg font-bold">
                 {editingClient.id ? 'Editar Cliente' : 'Registrar Nuevo Cliente'}
@@ -413,7 +413,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                   placeholder="Nombre y Apellido"
                   value={editingClient.name || ''}
                   onChange={e => setEditingClient({ ...editingClient, name: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                     placeholder="0981 123 456"
                     value={editingClient.phone || ''}
                     onChange={e => setEditingClient({ ...editingClient, phone: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -437,7 +437,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                     placeholder="cliente@ejemplo.com"
                     value={editingClient.email || ''}
                     onChange={e => setEditingClient({ ...editingClient, email: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
                   />
                 </div>
               </div>
@@ -448,7 +448,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                   <select
                     value={editingClient.origin || 'Presencial'}
                     onChange={e => setEditingClient({ ...editingClient, origin: e.target.value as ClientOrigin })}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
                   >
                     <option value="Web">Web</option>
                     <option value="WhatsApp">WhatsApp</option>
@@ -464,7 +464,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                   <select
                     value={editingClient.status || 'Nuevo'}
                     onChange={e => setEditingClient({ ...editingClient, status: e.target.value as ClientStatus })}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700 capitalize"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700 capitalize"
                   >
                     <option value="Nuevo">Nuevo</option>
                     <option value="Contactado">Contactado</option>
@@ -491,7 +491,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                         interestVehicleName: veh ? `${veh.make} ${veh.model} ${veh.year}` : ''
                       });
                     }}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
                   >
                     <option value="">Seleccionar vehículo...</option>
                     {vehicles.map(v => (
@@ -507,7 +507,7 @@ export const CrmModule: React.FC<CrmModuleProps> = ({
                   <select
                     value={editingClient.assignedSellerId || ''}
                     onChange={e => setEditingClient({ ...editingClient, assignedSellerId: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2.5 px-3 rounded-xl border border-neutral-700"
                   >
                     <option value="">Seleccionar vendedor...</option>
                     {sellers.map(s => (

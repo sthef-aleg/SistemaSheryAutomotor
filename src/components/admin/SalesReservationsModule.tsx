@@ -155,7 +155,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="bg-[#121824] p-1 rounded-xl border border-neutral-800 flex text-xs">
+          <div className="bg-[#283550] p-1 rounded-xl border border-neutral-800 flex text-xs">
             <button
               onClick={() => setActiveTab('reservas')}
               className={`px-4 py-2 rounded-lg font-bold transition-all ${
@@ -210,11 +210,11 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
 
       {/* RESERVAS TAB */}
       {activeTab === 'reservas' && (
-        <div className="bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#0E1420] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+                <tr className="bg-[#243147] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                   <th className="py-3.5 px-4">Vehículo</th>
                   <th className="py-3.5 px-3">Cliente</th>
                   <th className="py-3.5 px-3">Asesor</th>
@@ -233,7 +233,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   </tr>
                 ) : (
                   reservations.map(res => (
-                    <tr key={res.id} className="hover:bg-[#161F2E] transition-colors">
+                    <tr key={res.id} className="hover:bg-[#2E3C58] transition-colors">
                       <td className="py-3 px-4 font-bold text-white">
                         {res.vehicleName}
                       </td>
@@ -313,11 +313,11 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
 
       {/* VENTAS TAB */}
       {activeTab === 'ventas' && (
-        <div className="bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#0E1420] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+                <tr className="bg-[#243147] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                   <th className="py-3.5 px-4">Operación</th>
                   <th className="py-3.5 px-3">Vehículo</th>
                   <th className="py-3.5 px-3">Cliente</th>
@@ -336,7 +336,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   </tr>
                 ) : (
                   sales.map(s => (
-                    <tr key={s.id} className="hover:bg-[#161F2E] transition-colors">
+                    <tr key={s.id} className="hover:bg-[#2E3C58] transition-colors">
                       <td className="py-3 px-4 font-mono font-bold text-amber-400">
                         {s.id}
                       </td>
@@ -381,7 +381,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
       {/* CREATE RESERVATION MODAL */}
       {isResModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-lg w-full p-6 space-y-4 text-white text-xs">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-lg w-full p-6 space-y-4 text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <CalendarCheck size={18} className="text-amber-400" />
@@ -399,7 +399,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   required
                   value={resForm.vehicleId}
                   onChange={e => setResForm({ ...resForm, vehicleId: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 >
                   <option value="">Seleccione vehículo disponible...</option>
                   {availableVehicles.map(v => (
@@ -419,7 +419,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   required
                   value={resForm.clientId}
                   onChange={e => setResForm({ ...resForm, clientId: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 >
                   <option value="">Seleccione cliente...</option>
                   {clients.map(c => (
@@ -436,7 +436,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   <select
                     value={resForm.sellerId}
                     onChange={e => setResForm({ ...resForm, sellerId: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   >
                     {sellers.map(s => (
                       <option key={s.id} value={s.id}>
@@ -454,7 +454,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                     max="30"
                     value={resForm.expiryDays}
                     onChange={e => setResForm({ ...resForm, expiryDays: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   />
                 </div>
               </div>
@@ -467,7 +467,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   step="1000000"
                   value={resForm.downPaymentGs}
                   onChange={e => setResForm({ ...resForm, downPaymentGs: Number(e.target.value) })}
-                  className="w-full bg-[#141C2A] text-emerald-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                  className="w-full bg-[#2B3954] text-emerald-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                 />
               </div>
 
@@ -478,7 +478,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   placeholder="Detalle de recibo de seña, condiciones..."
                   value={resForm.notes}
                   onChange={e => setResForm({ ...resForm, notes: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white p-2.5 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white p-2.5 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -506,7 +506,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
       {/* CONFIRM SALE MODAL */}
       {isSaleModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-4 text-white text-xs">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-4 text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <ShoppingBag size={18} className="text-blue-400" />
@@ -534,7 +534,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                       downPaymentGs: price - saleForm.discountGs
                     });
                   }}
-                  className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 >
                   <option value="">Seleccione vehículo...</option>
                   {vehicles.filter(v => v.status !== 'vendido').map(v => (
@@ -552,7 +552,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                     required
                     value={saleForm.clientId}
                     onChange={e => setSaleForm({ ...saleForm, clientId: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   >
                     <option value="">Seleccione cliente...</option>
                     {clients.map(c => (
@@ -568,7 +568,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   <select
                     value={saleForm.sellerId}
                     onChange={e => setSaleForm({ ...saleForm, sellerId: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   >
                     {sellers.map(s => (
                       <option key={s.id} value={s.id}>
@@ -589,7 +589,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                       const p = Number(e.target.value);
                       setSaleForm({ ...saleForm, salePriceGs: p, finalPriceGs: p - saleForm.discountGs });
                     }}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -602,12 +602,12 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                       const d = Number(e.target.value);
                       setSaleForm({ ...saleForm, discountGs: d, finalPriceGs: saleForm.salePriceGs - d });
                     }}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-[#141C2A] p-3 rounded-xl border border-neutral-800">
+              <div className="grid grid-cols-2 gap-3 bg-[#2B3954] p-3 rounded-xl border border-neutral-800">
                 <div>
                   <label className="font-bold text-blue-400 block mb-1 uppercase">Precio Final Cerrado (Gs.) *</label>
                   <input
@@ -615,7 +615,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                     required
                     value={saleForm.finalPriceGs}
                     onChange={e => setSaleForm({ ...saleForm, finalPriceGs: Number(e.target.value) })}
-                    className="w-full bg-[#0E1420] text-blue-300 font-black py-2 px-3 rounded-xl border border-blue-500/40 font-mono text-sm"
+                    className="w-full bg-[#243147] text-blue-300 font-black py-2 px-3 rounded-xl border border-blue-500/40 font-mono text-sm"
                   />
                 </div>
 
@@ -624,7 +624,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   <select
                     value={saleForm.paymentMethod}
                     onChange={e => setSaleForm({ ...saleForm, paymentMethod: e.target.value as PaymentMethod })}
-                    className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   >
                     <option value="Contado">Contado</option>
                     <option value="Financiado Propio">Financiado Propio</option>
@@ -641,7 +641,7 @@ export const SalesReservationsModule: React.FC<SalesReservationsModuleProps> = (
                   placeholder="Número de factura, transferencia bancaria, fecha de entrega pactada..."
                   value={saleForm.notes}
                   onChange={e => setSaleForm({ ...saleForm, notes: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white p-2.5 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white p-2.5 rounded-xl border border-neutral-700"
                 />
               </div>
 

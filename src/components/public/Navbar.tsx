@@ -18,7 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   whatsappNumber
 }) => {
   return (
-    <header className="sticky top-0 z-50 bg-[#070A0F]/90 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-8 lg:px-16 py-3.5 transition-all">
+    <header className="sticky top-0 z-50 bg-[#1C2536]/90 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-8 lg:px-16 py-3.5 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <button
@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Desktop Nav Pills */}
-        <nav className="hidden lg:flex items-center bg-[#101622] p-1.5 rounded-full border border-neutral-800/90 shadow-inner">
+        <nav className="hidden lg:flex items-center bg-[#26334A] p-1.5 rounded-full border border-neutral-800/90 shadow-inner">
           <button
             onClick={() => onNavigate('inicio')}
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={getWhatsAppLink(whatsappNumber, 'Hola Shery Automotores, me gustaría consultar por los vehículos disponibles.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 border border-neutral-700/80 bg-[#101622] hover:bg-neutral-800/70 text-neutral-200 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
+            className="hidden sm:flex items-center gap-2 border border-neutral-700/80 bg-[#26334A] hover:bg-neutral-800/70 text-neutral-200 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
           >
             <MessageCircle size={15} className="text-emerald-400" />
             <span className="font-mono">{whatsappLabel(whatsappNumber)}</span>

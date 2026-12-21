@@ -189,7 +189,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-[#121824] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#283550] border border-neutral-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex-1 min-w-[200px] relative">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -197,7 +197,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
             placeholder="Buscar por VIN, Marca o Modelo..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full bg-[#0E1420] text-white text-xs pl-9 pr-3 py-2.5 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+            className="w-full bg-[#243147] text-white text-xs pl-9 pr-3 py-2.5 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
           />
         </div>
 
@@ -205,7 +205,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
           <select
             value={makeFilter}
             onChange={e => setMakeFilter(e.target.value)}
-            className="bg-[#0E1420] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+            className="bg-[#243147] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
           >
             <option value="all">Todas las marcas</option>
             {uniqueMakes.map(m => (
@@ -218,7 +218,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="bg-[#0E1420] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+            className="bg-[#243147] text-xs text-neutral-300 py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
           >
             <option value="all">Todos los estados</option>
             <option value="disponible">Disponibles</option>
@@ -231,11 +231,11 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
       </div>
 
       {/* Vehicles Table */}
-      <div className="bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#0E1420] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+              <tr className="bg-[#243147] border-b border-neutral-800 text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                 <th className="py-3.5 px-4">Vehículo</th>
                 <th className="py-3.5 px-3">VIN / Chasis</th>
                 <th className="py-3.5 px-3">Año & Km</th>
@@ -260,7 +260,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   const marginGs = v.priceGs - totalCost;
 
                   return (
-                    <tr key={v.id} className="hover:bg-[#161F2E] transition-colors">
+                    <tr key={v.id} className="hover:bg-[#2E3C58] transition-colors">
                       {/* Vehicle Info & Image */}
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
@@ -374,7 +374,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <Car size={20} className="text-amber-400" />
@@ -400,7 +400,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="2T1BURHE7NC..."
                     value={editingVehicle.vin || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, vin: e.target.value.toUpperCase() })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
                   />
                 </div>
 
@@ -414,7 +414,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Ej: Toyota, Hyundai..."
                     value={editingVehicle.make || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, make: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -428,7 +428,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Ej: Corolla, Tucson..."
                     value={editingVehicle.model || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, model: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -444,7 +444,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Ej: GLi 2.0, Limited..."
                     value={editingVehicle.version || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, version: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -459,7 +459,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     max="2030"
                     value={editingVehicle.year || 2022}
                     onChange={e => setEditingVehicle({ ...editingVehicle, year: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -472,7 +472,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     min="0"
                     value={editingVehicle.km || 0}
                     onChange={e => setEditingVehicle({ ...editingVehicle, km: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
                   />
                 </div>
 
@@ -485,7 +485,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Blanco, Negro, Gris..."
                     value={editingVehicle.color || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, color: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   <select
                     value={editingVehicle.fuel || 'Nafta'}
                     onChange={e => setEditingVehicle({ ...editingVehicle, fuel: e.target.value as FuelType })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
                   >
                     <option value="Nafta">Nafta</option>
                     <option value="Diésel">Diésel</option>
@@ -516,7 +516,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   <select
                     value={editingVehicle.transmission || 'Automático'}
                     onChange={e => setEditingVehicle({ ...editingVehicle, transmission: e.target.value as TransmissionType })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none"
                   >
                     <option value="Automático">Automático</option>
                     <option value="Mecánico">Mecánico</option>
@@ -533,7 +533,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="2.000 cc, 1.6 Turbo..."
                     value={editingVehicle.cylinder || ''}
                     onChange={e => setEditingVehicle({ ...editingVehicle, cylinder: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -545,13 +545,13 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     type="text"
                     value={editingVehicle.location || 'Showroom Central - Asunción'}
                     onChange={e => setEditingVehicle({ ...editingVehicle, location: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
 
               {/* Status and Publish */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#141C2A] p-4 rounded-2xl border border-neutral-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#2B3954] p-4 rounded-2xl border border-neutral-800">
                 <div>
                   <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
                     Estado Operativo
@@ -559,7 +559,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   <select
                     value={editingVehicle.status || 'disponible'}
                     onChange={e => setEditingVehicle({ ...editingVehicle, status: e.target.value as VehicleStatus })}
-                    className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none font-bold capitalize"
+                    className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none font-bold capitalize"
                   >
                     <option value="disponible">Disponible (Visible en catálogo)</option>
                     <option value="reservado">Reservado (Oculto de disponibles)</option>
@@ -591,7 +591,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
 
               {/* Financial Breakdown (Visible to Admin & Gerente, hidden for sellers) */}
               {!isSeller && (
-                <div className="bg-[#141C2A] p-4 rounded-2xl border border-neutral-800 space-y-4">
+                <div className="bg-[#2B3954] p-4 rounded-2xl border border-neutral-800 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                       Finanzas y Rentabilidad (Confidencial)
@@ -611,7 +611,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                         step="1000000"
                         value={editingVehicle.buyPriceGs || 0}
                         onChange={e => setEditingVehicle({ ...editingVehicle, buyPriceGs: Number(e.target.value) })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
                       />
                     </div>
 
@@ -624,7 +624,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                         step="500000"
                         value={editingVehicle.expensesGs || 0}
                         onChange={e => setEditingVehicle({ ...editingVehicle, expensesGs: Number(e.target.value) })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 font-mono"
                       />
                     </div>
 
@@ -638,7 +638,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                         required
                         value={editingVehicle.priceGs || 0}
                         onChange={e => setEditingVehicle({ ...editingVehicle, priceGs: Number(e.target.value) })}
-                        className="w-full bg-[#0E1420] text-amber-400 font-bold text-xs py-2.5 px-3 rounded-xl border border-amber-400/50 font-mono"
+                        className="w-full bg-[#243147] text-amber-400 font-bold text-xs py-2.5 px-3 rounded-xl border border-amber-400/50 font-mono"
                       />
                     </div>
                   </div>
@@ -657,7 +657,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     required
                     value={editingVehicle.priceGs || 0}
                     onChange={e => setEditingVehicle({ ...editingVehicle, priceGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-amber-400 font-bold text-sm py-2.5 px-3 rounded-xl border border-amber-400/50 font-mono"
+                    className="w-full bg-[#2B3954] text-amber-400 font-bold text-sm py-2.5 px-3 rounded-xl border border-amber-400/50 font-mono"
                   />
                 </div>
               )}
@@ -707,7 +707,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Pegar URL de fotografía..."
                     value={newImageUrl}
                     onChange={e => setNewImageUrl(e.target.value)}
-                    className="flex-1 bg-[#141C2A] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700"
+                    className="flex-1 bg-[#2B3954] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700"
                   />
                   <button
                     type="button"
@@ -729,7 +729,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   {(editingVehicle.features || []).map((feat, idx) => (
                     <span
                       key={idx}
-                      className="bg-[#141C2A] text-neutral-200 border border-neutral-700 text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5"
+                      className="bg-[#2B3954] text-neutral-200 border border-neutral-700 text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5"
                     >
                       <span>{feat}</span>
                       <button
@@ -749,7 +749,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     placeholder="Ej: Techo solar, Tapizado de cuero, Control de carril..."
                     value={newFeatureText}
                     onChange={e => setNewFeatureText(e.target.value)}
-                    className="flex-1 bg-[#141C2A] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700"
+                    className="flex-1 bg-[#2B3954] text-white text-xs py-2 px-3 rounded-xl border border-neutral-700"
                   />
                   <button
                     type="button"
@@ -771,7 +771,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   placeholder="Detalles sobre el estado del vehículo, antecedentes, mantenimiento..."
                   value={editingVehicle.description || ''}
                   onChange={e => setEditingVehicle({ ...editingVehicle, description: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white text-xs p-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                  className="w-full bg-[#2B3954] text-white text-xs p-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                 />
               </div>
 

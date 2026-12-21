@@ -8,7 +8,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#070A0F] via-[#0B1019] to-[#070A0F] pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-neutral-900">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#1C2536] via-[#212B3E] to-[#1C2536] pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-neutral-900">
       {/* Background radial luxury lighting effects */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[450px] bg-blue-600/10 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 left-10 w-[400px] h-[300px] bg-amber-500/10 blur-[120px] pointer-events-none rounded-full" />
@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) =
 
           {/* Right Showroom Car Hero Display */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden border border-neutral-800/90 shadow-2xl bg-gradient-to-br from-neutral-900 to-[#0A0D14] group">
+            <div className="relative rounded-3xl overflow-hidden border border-neutral-800/90 shadow-2xl bg-gradient-to-br from-neutral-900 to-[#202A3C] group">
               {/* Glow overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-70" />
 

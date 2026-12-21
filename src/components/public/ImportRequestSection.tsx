@@ -53,7 +53,7 @@ export const ImportRequestSection: React.FC = () => {
   };
 
   return (
-    <section id="seccion-importacion" className="py-20 bg-gradient-to-b from-[#070A0F] via-[#0D131F] to-[#070A0F] border-t border-b border-neutral-900 relative overflow-hidden">
+    <section id="seccion-importacion" className="py-20 bg-gradient-to-b from-[#1C2536] via-[#233046] to-[#1C2536] border-t border-b border-neutral-900 relative overflow-hidden">
       {/* Background glow accents */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue-600/10 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-96 h-96 bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" />
@@ -78,7 +78,7 @@ export const ImportRequestSection: React.FC = () => {
 
             {/* Guarantees List */}
             <div className="space-y-3.5 pt-2">
-              <div className="flex items-start gap-3 bg-[#111723] p-3.5 rounded-2xl border border-neutral-800">
+              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
                 <Globe size={18} className="text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-white">Importación Multiorigen</h4>
@@ -86,7 +86,7 @@ export const ImportRequestSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 bg-[#111723] p-3.5 rounded-2xl border border-neutral-800">
+              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
                 <ShieldCheck size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-white">Inspección Mecánica Previa en Origen</h4>
@@ -94,7 +94,7 @@ export const ImportRequestSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 bg-[#111723] p-3.5 rounded-2xl border border-neutral-800">
+              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
                 <DollarSign size={18} className="text-blue-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-white">Presupuesto Cerrado en Guaraníes</h4>
@@ -106,7 +106,7 @@ export const ImportRequestSection: React.FC = () => {
 
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#121824] border border-neutral-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/80 relative">
+            <div className="bg-[#283550] border border-neutral-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/80 relative">
               {submittedCode ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
@@ -116,7 +116,7 @@ export const ImportRequestSection: React.FC = () => {
                   <p className="text-sm text-neutral-300 max-w-md mx-auto">
                     Hemos generado tu número de solicitud oficial en nuestro sistema de importaciones:
                   </p>
-                  <div className="bg-[#0B1019] border border-amber-400/50 p-4 rounded-2xl inline-block px-8">
+                  <div className="bg-[#212B3E] border border-amber-400/50 p-4 rounded-2xl inline-block px-8">
                     <span className="text-xs text-neutral-400 block mb-1 uppercase font-semibold">Código de Seguimiento</span>
                     <span className="text-2xl font-black text-amber-400 font-mono tracking-wider">{submittedCode}</span>
                   </div>
@@ -167,7 +167,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Marcelo Gómez"
                         value={formData.clientName}
                         onChange={e => setFormData({ ...formData, clientName: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -181,7 +181,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="0981 123 456"
                         value={formData.clientPhone}
                         onChange={e => setFormData({ ...formData, clientPhone: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -194,7 +194,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="correo@ejemplo.com"
                         value={formData.clientEmail}
                         onChange={e => setFormData({ ...formData, clientEmail: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -211,7 +211,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Toyota, BMW, Ford..."
                         value={formData.desiredMake}
                         onChange={e => setFormData({ ...formData, desiredMake: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -225,7 +225,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Hilux, X5, Mustang..."
                         value={formData.desiredModel}
                         onChange={e => setFormData({ ...formData, desiredModel: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -238,7 +238,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: 2020 - 2023"
                         value={formData.desiredYearRange}
                         onChange={e => setFormData({ ...formData, desiredYearRange: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -254,7 +254,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: 2.8 Turbo Diésel 4x4"
                         value={formData.desiredVersion}
                         onChange={e => setFormData({ ...formData, desiredVersion: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -267,7 +267,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Negro, Blanco, Gris..."
                         value={formData.desiredColor}
                         onChange={e => setFormData({ ...formData, desiredColor: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -280,7 +280,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Menos de 50.000 km"
                         value={formData.desiredKm}
                         onChange={e => setFormData({ ...formData, desiredKm: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -301,7 +301,7 @@ export const ImportRequestSection: React.FC = () => {
                         max="800000000"
                         value={formData.budgetGs}
                         onChange={e => setFormData({ ...formData, budgetGs: Number(e.target.value) })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
                       />
                     </div>
 
@@ -312,7 +312,7 @@ export const ImportRequestSection: React.FC = () => {
                       <select
                         value={formData.preferredCountry}
                         onChange={e => setFormData({ ...formData, preferredCountry: e.target.value })}
-                        className="w-full bg-[#0E1420] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       >
                         <option value="Estados Unidos (Miami / Florida)">Estados Unidos (Miami / Florida)</option>
                         <option value="Japón (Subastas oficiales)">Japón (Subastas oficiales)</option>
@@ -334,7 +334,7 @@ export const ImportRequestSection: React.FC = () => {
                       placeholder="Ej: Deseo que tenga techo solar panorámico, tapizado de cuero y llantas aro 19..."
                       value={formData.comments}
                       onChange={e => setFormData({ ...formData, comments: e.target.value })}
-                      className="w-full bg-[#0E1420] text-white text-xs p-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#243147] text-white text-xs p-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                     />
                   </div>
 

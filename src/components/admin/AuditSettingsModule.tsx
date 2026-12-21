@@ -69,7 +69,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Company Settings (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 rounded-2xl p-6 space-y-5">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Sliders size={16} className="text-amber-400" />
@@ -89,7 +89,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                 type="text"
                 value={formConfig.companyName}
                 onChange={e => setFormConfig({ ...formConfig, companyName: e.target.value })}
-                className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700 font-bold"
+                className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700 font-bold"
               />
             </div>
 
@@ -100,7 +100,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.phone}
                   onChange={e => setFormConfig({ ...formConfig, phone: e.target.value })}
-                  className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                  className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                 />
               </div>
 
@@ -110,7 +110,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.whatsapp}
                   onChange={e => setFormConfig({ ...formConfig, whatsapp: e.target.value })}
-                  className="w-full bg-[#0E1420] text-emerald-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                  className="w-full bg-[#243147] text-emerald-400 font-bold py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                 />
               </div>
             </div>
@@ -121,7 +121,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                 type="email"
                 value={formConfig.email}
                 onChange={e => setFormConfig({ ...formConfig, email: e.target.value })}
-                className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
               />
             </div>
 
@@ -132,7 +132,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.address}
                   onChange={e => setFormConfig({ ...formConfig, address: e.target.value })}
-                  className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -142,7 +142,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.city}
                   onChange={e => setFormConfig({ ...formConfig, city: e.target.value })}
-                  className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.hoursWeekday}
                   onChange={e => setFormConfig({ ...formConfig, hoursWeekday: e.target.value })}
-                  className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -164,7 +164,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   type="text"
                   value={formConfig.hoursSaturday}
                   onChange={e => setFormConfig({ ...formConfig, hoursSaturday: e.target.value })}
-                  className="w-full bg-[#0E1420] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#243147] text-white py-2 px-3 rounded-xl border border-neutral-700"
                 />
               </div>
             </div>
@@ -184,7 +184,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
         </div>
 
         {/* Audit Log Timeline (6 cols) */}
-        <div className="lg:col-span-6 bg-[#121824] border border-neutral-800 rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-6 bg-[#283550] border border-neutral-800 rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <ShieldCheck size={16} className="text-emerald-400" />
@@ -202,7 +202,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
               auditLogs.map(log => (
                 <div
                   key={log.id}
-                  className="bg-[#0E1420] border border-neutral-800/80 p-3 rounded-xl text-xs space-y-1"
+                  className="bg-[#243147] border border-neutral-800/80 p-3 rounded-xl text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="font-bold text-amber-400">{log.action}</span>

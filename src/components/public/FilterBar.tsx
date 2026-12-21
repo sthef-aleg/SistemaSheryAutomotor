@@ -49,7 +49,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   return (
     <div className="relative -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 z-30">
-      <div className="bg-[#101622]/95 backdrop-blur-xl border border-neutral-700/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-black/80">
+      <div className="bg-[#26334A]/95 backdrop-blur-xl border border-neutral-700/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-black/80">
         {/* Main 4 + 1 Filter Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
           {/* Marca */}
@@ -62,7 +62,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <select
                 value={filters.make}
                 onChange={e => onFilterChange({ ...filters, make: e.target.value, model: '' })}
-                className="w-full bg-[#182233] hover:bg-[#1E2B40] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todas las marcas</option>
                 {availableMakes.map(m => (
@@ -87,7 +87,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <select
                 value={filters.model}
                 onChange={e => onFilterChange({ ...filters, model: e.target.value })}
-                className="w-full bg-[#182233] hover:bg-[#1E2B40] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todos los modelos</option>
                 {availableModels.map(m => (
@@ -112,7 +112,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <select
                 value={filters.year}
                 onChange={e => onFilterChange({ ...filters, year: e.target.value })}
-                className="w-full bg-[#182233] hover:bg-[#1E2B40] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Cualquier año</option>
                 {availableYears.map(y => (
@@ -137,7 +137,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <select
                 value={filters.fuel}
                 onChange={e => onFilterChange({ ...filters, fuel: e.target.value })}
-                className="w-full bg-[#182233] hover:bg-[#1E2B40] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todos los tipos</option>
                 {availableFuels.map(f => (
@@ -209,7 +209,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <select
                 value={filters.transmission}
                 onChange={e => onFilterChange({ ...filters, transmission: e.target.value })}
-                className="w-full bg-[#182233] text-white text-xs py-2 px-3 rounded-lg border border-neutral-700 focus:outline-none"
+                className="w-full bg-[#31405C] text-white text-xs py-2 px-3 rounded-lg border border-neutral-700 focus:outline-none"
               >
                 <option value="">Cualquier transmisión</option>
                 <option value="Automático">Automático</option>

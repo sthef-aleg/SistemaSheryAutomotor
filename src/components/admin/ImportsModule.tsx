@@ -236,7 +236,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
       {/* Main Grid: Requests List (4 cols) + 13-Stage Visual Tracker & Details (8 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Requests List (4 cols) */}
-        <div className="lg:col-span-4 bg-[#121824] border border-neutral-800 rounded-2xl p-4 space-y-3">
+        <div className="lg:col-span-4 bg-[#283550] border border-neutral-800 rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
               Solicitudes ({importRequests.length})
@@ -256,7 +256,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#182335] border-amber-400/80 shadow-md'
-                      : 'bg-[#0E1420] border-neutral-800 hover:border-neutral-700'
+                      : 'bg-[#243147] border-neutral-800 hover:border-neutral-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
@@ -284,7 +284,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
         </div>
 
         {/* Right Column: Selected Request 13-Stage Tracker & Actions (8 cols) */}
-        <div className="lg:col-span-8 bg-[#121824] border border-neutral-800 rounded-2xl p-6 space-y-6">
+        <div className="lg:col-span-8 bg-[#283550] border border-neutral-800 rounded-2xl p-6 space-y-6">
           {selectedRequest ? (
             <>
               {/* Selected Request Top Header */}
@@ -348,7 +348,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                             ? 'bg-amber-400/15 border-amber-400 text-white font-bold ring-1 ring-amber-400'
                             : isCompleted
                             ? 'bg-emerald-500/10 border-emerald-500/40 text-neutral-200'
-                            : 'bg-[#0E1420] border-neutral-800 text-neutral-500'
+                            : 'bg-[#243147] border-neutral-800 text-neutral-500'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
@@ -365,7 +365,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                 </div>
 
                 {/* Stage Action Controls */}
-                <div className="bg-[#0E1420] p-4 rounded-2xl border border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="bg-[#243147] p-4 rounded-2xl border border-neutral-800 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs">
                     <span className="text-neutral-400">Acción sugerida:</span>
                     <strong className="text-white">
@@ -398,7 +398,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
 
               {/* Quotation Breakdown Box */}
               {selectedRequest.quotation ? (
-                <div className="bg-[#141C2A] border border-neutral-800 rounded-2xl p-5 space-y-4">
+                <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
                     <div className="flex items-center gap-2">
                       <FileText size={18} className="text-amber-400" />
@@ -436,42 +436,42 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
 
                   {/* Financial items */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                       <span className="text-[10px] text-neutral-400 uppercase block mb-0.5">Vehículo en Origen</span>
                       <span className="font-mono font-bold text-white">
                         {formatGs(selectedRequest.quotation.vehicleEstimatedPriceGs)}
                       </span>
                     </div>
 
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                       <span className="text-[10px] text-neutral-400 uppercase block mb-0.5">Flete y Seguro</span>
                       <span className="font-mono font-bold text-white">
                         {formatGs(selectedRequest.quotation.transportCostGs)}
                       </span>
                     </div>
 
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                       <span className="text-[10px] text-neutral-400 uppercase block mb-0.5">Despacho & Aduanas</span>
                       <span className="font-mono font-bold text-white">
                         {formatGs(selectedRequest.quotation.importTaxesGs)}
                       </span>
                     </div>
 
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                       <span className="text-[10px] text-neutral-400 uppercase block mb-0.5">Honorarios de Servicio</span>
                       <span className="font-mono font-bold text-white">
                         {formatGs(selectedRequest.quotation.serviceFeeGs)}
                       </span>
                     </div>
 
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800">
                       <span className="text-[10px] text-neutral-400 uppercase block mb-0.5">Anticipo Requerido (30%)</span>
                       <span className="font-mono font-bold text-amber-400">
                         {formatGs(selectedRequest.quotation.advanceRequiredGs)}
                       </span>
                     </div>
 
-                    <div className="bg-[#0E1420] p-3 rounded-xl border border-neutral-800 border-l-2 border-l-blue-400">
+                    <div className="bg-[#243147] p-3 rounded-xl border border-neutral-800 border-l-2 border-l-blue-400">
                       <span className="text-[10px] text-blue-400 uppercase block mb-0.5 font-bold">Total Cotizado</span>
                       <span className="font-mono font-black text-base text-blue-300">
                         {formatGs(selectedRequest.quotation.totalEstimatedGs)}
@@ -484,7 +484,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                   </p>
                 </div>
               ) : (
-                <div className="bg-[#141C2A] border border-dashed border-neutral-700 p-6 rounded-2xl text-center space-y-3">
+                <div className="bg-[#2B3954] border border-dashed border-neutral-700 p-6 rounded-2xl text-center space-y-3">
                   <AlertCircle size={28} className="text-amber-400 mx-auto" />
                   <p className="text-sm text-neutral-300 font-bold">Esta solicitud aún no cuenta con cotización desglosada.</p>
                   <button
@@ -507,7 +507,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
       {/* QUOTATION PREPARATION MODAL */}
       {isQuotationModalOpen && selectedRequest && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 text-white text-xs">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <h3 className="text-lg font-bold">Preparar Cotización · {selectedRequest.requestCode}</h3>
               <button onClick={() => setIsQuotationModalOpen(false)} className="text-neutral-400 hover:text-white">
@@ -524,7 +524,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="5000000"
                     value={quotationForm.vehicleEstimatedPriceGs}
                     onChange={e => setQuotationForm({ ...quotationForm, vehicleEstimatedPriceGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -535,7 +535,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="1000000"
                     value={quotationForm.transportCostGs}
                     onChange={e => setQuotationForm({ ...quotationForm, transportCostGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
               </div>
@@ -548,7 +548,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="1000000"
                     value={quotationForm.importTaxesGs}
                     onChange={e => setQuotationForm({ ...quotationForm, importTaxesGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -559,7 +559,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="500000"
                     value={quotationForm.otherCostsGs}
                     onChange={e => setQuotationForm({ ...quotationForm, otherCostsGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
 
@@ -570,7 +570,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="1000000"
                     value={quotationForm.serviceFeeGs}
                     onChange={e => setQuotationForm({ ...quotationForm, serviceFeeGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
               </div>
@@ -581,7 +581,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                   rows={2}
                   value={quotationForm.commercialTerms}
                   onChange={e => setQuotationForm({ ...quotationForm, commercialTerms: e.target.value })}
-                  className="w-full bg-[#141C2A] text-white p-2.5 rounded-xl border border-neutral-700"
+                  className="w-full bg-[#2B3954] text-white p-2.5 rounded-xl border border-neutral-700"
                 />
               </div>
 
@@ -609,7 +609,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
       {/* NEW REQUEST MODAL */}
       {isNewRequestModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-4 text-white text-xs">
+          <div className="bg-[#243147] border border-neutral-700 rounded-3xl max-w-xl w-full p-6 space-y-4 text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
               <h3 className="text-lg font-bold">Cargar Solicitud de Importación</h3>
               <button onClick={() => setIsNewRequestModalOpen(false)} className="text-neutral-400 hover:text-white">
@@ -626,7 +626,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     required
                     value={newRequestForm.clientName || ''}
                     onChange={e => setNewRequestForm({ ...newRequestForm, clientName: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   />
                 </div>
                 <div>
@@ -636,7 +636,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     required
                     value={newRequestForm.clientPhone || ''}
                     onChange={e => setNewRequestForm({ ...newRequestForm, clientPhone: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
               </div>
@@ -649,7 +649,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     required
                     value={newRequestForm.desiredMake || ''}
                     onChange={e => setNewRequestForm({ ...newRequestForm, desiredMake: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   />
                 </div>
                 <div>
@@ -659,7 +659,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     required
                     value={newRequestForm.desiredModel || ''}
                     onChange={e => setNewRequestForm({ ...newRequestForm, desiredModel: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   />
                 </div>
               </div>
@@ -672,7 +672,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                     step="5000000"
                     value={newRequestForm.budgetGs || 0}
                     onChange={e => setNewRequestForm({ ...newRequestForm, budgetGs: Number(e.target.value) })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700 font-mono"
                   />
                 </div>
                 <div>
@@ -680,7 +680,7 @@ export const ImportsModule: React.FC<ImportsModuleProps> = ({
                   <select
                     value={newRequestForm.assignedSellerId || ''}
                     onChange={e => setNewRequestForm({ ...newRequestForm, assignedSellerId: e.target.value })}
-                    className="w-full bg-[#141C2A] text-white py-2 px-3 rounded-xl border border-neutral-700"
+                    className="w-full bg-[#2B3954] text-white py-2 px-3 rounded-xl border border-neutral-700"
                   >
                     {sellers.map(s => (
                       <option key={s.id} value={s.id}>

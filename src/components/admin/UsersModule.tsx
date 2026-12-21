@@ -17,7 +17,7 @@ interface UsersModuleProps {
 
 const ROLES: UserRole[] = ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
 const input =
-  'w-full bg-[#121824] border border-neutral-700 focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-white outline-none';
+  'w-full bg-[#283550] border border-neutral-700 focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-white outline-none';
 
 export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }) => {
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -88,7 +88,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
         </div>
       )}
 
-      <form onSubmit={create} className="bg-[#0C111A] border border-neutral-800 rounded-2xl p-5 space-y-4">
+      <form onSubmit={create} className="bg-[#1F2839] border border-neutral-800 rounded-2xl p-5 space-y-4">
         <h3 className="font-extrabold flex items-center gap-2"><UserPlus size={18} className="text-amber-400" /> Nuevo usuario</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input className={input} placeholder="Nombre completo" value={form.displayName}
@@ -114,7 +114,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
         </button>
       </form>
 
-      <div className="bg-[#0C111A] border border-neutral-800 rounded-2xl overflow-hidden">
+      <div className="bg-[#1F2839] border border-neutral-800 rounded-2xl overflow-hidden">
         <div className="px-5 py-3 border-b border-neutral-800 font-extrabold">Usuarios del sistema</div>
         {loading ? (
           <div className="p-6 flex justify-center"><Loader2 className="animate-spin text-amber-400" /></div>

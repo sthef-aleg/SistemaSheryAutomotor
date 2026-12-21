@@ -54,7 +54,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
   };
 
   return (
-    <section id="seccion-contacto" className="py-20 bg-[#070A0F] border-b border-neutral-900">
+    <section id="seccion-contacto" className="py-20 bg-[#1C2536] border-b border-neutral-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Contact Details Left Column (5 cols) */}
@@ -72,7 +72,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
             </div>
 
             <div className="space-y-4 text-xs sm:text-sm text-neutral-300">
-              <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              <div className="flex items-start gap-3.5 bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <MapPin size={20} className="text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Showroom Principal</h4>
@@ -81,7 +81,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              <div className="flex items-start gap-3.5 bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <Phone size={20} className="text-blue-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Línea Telefónica & WhatsApp</h4>
@@ -98,7 +98,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                 </div>
               </div>
 
-              {config.email && <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              {config.email && <div className="flex items-start gap-3.5 bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <Mail size={20} className="text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Correo Electrónico</h4>
@@ -106,7 +106,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                 </div>
               </div>}
 
-              {(config.hoursWeekday || config.hoursSaturday) && <div className="flex items-start gap-3.5 bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              {(config.hoursWeekday || config.hoursSaturday) && <div className="flex items-start gap-3.5 bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <Clock size={20} className="text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-white mb-0.5">Horarios de Atención</h4>
@@ -119,7 +119,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
 
           {/* Interactive Message Form Right Column (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="bg-[#121824] border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div className="bg-[#283550] border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-xl">
               <h3 className="text-xl font-bold text-white mb-1">Envíanos un Mensaje</h3>
               <p className="text-xs text-neutral-400 mb-6">
                 Te responderemos a la brevedad por llamada telefónica o WhatsApp.
@@ -158,7 +158,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                         placeholder="Ej: Laura Benítez"
                         value={name}
                         onChange={e => setName(e.target.value)}
-                        className="w-full bg-[#0E1420] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#243147] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -172,7 +172,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                         placeholder="0981 123 456"
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
-                        className="w-full bg-[#0E1420] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
+                        className="w-full bg-[#243147] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
                       />
                     </div>
                   </div>
@@ -186,7 +186,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                       placeholder="laura@ejemplo.com"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="w-full bg-[#0E1420] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#243147] text-white text-xs py-3 px-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                     />
                   </div>
 
@@ -199,7 +199,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                       placeholder="Escribe tu consulta aquí..."
                       value={message}
                       onChange={e => setMessage(e.target.value)}
-                      className="w-full bg-[#0E1420] text-white text-xs p-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#243147] text-white text-xs p-3.5 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                     />
                   </div>
 

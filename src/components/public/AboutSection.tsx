@@ -3,7 +3,7 @@ import { Award, Shield, ThumbsUp, Sparkles, Building2, Car } from 'lucide-react'
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="seccion-nosotros" className="py-20 bg-[#070A0F] border-b border-neutral-900 relative">
+    <section id="seccion-nosotros" className="py-20 bg-[#1C2536] border-b border-neutral-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Image & Trust Cards */}
@@ -54,19 +54,19 @@ export const AboutSection: React.FC = () => {
 
             {/* 3 Value Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
-              <div className="bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              <div className="bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <Shield size={20} className="text-amber-400 mb-2" />
                 <h4 className="text-xs font-bold text-white mb-1">Inspección Rigurosa</h4>
                 <p className="text-[11px] text-neutral-400">Verificamos historial mecánico, estructural y electrónico antes de comprar.</p>
               </div>
 
-              <div className="bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              <div className="bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <ThumbsUp size={20} className="text-emerald-400 mb-2" />
                 <h4 className="text-xs font-bold text-white mb-1">Documentación Al Día</h4>
                 <p className="text-[11px] text-neutral-400">Despacho aduanero pagado, transferencias inmediatas y título garantizado.</p>
               </div>
 
-              <div className="bg-[#121824] p-4 rounded-2xl border border-neutral-800">
+              <div className="bg-[#283550] p-4 rounded-2xl border border-neutral-800">
                 <Sparkles size={20} className="text-blue-400 mb-2" />
                 <h4 className="text-xs font-bold text-white mb-1">Precios Reales en Gs.</h4>
                 <p className="text-[11px] text-neutral-400">Presupuestos sin sorpresas, cotizaciones justas y planes a tu medida.</p>

@@ -230,7 +230,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
      ========================================================================= */
   if (isAdminMode) {
     return (
-      <div className="min-h-screen bg-[#07090E] text-white flex flex-col font-sans">
+      <div className="min-h-screen bg-[#1C2536] text-white flex flex-col font-sans">
         <AdminLayout
           currentModule={adminModule}
           onSelectModule={setAdminModule}
@@ -345,7 +345,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
      PUBLIC WEBSITE VIEW (Fidelidad Estricta a la Referencia)
      ========================================================================= */
   return (
-    <div className="min-h-screen bg-[#070A0F] text-white font-sans selection:bg-amber-400 selection:text-black">
+    <div className="min-h-screen bg-[#1C2536] text-white font-sans selection:bg-amber-400 selection:text-black">
       {/* 1. Header & Navigation */}
       <Navbar
         activeSection={activePublicSection}
@@ -388,17 +388,17 @@ export default function App({ mode, profile, onLogout }: AppProps) {
 
           <div className="flex items-center gap-4 text-xs">
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-2 bg-[#121824] border border-neutral-800 px-3 py-1.5 rounded-xl">
+            <div className="flex items-center gap-2 bg-[#283550] border border-neutral-800 px-3 py-1.5 rounded-xl">
               <ArrowUpDown size={14} className="text-amber-400" />
               <select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
                 className="bg-transparent text-neutral-300 focus:outline-none cursor-pointer"
               >
-                <option value="recientes" className="bg-[#121824]">Más recientes</option>
-                <option value="precio_menor" className="bg-[#121824]">Menor precio</option>
-                <option value="precio_mayor" className="bg-[#121824]">Mayor precio</option>
-                <option value="km_menor" className="bg-[#121824]">Menor kilometraje</option>
+                <option value="recientes" className="bg-[#283550]">Más recientes</option>
+                <option value="precio_menor" className="bg-[#283550]">Menor precio</option>
+                <option value="precio_mayor" className="bg-[#283550]">Mayor precio</option>
+                <option value="km_menor" className="bg-[#283550]">Menor kilometraje</option>
               </select>
             </div>
 
@@ -424,7 +424,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
 
         {/* Vehicles Cards Grid */}
         {paginatedVehicles.length === 0 ? (
-          <div className="bg-[#121824] border border-neutral-800 rounded-3xl p-12 text-center space-y-4">
+          <div className="bg-[#283550] border border-neutral-800 rounded-3xl p-12 text-center space-y-4">
             <Car size={48} className="mx-auto text-neutral-600" />
             <h3 className="text-lg font-bold text-white">No hay vehículos con los filtros seleccionados</h3>
             <p className="text-xs text-neutral-400 max-w-md mx-auto">
@@ -473,7 +473,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#121824] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#283550] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
             >
               Anterior
             </button>
@@ -485,7 +485,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${
                   currentPage === page
                     ? 'bg-amber-400 text-black shadow-md shadow-amber-500/20'
-                    : 'bg-[#121824] border border-neutral-800 text-neutral-400 hover:text-white'
+                    : 'bg-[#283550] border border-neutral-800 text-neutral-400 hover:text-white'
                 }`}
               >
                 {page}
@@ -495,7 +495,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#121824] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#283550] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
             >
               Siguiente
             </button>
@@ -535,7 +535,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       {/* 12. Quick Consultation Modal */}
       {isContactModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#0E1420] border border-neutral-700 p-6 sm:p-8 rounded-3xl max-w-md w-full space-y-4 text-xs text-white">
+          <div className="bg-[#243147] border border-neutral-700 p-6 sm:p-8 rounded-3xl max-w-md w-full space-y-4 text-xs text-white">
             <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
               <h3 className="text-base font-bold flex items-center gap-2">
                 <Sparkles size={16} className="text-amber-400" />

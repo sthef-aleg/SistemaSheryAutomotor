@@ -25,7 +25,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   const waMessage = `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en el showroom?`;
 
   return (
-    <div className="bg-[#121824] hover:bg-[#161F2E] border border-neutral-800/90 hover:border-neutral-700/80 rounded-2xl p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-black/70">
+    <div className="bg-[#283550] hover:bg-[#2E3C58] border border-neutral-800/90 hover:border-neutral-700/80 rounded-2xl p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-black/70">
       <div>
         {/* Top Image Container */}
         <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-900 mb-3.5">

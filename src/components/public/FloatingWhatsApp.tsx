@@ -27,7 +27,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end">
       {/* Popover Box */}
       {isOpen && (
-        <div className="mb-3 w-80 sm:w-88 bg-[#101622] border border-neutral-700/80 rounded-2xl shadow-2xl p-4 text-white animate-fadeIn">
+        <div className="mb-3 w-80 sm:w-88 bg-[#26334A] border border-neutral-700/80 rounded-2xl shadow-2xl p-4 text-white animate-fadeIn">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
             <div className="flex items-center gap-2.5">
@@ -57,7 +57,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
               <button
                 key={i}
                 onClick={() => handleSend(opt)}
-                className="w-full text-left text-xs bg-[#172132] hover:bg-[#1E2B40] text-neutral-200 p-2.5 rounded-xl transition-colors border border-neutral-800 hover:border-neutral-700 block"
+                className="w-full text-left text-xs bg-[#303F5B] hover:bg-[#384964] text-neutral-200 p-2.5 rounded-xl transition-colors border border-neutral-800 hover:border-neutral-700 block"
               >
                 {opt}
               </button>
@@ -77,7 +77,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
               placeholder="Escribe tu mensaje..."
               value={customText}
               onChange={e => setCustomText(e.target.value)}
-              className="flex-1 bg-[#0A0E17] text-xs py-2 px-3 rounded-lg border border-neutral-700 text-white focus:outline-none focus:border-emerald-400"
+              className="flex-1 bg-[#202A3C] text-xs py-2 px-3 rounded-lg border border-neutral-700 text-white focus:outline-none focus:border-emerald-400"
             />
             <button
               type="submit"

@@ -110,7 +110,7 @@ export const FinancesReportsModule: React.FC<FinancesReportsModuleProps> = ({
 
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-2 bg-[#172233] hover:bg-[#1E2B40] border border-neutral-700 text-neutral-200 text-xs font-bold py-2.5 px-4 rounded-xl transition-all cursor-pointer"
+          className="flex items-center gap-2 bg-[#172233] hover:bg-[#384964] border border-neutral-700 text-neutral-200 text-xs font-bold py-2.5 px-4 rounded-xl transition-all cursor-pointer"
         >
           <Download size={15} className="text-amber-400" />
           <span>Exportar Reporte (CSV)</span>
@@ -119,25 +119,25 @@ export const FinancesReportsModule: React.FC<FinancesReportsModuleProps> = ({
 
       {/* Financial Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-neutral-400 font-semibold block mb-1">Ingresos por Ventas (Gs.)</span>
           <p className="text-xl sm:text-2xl font-black text-[#38BDF8] font-mono">{formatGs(totalRevenueGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">{sales.length} ventas confirmadas</span>
         </div>
 
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-neutral-400 font-semibold block mb-1">Valor Stock a Precio Venta</span>
           <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono">{formatGs(availableInventoryValueGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">Flota activa en showroom</span>
         </div>
 
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl">
           <span className="text-xs text-neutral-400 font-semibold block mb-1">Costo Total Compra + Gastos</span>
           <p className="text-xl sm:text-2xl font-black text-neutral-300 font-mono">{formatGs(availableCostValueGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">Inversión inmovilizada en stock</span>
         </div>
 
-        <div className="bg-[#121824] border border-neutral-800 p-5 rounded-2xl border-l-2 border-l-emerald-400">
+        <div className="bg-[#283550] border border-neutral-800 p-5 rounded-2xl border-l-2 border-l-emerald-400">
           <span className="text-xs text-emerald-400 font-semibold block mb-1">Ganancia Bruta Proyectada</span>
           <p className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">{formatGs(potentialProfitOnStockGs)}</p>
           <span className="text-[11px] text-neutral-500 font-mono">Margen proyectado promedio: ~26%</span>
@@ -145,7 +145,7 @@ export const FinancesReportsModule: React.FC<FinancesReportsModuleProps> = ({
       </div>
 
       {/* Profitability Per Vehicle Table */}
-      <div className="bg-[#121824] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl space-y-3 p-5">
+      <div className="bg-[#283550] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl space-y-3 p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-800">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -161,7 +161,7 @@ export const FinancesReportsModule: React.FC<FinancesReportsModuleProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#0E1420] text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
+              <tr className="bg-[#243147] text-neutral-400 uppercase tracking-wider text-[10px] font-bold">
                 <th className="py-3 px-3">Vehículo</th>
                 <th className="py-3 px-3">VIN</th>
                 <th className="py-3 px-3">Precio Compra</th>
@@ -180,7 +180,7 @@ export const FinancesReportsModule: React.FC<FinancesReportsModuleProps> = ({
                 const margin = v.priceGs > 0 ? Math.round((profit / v.priceGs) * 100) : 0;
 
                 return (
-                  <tr key={v.id} className="hover:bg-[#161F2E] transition-colors">
+                  <tr key={v.id} className="hover:bg-[#2E3C58] transition-colors">
                     <td className="py-2.5 px-3 font-sans font-bold text-white">
                       {v.make} {v.model} ({v.year})
                     </td>
