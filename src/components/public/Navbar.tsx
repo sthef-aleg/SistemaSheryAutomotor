@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   whatsappNumber
 }) => {
   return (
-    <header className="sticky top-0 z-50 bg-[#1C2536]/90 backdrop-blur-md border-b border-neutral-800/80 px-4 sm:px-8 lg:px-16 py-3.5 transition-all">
+    <header className="sticky top-0 z-50 bg-[#F4F6FA]/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 lg:px-16 py-3.5 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <button
@@ -29,23 +29,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform group-hover:scale-105"
           />
           <div className="flex flex-col">
-            <span className="font-extrabold text-base sm:text-lg tracking-wider text-white uppercase leading-none font-sans">
+            <span className="font-extrabold text-base sm:text-lg tracking-wider text-slate-900 uppercase leading-none font-sans">
               Shery
             </span>
-            <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-amber-400 uppercase leading-tight mt-0.5">
+            <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-amber-600 uppercase leading-tight mt-0.5">
               Automotores
             </span>
           </div>
         </button>
 
         {/* Desktop Nav Pills */}
-        <nav className="hidden lg:flex items-center bg-[#26334A] p-1.5 rounded-full border border-neutral-800/90 shadow-inner">
+        <nav className="hidden lg:flex items-center bg-[#FFFFFF] p-1.5 rounded-full border border-slate-200 shadow-inner">
           <button
             onClick={() => onNavigate('inicio')}
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
               activeSection === 'inicio'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             <span>Inicio</span>
@@ -56,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
               activeSection === 'stock'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             <Car size={14} />
@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
               activeSection === 'importacion'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             <Compass size={14} />
@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
               activeSection === 'nosotros'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             <Users size={14} />
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
               activeSection === 'contacto'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             <Mail size={14} />
@@ -106,9 +106,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={getWhatsAppLink(whatsappNumber, 'Hola Shery Automotores, me gustaría consultar por los vehículos disponibles.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 border border-neutral-700/80 bg-[#26334A] hover:bg-neutral-800/70 text-neutral-200 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
+            className="hidden sm:flex items-center gap-2 border border-slate-300 bg-[#FFFFFF] hover:bg-slate-100 text-slate-800 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
           >
-            <MessageCircle size={15} className="text-emerald-400" />
+            <MessageCircle size={15} className="text-emerald-600" />
             <span className="font-mono">{whatsappLabel(whatsappNumber)}</span>
           </a>
 

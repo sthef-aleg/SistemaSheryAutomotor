@@ -28,10 +28,10 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     : `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en el showroom?`;
 
   return (
-    <div className="bg-[#283550] hover:bg-[#2E3C58] border border-neutral-800/90 hover:border-neutral-700/80 rounded-2xl p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-black/70">
+    <div className="bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-slate-200 hover:border-slate-300 rounded-2xl p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-slate-300/60">
       <div>
         {/* Top Image Container */}
-        <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-900 mb-3.5">
+        <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3.5">
           <img
             src={primaryImage}
             alt={`${vehicle.make} ${vehicle.model} ${vehicle.year}`}
@@ -92,30 +92,30 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
 
         {/* Title: Make & Model */}
         <div className="mb-1.5">
-          <h3 className="font-extrabold text-base sm:text-lg text-white group-hover:text-amber-400 transition-colors leading-snug">
+          <h3 className="font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
             {vehicle.make} {vehicle.model}
           </h3>
           {vehicle.version && (
-            <p className="text-[11px] text-neutral-400 font-medium truncate">
+            <p className="text-[11px] text-slate-600 font-medium truncate">
               {vehicle.version}
             </p>
           )}
         </div>
 
         {/* Specs Metadata: Clean unboxed text with dots (§1.A Zero-Pill) */}
-        <div className="flex items-center gap-2 text-xs text-neutral-400 mb-3.5 flex-wrap">
+        <div className="flex items-center gap-2 text-xs text-slate-600 mb-3.5 flex-wrap">
           <span>{vehicle.year}</span>
-          <span aria-hidden="true" className="text-neutral-600">·</span>
+          <span aria-hidden="true" className="text-slate-400">·</span>
           <span>{formatKm(vehicle.km)}</span>
-          <span aria-hidden="true" className="text-neutral-600">·</span>
+          <span aria-hidden="true" className="text-slate-400">·</span>
           <span>{vehicle.transmission}</span>
         </div>
       </div>
 
       {/* Price & Action Row */}
-      <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between gap-2">
+      <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
         <div>
-          <span className="text-[10px] text-neutral-500 uppercase font-semibold block leading-none mb-0.5">
+          <span className="text-[10px] text-slate-500 uppercase font-semibold block leading-none mb-0.5">
             {isSold ? 'Estado' : 'Precio'}
           </span>
           {isSold ? (
@@ -123,7 +123,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
               Vendido
             </p>
           ) : (
-            <p className="font-extrabold text-base sm:text-lg text-[#38BDF8] font-mono tracking-tight leading-none">
+            <p className="font-extrabold text-base sm:text-lg text-sky-600 font-mono tracking-tight leading-none">
               {formatGs(vehicle.priceGs)}
             </p>
           )}
@@ -135,14 +135,14 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             title={isSold ? 'Pedir uno similar por WhatsApp' : 'Consultar por WhatsApp'}
-            className="w-8 h-8 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 flex items-center justify-center transition-colors"
           >
             <MessageCircle size={15} />
           </a>
 
           <button
             onClick={() => onSelect(vehicle)}
-            className="inline-flex items-center gap-1.5 border border-neutral-700 hover:border-neutral-500 bg-neutral-800/40 hover:bg-neutral-800 text-neutral-200 hover:text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-all"
+            className="inline-flex items-center gap-1.5 border border-slate-300 hover:border-slate-300 bg-slate-100 hover:bg-slate-100 text-slate-800 hover:text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-full transition-all"
           >
             <span>Ver detalle</span>
             <ArrowRight size={13} />

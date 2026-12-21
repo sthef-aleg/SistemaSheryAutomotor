@@ -9,46 +9,46 @@ interface TrustStripProps {
 export const TrustStrip: React.FC<TrustStripProps> = ({ whatsappNumber }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 my-12">
-      <div className="bg-[#283550] border border-neutral-800 rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="bg-[#FFFFFF] border border-slate-200 rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
         {/* 4 Feature Items */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full lg:w-auto flex-1">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-600 shrink-0">
               <ShieldCheck size={20} />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">Compra segura</h4>
-              <p className="text-[11px] text-neutral-400">Contratos con validez jurídica</p>
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Compra segura</h4>
+              <p className="text-[11px] text-slate-600">Contratos con validez jurídica</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-600 shrink-0">
               <Handshake size={20} />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">Asesoramiento</h4>
-              <p className="text-[11px] text-neutral-400">Atención personalizada 1 a 1</p>
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Asesoramiento</h4>
+              <p className="text-[11px] text-slate-600">Atención personalizada 1 a 1</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-600 shrink-0">
               <Car size={20} />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">Vehículos verificados</h4>
-              <p className="text-[11px] text-neutral-400">Inspección de 120 puntos</p>
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Vehículos verificados</h4>
+              <p className="text-[11px] text-slate-600">Inspección de 120 puntos</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-600 shrink-0">
               <Clock size={20} />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">Entrega inmediata</h4>
-              <p className="text-[11px] text-neutral-400">Stock con despacho pagado</p>
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Entrega inmediata</h4>
+              <p className="text-[11px] text-slate-600">Stock con despacho pagado</p>
             </div>
           </div>
         </div>

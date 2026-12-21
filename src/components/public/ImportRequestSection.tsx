@@ -53,7 +53,7 @@ export const ImportRequestSection: React.FC = () => {
   };
 
   return (
-    <section id="seccion-importacion" className="py-20 bg-gradient-to-b from-[#1C2536] via-[#233046] to-[#1C2536] border-t border-b border-neutral-900 relative overflow-hidden">
+    <section id="seccion-importacion" className="py-20 bg-gradient-to-b from-[#F4F6FA] via-[#EEF2F7] to-[#F4F6FA] border-t border-b border-slate-200 relative overflow-hidden">
       {/* Background glow accents */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue-600/10 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-96 h-96 bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" />
@@ -62,43 +62,43 @@ export const ImportRequestSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Proposition & Process */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-3 py-1.5 rounded-full">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 bg-blue-500/10 border border-blue-500/30 px-3 py-1.5 rounded-full">
               <Compass size={14} />
               <span>Servicio Exclusivo Por Encargo</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight font-sans">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight font-sans">
               ¿No encontraste el auto que buscás? <br />
-              <span className="text-amber-400">¡Lo traemos por pedido!</span>
+              <span className="text-amber-600">¡Lo traemos por pedido!</span>
             </h2>
 
-            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              En <strong className="text-white">SHERY AUTOMOTORES</strong> contamos con una red consolidada de proveedores e inspectores en puertos clave internacionales. Buscamos, verificamos, transportamos y nacionalizamos el vehículo exacto de tus sueños con presupuesto transparente y garantía total.
+            <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+              En <strong className="text-slate-900">SHERY AUTOMOTORES</strong> contamos con una red consolidada de proveedores e inspectores en puertos clave internacionales. Buscamos, verificamos, transportamos y nacionalizamos el vehículo exacto de tus sueños con presupuesto transparente y garantía total.
             </p>
 
             {/* Guarantees List */}
             <div className="space-y-3.5 pt-2">
-              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
-                <Globe size={18} className="text-amber-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 bg-[#F1F4F9] p-3.5 rounded-2xl border border-slate-200">
+                <Globe size={18} className="text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-white">Importación Multiorigen</h4>
-                  <p className="text-[11px] text-neutral-400">Estados Unidos, Japón, Corea del Sur, Alemania o Chile.</p>
+                  <h4 className="text-xs font-bold text-slate-900">Importación Multiorigen</h4>
+                  <p className="text-[11px] text-slate-600">Estados Unidos, Japón, Corea del Sur, Alemania o Chile.</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
-                <ShieldCheck size={18} className="text-emerald-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 bg-[#F1F4F9] p-3.5 rounded-2xl border border-slate-200">
+                <ShieldCheck size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-white">Inspección Mecánica Previa en Origen</h4>
-                  <p className="text-[11px] text-neutral-400">Revisión técnica de chasis, motor, transmisión e historial de colisiones.</p>
+                  <h4 className="text-xs font-bold text-slate-900">Inspección Mecánica Previa en Origen</h4>
+                  <p className="text-[11px] text-slate-600">Revisión técnica de chasis, motor, transmisión e historial de colisiones.</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 bg-[#27344B] p-3.5 rounded-2xl border border-neutral-800">
-                <DollarSign size={18} className="text-blue-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 bg-[#F1F4F9] p-3.5 rounded-2xl border border-slate-200">
+                <DollarSign size={18} className="text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-white">Presupuesto Cerrado en Guaraníes</h4>
-                  <p className="text-[11px] text-neutral-400">Desglose íntegro: vehículo, flete marítimo, despacho aduanero y entrega llave en mano.</p>
+                  <h4 className="text-xs font-bold text-slate-900">Presupuesto Cerrado en Guaraníes</h4>
+                  <p className="text-[11px] text-slate-600">Desglose íntegro: vehículo, flete marítimo, despacho aduanero y entrega llave en mano.</p>
                 </div>
               </div>
             </div>
@@ -106,21 +106,21 @@ export const ImportRequestSection: React.FC = () => {
 
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#283550] border border-neutral-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/80 relative">
+            <div className="bg-[#FFFFFF] border border-slate-300 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-slate-300/60 relative">
               {submittedCode ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-600 flex items-center justify-center mx-auto">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h3 className="text-2xl font-black text-white">¡Solicitud Registrada con Éxito!</h3>
-                  <p className="text-sm text-neutral-300 max-w-md mx-auto">
+                  <h3 className="text-2xl font-black text-slate-900">¡Solicitud Registrada con Éxito!</h3>
+                  <p className="text-sm text-slate-700 max-w-md mx-auto">
                     Hemos generado tu número de solicitud oficial en nuestro sistema de importaciones:
                   </p>
-                  <div className="bg-[#212B3E] border border-amber-400/50 p-4 rounded-2xl inline-block px-8">
-                    <span className="text-xs text-neutral-400 block mb-1 uppercase font-semibold">Código de Seguimiento</span>
-                    <span className="text-2xl font-black text-amber-400 font-mono tracking-wider">{submittedCode}</span>
+                  <div className="bg-[#F4F6FA] border border-amber-400/50 p-4 rounded-2xl inline-block px-8">
+                    <span className="text-xs text-slate-600 block mb-1 uppercase font-semibold">Código de Seguimiento</span>
+                    <span className="text-2xl font-black text-amber-600 font-mono tracking-wider">{submittedCode}</span>
                   </div>
-                  <p className="text-xs text-neutral-400 max-w-sm mx-auto">
+                  <p className="text-xs text-slate-600 max-w-sm mx-auto">
                     Un asesor especializado de Shery Automotores te enviará las primeras opciones con cotización estimada a tu WhatsApp o correo.
                   </p>
                   <button
@@ -141,7 +141,7 @@ export const ImportRequestSection: React.FC = () => {
                         comments: ''
                       });
                     }}
-                    className="mt-4 border border-neutral-700 hover:border-neutral-500 bg-neutral-800 text-neutral-200 text-xs font-bold py-2 px-6 rounded-full transition-colors"
+                    className="mt-4 border border-slate-300 hover:border-slate-300 bg-slate-100 text-slate-800 text-xs font-bold py-2 px-6 rounded-full transition-colors"
                   >
                     Enviar otra solicitud
                   </button>
@@ -149,8 +149,8 @@ export const ImportRequestSection: React.FC = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-black text-white">Formulario de Pedido de Importación</h3>
-                    <p className="text-xs text-neutral-400">
+                    <h3 className="text-xl font-black text-slate-900">Formulario de Pedido de Importación</h3>
+                    <p className="text-xs text-slate-600">
                       Completa los detalles del vehículo deseado para recibir una cotización personalizada sin compromiso.
                     </p>
                   </div>
@@ -158,7 +158,7 @@ export const ImportRequestSection: React.FC = () => {
                   {/* Personal info row */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Nombre y Apellido *
                       </label>
                       <input
@@ -167,12 +167,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Marcelo Gómez"
                         value={formData.clientName}
                         onChange={e => setFormData({ ...formData, clientName: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Teléfono / WhatsApp *
                       </label>
                       <input
@@ -181,12 +181,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="0981 123 456"
                         value={formData.clientPhone}
                         onChange={e => setFormData({ ...formData, clientPhone: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Correo Electrónico
                       </label>
                       <input
@@ -194,7 +194,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="correo@ejemplo.com"
                         value={formData.clientEmail}
                         onChange={e => setFormData({ ...formData, clientEmail: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -202,7 +202,7 @@ export const ImportRequestSection: React.FC = () => {
                   {/* Desired Vehicle row */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Marca Deseada *
                       </label>
                       <input
@@ -211,12 +211,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Toyota, BMW, Ford..."
                         value={formData.desiredMake}
                         onChange={e => setFormData({ ...formData, desiredMake: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Modelo Deseado *
                       </label>
                       <input
@@ -225,12 +225,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Hilux, X5, Mustang..."
                         value={formData.desiredModel}
                         onChange={e => setFormData({ ...formData, desiredModel: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Rango de Años
                       </label>
                       <input
@@ -238,7 +238,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: 2020 - 2023"
                         value={formData.desiredYearRange}
                         onChange={e => setFormData({ ...formData, desiredYearRange: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -246,7 +246,7 @@ export const ImportRequestSection: React.FC = () => {
                   {/* Version, Color, Km row */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Versión / Motor
                       </label>
                       <input
@@ -254,12 +254,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: 2.8 Turbo Diésel 4x4"
                         value={formData.desiredVersion}
                         onChange={e => setFormData({ ...formData, desiredVersion: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Color Preferido
                       </label>
                       <input
@@ -267,12 +267,12 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Negro, Blanco, Gris..."
                         value={formData.desiredColor}
                         onChange={e => setFormData({ ...formData, desiredColor: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         Kilometraje Deseado
                       </label>
                       <input
@@ -280,7 +280,7 @@ export const ImportRequestSection: React.FC = () => {
                         placeholder="Ej: Menos de 50.000 km"
                         value={formData.desiredKm}
                         onChange={e => setFormData({ ...formData, desiredKm: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -288,9 +288,9 @@ export const ImportRequestSection: React.FC = () => {
                   {/* Budget & Country row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 flex justify-between">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 flex justify-between">
                         <span>Presupuesto Aproximado (Gs.):</span>
-                        <span className="text-amber-400 font-mono font-bold">
+                        <span className="text-amber-600 font-mono font-bold">
                           Gs. {Number(formData.budgetGs).toLocaleString('es-PY')}
                         </span>
                       </label>
@@ -301,18 +301,18 @@ export const ImportRequestSection: React.FC = () => {
                         max="800000000"
                         value={formData.budgetGs}
                         onChange={e => setFormData({ ...formData, budgetGs: Number(e.target.value) })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 font-mono"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                      <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                         País de Origen Preferido
                       </label>
                       <select
                         value={formData.preferredCountry}
                         onChange={e => setFormData({ ...formData, preferredCountry: e.target.value })}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       >
                         <option value="Estados Unidos (Miami / Florida)">Estados Unidos (Miami / Florida)</option>
                         <option value="Japón (Subastas oficiales)">Japón (Subastas oficiales)</option>
@@ -326,7 +326,7 @@ export const ImportRequestSection: React.FC = () => {
 
                   {/* Comments */}
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                    <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                       Observaciones o Requisitos Específicos
                     </label>
                     <textarea
@@ -334,7 +334,7 @@ export const ImportRequestSection: React.FC = () => {
                       placeholder="Ej: Deseo que tenga techo solar panorámico, tapizado de cuero y llantas aro 19..."
                       value={formData.comments}
                       onChange={e => setFormData({ ...formData, comments: e.target.value })}
-                      className="w-full bg-[#243147] text-white text-xs p-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#F1F4F9] text-slate-900 text-xs p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                     />
                   </div>
 

@@ -49,20 +49,20 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   return (
     <div className="relative -mt-8 sm:-mt-10 max-w-6xl mx-auto px-4 z-30">
-      <div className="bg-[#26334A]/95 backdrop-blur-xl border border-neutral-700/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-black/80">
+      <div className="bg-[#FFFFFF]/95 backdrop-blur-xl border border-slate-300 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-slate-300/60">
         {/* Main 4 + 1 Filter Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
           {/* Marca */}
           <div className="relative">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 flex items-center gap-1.5 px-1">
-              <Car size={13} className="text-amber-400" />
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5 px-1">
+              <Car size={13} className="text-amber-600" />
               <span>Marca</span>
             </label>
             <div className="relative">
               <select
                 value={filters.make}
                 onChange={e => onFilterChange({ ...filters, make: e.target.value, model: '' })}
-                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#F1F4F9] hover:bg-[#E2E8F0] text-slate-900 text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todas las marcas</option>
                 {availableMakes.map(m => (
@@ -71,7 +71,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400 text-xs">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-600 text-xs">
                 ▼
               </div>
             </div>
@@ -79,15 +79,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           {/* Modelo */}
           <div className="relative">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 flex items-center gap-1.5 px-1">
-              <Tag size={13} className="text-amber-400" />
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5 px-1">
+              <Tag size={13} className="text-amber-600" />
               <span>Modelo</span>
             </label>
             <div className="relative">
               <select
                 value={filters.model}
                 onChange={e => onFilterChange({ ...filters, model: e.target.value })}
-                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#F1F4F9] hover:bg-[#E2E8F0] text-slate-900 text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todos los modelos</option>
                 {availableModels.map(m => (
@@ -96,7 +96,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400 text-xs">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-600 text-xs">
                 ▼
               </div>
             </div>
@@ -104,15 +104,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           {/* Año */}
           <div className="relative">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 flex items-center gap-1.5 px-1">
-              <Calendar size={13} className="text-amber-400" />
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5 px-1">
+              <Calendar size={13} className="text-amber-600" />
               <span>Año</span>
             </label>
             <div className="relative">
               <select
                 value={filters.year}
                 onChange={e => onFilterChange({ ...filters, year: e.target.value })}
-                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#F1F4F9] hover:bg-[#E2E8F0] text-slate-900 text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Cualquier año</option>
                 {availableYears.map(y => (
@@ -121,7 +121,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400 text-xs">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-600 text-xs">
                 ▼
               </div>
             </div>
@@ -129,15 +129,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           {/* Combustible */}
           <div className="relative">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1 flex items-center gap-1.5 px-1">
-              <Fuel size={13} className="text-amber-400" />
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5 px-1">
+              <Fuel size={13} className="text-amber-600" />
               <span>Combustible</span>
             </label>
             <div className="relative">
               <select
                 value={filters.fuel}
                 onChange={e => onFilterChange({ ...filters, fuel: e.target.value })}
-                className="w-full bg-[#31405C] hover:bg-[#384964] text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-neutral-700/70 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
+                className="w-full bg-[#F1F4F9] hover:bg-[#E2E8F0] text-slate-900 text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400 transition-colors appearance-none cursor-pointer"
               >
                 <option value="">Todos los tipos</option>
                 {availableFuels.map(f => (
@@ -146,7 +146,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400 text-xs">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-600 text-xs">
                 ▼
               </div>
             </div>
@@ -170,10 +170,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Secondary Bar: Active Filters count + Reset + Advanced Toggle */}
-        <div className="mt-3.5 pt-3 border-t border-neutral-800/80 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-400">
+        <div className="mt-3.5 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <span>Resultados:</span>
-            <span className="font-bold text-white bg-blue-600/20 text-blue-400 px-2 py-0.5 rounded-md font-mono">
+            <span className="font-bold text-slate-900 bg-blue-600/20 text-blue-600 px-2 py-0.5 rounded-md font-mono">
               {totalResultsCount} vehículos
             </span>
           </div>
@@ -181,7 +181,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <div className="flex items-center gap-4">
             <button
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-slate-700 hover:text-slate-900 transition-colors"
             >
               <SlidersHorizontal size={13} />
               <span>{showAdvanced ? 'Ocultar filtros avanzados' : 'Más filtros (Transmisión / Precio)'}</span>
@@ -190,7 +190,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             {isFiltered && (
               <button
                 onClick={handleReset}
-                className="flex items-center gap-1 text-amber-400 hover:text-amber-300 font-medium transition-colors"
+                className="flex items-center gap-1 text-amber-600 hover:text-amber-700 font-medium transition-colors"
               >
                 <RotateCcw size={12} />
                 <span>Limpiar filtros</span>
@@ -201,15 +201,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* Advanced Filters Drawer */}
         {showAdvanced && (
-          <div className="mt-3 pt-3 border-t border-neutral-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+              <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 block">
                 Transmisión
               </label>
               <select
                 value={filters.transmission}
                 onChange={e => onFilterChange({ ...filters, transmission: e.target.value })}
-                className="w-full bg-[#31405C] text-white text-xs py-2 px-3 rounded-lg border border-neutral-700 focus:outline-none"
+                className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2 px-3 rounded-lg border border-slate-300 focus:outline-none"
               >
                 <option value="">Cualquier transmisión</option>
                 <option value="Automático">Automático</option>
@@ -218,9 +218,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </div>
 
             <div>
-              <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 flex justify-between">
+              <label className="text-[10px] font-bold uppercase text-slate-600 mb-1 flex justify-between">
                 <span>Precio máximo</span>
-                <span className="text-blue-400 font-mono">
+                <span className="text-blue-600 font-mono">
                   {filters.maxPrice > 0 ? `Hasta Gs. ${filters.maxPrice.toLocaleString('es-PY')}` : 'Sin límite'}
                 </span>
               </label>

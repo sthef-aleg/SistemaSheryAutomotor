@@ -351,7 +351,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
      PUBLIC WEBSITE VIEW (Fidelidad Estricta a la Referencia)
      ========================================================================= */
   return (
-    <div className="min-h-screen bg-[#1C2536] text-white font-sans selection:bg-amber-400 selection:text-black">
+    <div className="min-h-screen bg-[#F4F6FA] text-slate-900 font-sans selection:bg-amber-400 selection:text-black">
       {/* 1. Header & Navigation */}
       <Navbar
         activeSection={activePublicSection}
@@ -386,24 +386,24 @@ export default function App({ mode, profile, onLogout }: AppProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
             <div className="w-1.5 h-8 bg-[#007BFF] rounded-full" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Nuestro Stock
             </h2>
           </div>
 
           <div className="flex items-center gap-4 text-xs">
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-2 bg-[#283550] border border-neutral-800 px-3 py-1.5 rounded-xl">
-              <ArrowUpDown size={14} className="text-amber-400" />
+            <div className="flex items-center gap-2 bg-[#FFFFFF] border border-slate-200 px-3 py-1.5 rounded-xl">
+              <ArrowUpDown size={14} className="text-amber-600" />
               <select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
-                className="bg-transparent text-neutral-300 focus:outline-none cursor-pointer"
+                className="bg-transparent text-slate-700 focus:outline-none cursor-pointer"
               >
-                <option value="recientes" className="bg-[#283550]">Más recientes</option>
-                <option value="precio_menor" className="bg-[#283550]">Menor precio</option>
-                <option value="precio_mayor" className="bg-[#283550]">Mayor precio</option>
-                <option value="km_menor" className="bg-[#283550]">Menor kilometraje</option>
+                <option value="recientes" className="bg-[#FFFFFF]">Más recientes</option>
+                <option value="precio_menor" className="bg-[#FFFFFF]">Menor precio</option>
+                <option value="precio_mayor" className="bg-[#FFFFFF]">Mayor precio</option>
+                <option value="km_menor" className="bg-[#FFFFFF]">Menor kilometraje</option>
               </select>
             </div>
 
@@ -419,7 +419,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 });
                 setCurrentPage(1);
               }}
-              className="text-[#38BDF8] hover:text-blue-300 font-bold flex items-center gap-1 transition-colors"
+              className="text-sky-600 hover:text-blue-300 font-bold flex items-center gap-1 transition-colors"
             >
               <span>Ver todos los vehículos</span>
               <ArrowRight size={14} />
@@ -429,10 +429,10 @@ export default function App({ mode, profile, onLogout }: AppProps) {
 
         {/* Vehicles Cards Grid */}
         {paginatedVehicles.length === 0 ? (
-          <div className="bg-[#283550] border border-neutral-800 rounded-3xl p-12 text-center space-y-4">
-            <Car size={48} className="mx-auto text-neutral-600" />
-            <h3 className="text-lg font-bold text-white">No hay vehículos con los filtros seleccionados</h3>
-            <p className="text-xs text-neutral-400 max-w-md mx-auto">
+          <div className="bg-[#FFFFFF] border border-slate-200 rounded-3xl p-12 text-center space-y-4">
+            <Car size={48} className="mx-auto text-slate-400" />
+            <h3 className="text-lg font-bold text-slate-900">No hay vehículos con los filtros seleccionados</h3>
+            <p className="text-xs text-slate-600 max-w-md mx-auto">
               Intenta cambiar los criterios de búsqueda o consulta directamente por nuestro servicio de importación por encargo.
             </p>
             <div className="flex justify-center gap-3 pt-2">
@@ -447,7 +447,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                     maxPrice: 0
                   })
                 }
-                className="bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold py-2.5 px-5 rounded-full"
+                className="bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold py-2.5 px-5 rounded-full"
               >
                 Restablecer filtros
               </button>
@@ -478,7 +478,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#283550] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FFFFFF] border border-slate-200 text-slate-700 hover:text-slate-900 disabled:opacity-40 transition-colors"
             >
               Anterior
             </button>
@@ -490,7 +490,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${
                   currentPage === page
                     ? 'bg-amber-400 text-black shadow-md shadow-amber-500/20'
-                    : 'bg-[#283550] border border-neutral-800 text-neutral-400 hover:text-white'
+                    : 'bg-[#FFFFFF] border border-slate-200 text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {page}
@@ -500,7 +500,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#283550] border border-neutral-800 text-neutral-300 hover:text-white disabled:opacity-40 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FFFFFF] border border-slate-200 text-slate-700 hover:text-slate-900 disabled:opacity-40 transition-colors"
             >
               Siguiente
             </button>
@@ -539,17 +539,17 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       {/* 12. Quick Consultation Modal */}
       {isContactModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#243147] border border-neutral-700 p-6 sm:p-8 rounded-3xl max-w-md w-full space-y-4 text-xs text-white">
-            <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
+          <div className="bg-[#F1F4F9] border border-slate-300 p-6 sm:p-8 rounded-3xl max-w-md w-full space-y-4 text-xs text-slate-900">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
               <h3 className="text-base font-bold flex items-center gap-2">
-                <Sparkles size={16} className="text-amber-400" />
+                <Sparkles size={16} className="text-amber-600" />
                 <span>Consultar con un Asesor</span>
               </h3>
-              <button onClick={() => setIsContactModalOpen(false)} className="text-neutral-400 hover:text-white">
+              <button onClick={() => setIsContactModalOpen(false)} className="text-slate-600 hover:text-slate-900">
                 <X size={18} />
               </button>
             </div>
-            <p className="text-neutral-400">
+            <p className="text-slate-600">
               Elige cómo deseas comunicarte con Shery Automotores:
             </p>
             <div className="space-y-2 pt-2">
@@ -566,7 +566,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                   setIsContactModalOpen(false);
                   handleScrollTo('contacto');
                 }}
-                className="w-full flex items-center justify-center gap-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors"
+                className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-3 px-4 rounded-xl text-xs transition-colors"
               >
                 <span>Llenar Formulario de Contacto</span>
               </button>

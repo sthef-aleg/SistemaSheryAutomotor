@@ -112,22 +112,22 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-      <div className="bg-[#243147] border border-neutral-700/80 rounded-2xl sm:rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-white">
+      <div className="bg-[#F1F4F9] border border-slate-300 rounded-2xl sm:rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-slate-900">
         {/* Top Header sticky bar */}
-        <div className="sticky top-0 z-20 bg-[#243147]/95 backdrop-blur-md border-b border-neutral-800 px-5 sm:px-8 py-4 flex items-center justify-between">
+        <div className="sticky top-0 z-20 bg-[#F1F4F9]/95 backdrop-blur-md border-b border-slate-200 px-5 sm:px-8 py-4 flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-amber-400 font-bold uppercase tracking-widest block">
+            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-widest block">
               Ficha Técnica Oficial
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-white">
-              {vehicle.make} {vehicle.model} <span className="text-neutral-400 font-normal">{vehicle.year}</span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              {vehicle.make} {vehicle.model} <span className="text-slate-600 font-normal">{vehicle.year}</span>
             </h2>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={handleShare}
-              className="p-2 rounded-full border border-neutral-700 hover:border-neutral-500 bg-neutral-800/40 text-neutral-300 hover:text-white transition-colors text-xs flex items-center gap-1.5 px-3"
+              className="p-2 rounded-full border border-slate-300 hover:border-slate-300 bg-slate-100 text-slate-700 hover:text-slate-900 transition-colors text-xs flex items-center gap-1.5 px-3"
             >
               <Share2 size={15} />
               <span className="hidden sm:inline">{copiedShare ? '¡Copiado!' : 'Compartir'}</span>
@@ -135,7 +135,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center transition-colors"
             >
               <X size={18} />
             </button>
@@ -148,7 +148,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Gallery Left Column (7 cols) */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
                 <img
                   src={images[activeImageIdx]}
                   alt={`${vehicle.make} ${vehicle.model}`}
@@ -167,7 +167,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                       key={idx}
                       onClick={() => setActiveImageIdx(idx)}
                       className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 transition-all flex-shrink-0 ${
-                        activeImageIdx === idx ? 'border-amber-400 scale-95' : 'border-neutral-800 opacity-60 hover:opacity-100'
+                        activeImageIdx === idx ? 'border-amber-400 scale-95' : 'border-slate-200 opacity-60 hover:opacity-100'
                       }`}
                     >
                       <img src={img} alt="Thumbnail" className="w-full h-full object-cover" />
@@ -178,63 +178,63 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             </div>
 
             {/* Quick Specs & Direct CTAs (5 cols) */}
-            <div className="lg:col-span-5 bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-5">
+            <div className="lg:col-span-5 bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 space-y-5">
               <div>
                 {isSold ? (
                   <>
                     <p className="text-3xl font-black text-red-400 tracking-[0.15em]">VENDIDO</p>
-                    <p className="text-xs text-neutral-300 mt-2">
+                    <p className="text-xs text-slate-700 mt-2">
                       Este auto ya tiene dueño. Te conseguimos uno similar: escríbenos y te avisamos cuando llegue.
                     </p>
                   </>
                 ) : (
                   <>
-                    <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold block mb-1">
+                    <span className="text-xs text-slate-600 uppercase tracking-wider font-semibold block mb-1">
                       Precio Contado / Financiado
                     </span>
-                    <p className="text-3xl font-black text-[#38BDF8] font-mono tracking-tight">
+                    <p className="text-3xl font-black text-sky-600 font-mono tracking-tight">
                       {formatGs(vehicle.priceGs)}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                      <span className="bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
                         {vehicle.status === 'disponible' ? '✓ Disponible para entrega' : vehicle.status}
                       </span>
-                      <span className="text-xs text-neutral-400">· Despacho incluido</span>
+                      <span className="text-xs text-slate-600">· Despacho incluido</span>
                     </div>
                   </>
                 )}
               </div>
 
               {/* Quick Specs Icons */}
-              <div className="grid grid-cols-2 gap-2.5 text-xs text-neutral-300">
-                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
-                  <Calendar size={16} className="text-amber-400 shrink-0" />
+              <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-700">
+                <div className="bg-[#F1F4F9] p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
+                  <Calendar size={16} className="text-amber-600 shrink-0" />
                   <div>
-                    <span className="text-[10px] text-neutral-500 block">Año</span>
+                    <span className="text-[10px] text-slate-500 block">Año</span>
                     <span className="font-bold">{vehicle.year}</span>
                   </div>
                 </div>
 
-                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
-                  <Gauge size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-[#F1F4F9] p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
+                  <Gauge size={16} className="text-amber-600 shrink-0" />
                   <div>
-                    <span className="text-[10px] text-neutral-500 block">Kilometraje</span>
+                    <span className="text-[10px] text-slate-500 block">Kilometraje</span>
                     <span className="font-bold">{formatKm(vehicle.km)}</span>
                   </div>
                 </div>
 
-                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
-                  <Fuel size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-[#F1F4F9] p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
+                  <Fuel size={16} className="text-amber-600 shrink-0" />
                   <div>
-                    <span className="text-[10px] text-neutral-500 block">Combustible</span>
+                    <span className="text-[10px] text-slate-500 block">Combustible</span>
                     <span className="font-bold">{vehicle.fuel}</span>
                   </div>
                 </div>
 
-                <div className="bg-[#243147] p-2.5 rounded-xl border border-neutral-800 flex items-center gap-2">
-                  <MapPin size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-[#F1F4F9] p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
+                  <MapPin size={16} className="text-amber-600 shrink-0" />
                   <div>
-                    <span className="text-[10px] text-neutral-500 block">Ubicación</span>
+                    <span className="text-[10px] text-slate-500 block">Ubicación</span>
                     <span className="font-bold truncate max-w-[100px]">{vehicle.location.split('-')[0]}</span>
                   </div>
                 </div>
@@ -267,12 +267,12 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
           </div>
 
           {/* Description & Technical Specifications Table */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-neutral-800">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-slate-200">
             {/* Description & Features (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <h4 className="text-base font-bold text-white mb-2">Descripción del Vehículo</h4>
-                <p className="text-sm text-neutral-300 leading-relaxed">
+                <h4 className="text-base font-bold text-slate-900 mb-2">Descripción del Vehículo</h4>
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {vehicle.description || 'Vehículo importado en excelentes condiciones mecánicas y estéticas, verificado bajo estrictos controles de calidad.'}
                 </p>
               </div>
@@ -280,11 +280,11 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               {/* Features List */}
               {vehicle.features && vehicle.features.length > 0 && (
                 <div>
-                  <h4 className="text-base font-bold text-white mb-3">Equipamiento y Confort</h4>
+                  <h4 className="text-base font-bold text-slate-900 mb-3">Equipamiento y Confort</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {vehicle.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-neutral-300">
-                        <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                        <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -293,16 +293,16 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
               )}
 
               {/* Simulator of Cuotas Estimadas */}
-              {!isSold && <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5 space-y-4">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
+              {!isSold && <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 space-y-4">
+                <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
                   <Calculator size={17} />
                   <span>Simulador Estimado de Financiación (Gs.)</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="text-neutral-400 block mb-1">
-                      Entrega Inicial ({downPaymentPercent}%): <span className="text-white font-mono font-bold">{formatGs(downPaymentGs)}</span>
+                    <label className="text-slate-600 block mb-1">
+                      Entrega Inicial ({downPaymentPercent}%): <span className="text-slate-900 font-mono font-bold">{formatGs(downPaymentGs)}</span>
                     </label>
                     <input
                       type="range"
@@ -316,8 +316,8 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-neutral-400 block mb-1">
-                      Plazo: <span className="text-white font-bold">{installmentsCount} meses</span>
+                    <label className="text-slate-600 block mb-1">
+                      Plazo: <span className="text-slate-900 font-bold">{installmentsCount} meses</span>
                     </label>
                     <div className="flex gap-2">
                       {[12, 24, 36, 48].map(m => (
@@ -327,7 +327,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                           className={`flex-1 py-1 rounded text-xs font-bold transition-colors ${
                             installmentsCount === m
                               ? 'bg-blue-600 text-white'
-                              : 'bg-neutral-800 text-neutral-400 hover:text-white'
+                              : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                           }`}
                         >
                           {m}m
@@ -337,13 +337,13 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#243147] p-3 rounded-xl border border-neutral-700/80 flex items-center justify-between">
-                  <span className="text-xs text-neutral-400">Cuota mensual estimada:</span>
-                  <span className="text-base sm:text-lg font-black text-amber-400 font-mono">
+                <div className="bg-[#F1F4F9] p-3 rounded-xl border border-slate-300 flex items-center justify-between">
+                  <span className="text-xs text-slate-600">Cuota mensual estimada:</span>
+                  <span className="text-base sm:text-lg font-black text-amber-600 font-mono">
                     {formatGs(estimatedMonthlyGs)} / mes
                   </span>
                 </div>
-                <p className="text-[11px] text-neutral-500 italic">
+                <p className="text-[11px] text-slate-500 italic">
                   * Valores referenciales sujetos a aprobación crediticia. Consulte opciones en guaraníes o dólares.
                 </p>
               </div>}
@@ -352,67 +352,67 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
             {/* Technical Sheet & Lead Form (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Detailed Specs Table */}
-              <div className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
-                <h4 className="text-xs font-bold uppercase text-neutral-400 tracking-wider mb-3">
+              <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5">
+                <h4 className="text-xs font-bold uppercase text-slate-600 tracking-wider mb-3">
                   Especificaciones Detalladas
                 </h4>
-                <div className="divide-y divide-neutral-800/80 text-xs">
+                <div className="divide-y divide-slate-200 text-xs">
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">VIN / Chasis:</span>
-                    <span className="font-mono text-neutral-200">{vehicle.vin}</span>
+                    <span className="text-slate-600">VIN / Chasis:</span>
+                    <span className="font-mono text-slate-800">{vehicle.vin}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Cilindrada:</span>
-                    <span className="text-neutral-200">{vehicle.cylinder}</span>
+                    <span className="text-slate-600">Cilindrada:</span>
+                    <span className="text-slate-800">{vehicle.cylinder}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Color:</span>
-                    <span className="text-neutral-200">{vehicle.color}</span>
+                    <span className="text-slate-600">Color:</span>
+                    <span className="text-slate-800">{vehicle.color}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Transmisión:</span>
-                    <span className="text-neutral-200">{vehicle.transmission}</span>
+                    <span className="text-slate-600">Transmisión:</span>
+                    <span className="text-slate-800">{vehicle.transmission}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Combustible:</span>
-                    <span className="text-neutral-200">{vehicle.fuel}</span>
+                    <span className="text-slate-600">Combustible:</span>
+                    <span className="text-slate-800">{vehicle.fuel}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Ubicación:</span>
-                    <span className="text-neutral-200">{vehicle.location}</span>
+                    <span className="text-slate-600">Ubicación:</span>
+                    <span className="text-slate-800">{vehicle.location}</span>
                   </div>
                   <div className="py-2 flex justify-between">
-                    <span className="text-neutral-400">Documentación:</span>
-                    <span className="text-emerald-400 font-semibold">Despacho listo para transferir</span>
+                    <span className="text-slate-600">Documentación:</span>
+                    <span className="text-emerald-600 font-semibold">Despacho listo para transferir</span>
                   </div>
                 </div>
               </div>
 
               {/* Lead Request / Reserve Form */}
-              {!isSold && <div id="modal-lead-form" className="bg-[#2B3954] border border-neutral-800 rounded-2xl p-5">
-                <h4 className="text-sm font-bold text-white mb-1">
+              {!isSold && <div id="modal-lead-form" className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5">
+                <h4 className="text-sm font-bold text-slate-900 mb-1">
                   ¿Te interesa este {vehicle.make} {vehicle.model}?
                 </h4>
-                <p className="text-xs text-neutral-400 mb-4">
+                <p className="text-xs text-slate-600 mb-4">
                   Completa tus datos y un asesor se comunicará contigo de inmediato.
                 </p>
 
                 {submitted ? (
                   <div className="bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-xl text-center space-y-2">
-                    <CheckCircle2 size={32} className="text-emerald-400 mx-auto" />
-                    <p className="text-sm font-bold text-white">¡Solicitud recibida con éxito!</p>
-                    <p className="text-xs text-neutral-300">
+                    <CheckCircle2 size={32} className="text-emerald-600 mx-auto" />
+                    <p className="text-sm font-bold text-slate-900">¡Solicitud recibida con éxito!</p>
+                    <p className="text-xs text-slate-700">
                       Un asesor de Shery Automotores te contactará al {clientPhone}.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-3">
-                    <div className="flex gap-2 p-1 bg-[#243147] rounded-xl text-xs">
+                    <div className="flex gap-2 p-1 bg-[#F1F4F9] rounded-xl text-xs">
                       <button
                         type="button"
                         onClick={() => setRequestType('info')}
                         className={`flex-1 py-1.5 rounded-lg font-medium transition-all ${
-                          requestType === 'info' ? 'bg-blue-600 text-white' : 'text-neutral-400 hover:text-white'
+                          requestType === 'info' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Más info
@@ -421,7 +421,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         type="button"
                         onClick={() => setRequestType('visita')}
                         className={`flex-1 py-1.5 rounded-lg font-medium transition-all ${
-                          requestType === 'visita' ? 'bg-blue-600 text-white' : 'text-neutral-400 hover:text-white'
+                          requestType === 'visita' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Agendar test drive
@@ -430,7 +430,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         type="button"
                         onClick={() => setRequestType('reserva')}
                         className={`flex-1 py-1.5 rounded-lg font-medium transition-all ${
-                          requestType === 'reserva' ? 'bg-amber-500 text-black font-bold' : 'text-neutral-400 hover:text-white'
+                          requestType === 'reserva' ? 'bg-amber-500 text-black font-bold' : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Solicitar reserva
@@ -444,7 +444,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Nombre y Apellido *"
                         value={clientName}
                         onChange={e => setClientName(e.target.value)}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -455,7 +455,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Teléfono / WhatsApp (ej: 0981 123 456) *"
                         value={clientPhone}
                         onChange={e => setClientPhone(e.target.value)}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
@@ -465,7 +465,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                         placeholder="Correo electrónico (opcional)"
                         value={clientEmail}
                         onChange={e => setClientEmail(e.target.value)}
-                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700/80 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
