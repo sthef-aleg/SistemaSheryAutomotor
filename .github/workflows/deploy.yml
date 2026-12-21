@@ -24,9 +24,9 @@ jobs:
       FIREBASE_TOOLS: firebase-tools@16.0.1
       PROJECT_ID: shery-automotores
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -61,8 +61,17 @@ jobs:
       - name: Revisar y compilar
         run: npm run lint && npm run build
 
-      - name: Publicar web y reglas
-        run: npx -y "$FIREBASE_TOOLS" deploy --only hosting,firestore --project "$PROJECT_ID" --non-interactive
+      - name: Publicar la web
+        run: npx -y "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT_ID" --non-interactive
+
+      # Las reglas van aparte: si la cuenta de servicio no tiene permiso, la web
+      # igual queda publicada y aquí se avisa qué falta.
+      - name: Publicar reglas de Firestore
+        run: |
+          if ! npx -y "$FIREBASE_TOOLS" deploy --only firestore --project "$PROJECT_ID" --non-interactive; then
+            echo "::error::La web se publicó, pero las reglas no. A la cuenta de servicio le falta el rol 'Consumidor de Service Usage' (y 'Administrador de Firebase') en Google Cloud > IAM."
+            exit 1
+          fi
 
       - name: Borrar credenciales
         if: always()
