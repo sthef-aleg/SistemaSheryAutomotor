@@ -73,17 +73,17 @@ export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) =
           {/* Right Showroom Car Hero Display */}
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-gradient-to-br from-slate-100 to-[#F4F6FA] group">
-              {/* Glow overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-70" />
-
               <img
-                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80"
-                alt="Automóvil deportivo de lujo en showroom Shery Automotores"
-                className="w-full h-[320px] sm:h-[400px] lg:h-[430px] object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+                src="/hero/hyundai-palisade-2027.jpg"
+                alt="Hyundai Palisade 2027 azul marino"
+                width={1284}
+                height={769}
+                fetchPriority="high"
+                className="w-full aspect-[5/3] object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
               />
 
-              {/* Dealership Floating Badge */}
-              <div className="absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between bg-black/60 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl">
+              {/* Dealership Badge: debajo de la foto para no tapar el auto */}
+              <div className="relative z-20 flex items-center justify-between gap-3 bg-slate-900 p-3.5">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-400 flex items-center justify-center text-amber-400 font-black text-xs">
                     SA
