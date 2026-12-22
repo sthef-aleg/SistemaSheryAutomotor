@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { Loader2, LogIn, ShieldCheck, Mail, AlertTriangle } from 'lucide-react';
-import { auth, db, firebaseConfigured } from '../../firebase';
+import { db, firebaseConfigured } from '../../firebase';
+import { auth } from '../../firebaseAuth';
 import { UserProfile } from '../../types';
 import {
   login,

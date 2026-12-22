@@ -13,8 +13,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Firebase en su propio archivo: el navegador lo reutiliza entre versiones.
-        manualChunks: id => (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase') ? 'firebase' : undefined)
+        // Firebase en sus propios archivos: el navegador los reutiliza entre versiones.
+        // Auth aparte, porque solo lo necesita el sistema (/admin).
+        manualChunks: id => {
+          if (id.includes('node_modules/@firebase/auth') || id.includes('node_modules/firebase/auth')) return 'firebase-auth';
+          if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) return 'firebase';
+          return undefined;
+        }
       }
     }
   }

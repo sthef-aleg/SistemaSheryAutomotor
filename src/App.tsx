@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { db } from './firebase';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
 
@@ -30,7 +30,6 @@ import {
 } from './services/db';
 import { can } from './services/permissions';
 import { getWhatsAppLink } from './utils/formatters';
-import { UsersModule } from './components/admin/UsersModule';
 
 import { initialCompanyConfig } from './data/mockData';
 
@@ -47,17 +46,18 @@ import { ContactSection } from './components/public/ContactSection';
 import { Footer } from './components/public/Footer';
 import { FloatingWhatsApp } from './components/public/FloatingWhatsApp';
 
-// Admin Components
-import { AdminLayout } from './components/admin/AdminLayout';
-import { DashboardModule } from './components/admin/DashboardModule';
-import { InventoryModule } from './components/admin/InventoryModule';
-import { CrmModule } from './components/admin/CrmModule';
-import { SellersModule } from './components/admin/SellersModule';
-import { ImportsModule } from './components/admin/ImportsModule';
-import { SalesReservationsModule } from './components/admin/SalesReservationsModule';
-import { CommissionsModule } from './components/admin/CommissionsModule';
-import { FinancesReportsModule } from './components/admin/FinancesReportsModule';
-import { AuditSettingsModule } from './components/admin/AuditSettingsModule';
+// Admin Components: se cargan aparte, solo al entrar a /admin, para que la web pública baje menos.
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
+const DashboardModule = lazy(() => import('./components/admin/DashboardModule').then(m => ({ default: m.DashboardModule })));
+const InventoryModule = lazy(() => import('./components/admin/InventoryModule').then(m => ({ default: m.InventoryModule })));
+const CrmModule = lazy(() => import('./components/admin/CrmModule').then(m => ({ default: m.CrmModule })));
+const SellersModule = lazy(() => import('./components/admin/SellersModule').then(m => ({ default: m.SellersModule })));
+const ImportsModule = lazy(() => import('./components/admin/ImportsModule').then(m => ({ default: m.ImportsModule })));
+const SalesReservationsModule = lazy(() => import('./components/admin/SalesReservationsModule').then(m => ({ default: m.SalesReservationsModule })));
+const CommissionsModule = lazy(() => import('./components/admin/CommissionsModule').then(m => ({ default: m.CommissionsModule })));
+const FinancesReportsModule = lazy(() => import('./components/admin/FinancesReportsModule').then(m => ({ default: m.FinancesReportsModule })));
+const AuditSettingsModule = lazy(() => import('./components/admin/AuditSettingsModule').then(m => ({ default: m.AuditSettingsModule })));
+const UsersModule = lazy(() => import('./components/admin/UsersModule').then(m => ({ default: m.UsersModule })));
 
 // Icons
 import {
@@ -237,6 +237,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
   if (isAdminMode) {
     return (
       <div className="min-h-screen bg-[#1C2536] text-white flex flex-col font-sans">
+        <Suspense fallback={<div className="flex-1 flex items-center justify-center text-slate-400 text-sm">Cargando…</div>}>
         <AdminLayout
           currentModule={adminModule}
           onSelectModule={setAdminModule}
@@ -343,6 +344,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             />
           )}
         </AdminLayout>
+        </Suspense>
       </div>
     );
   }

@@ -8,7 +8,8 @@ import {
   updateProfile
 } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
-import { auth, db, firebaseConfig } from '../firebase';
+import { db, firebaseConfig } from '../firebase';
+import { auth } from '../firebaseAuth';
 import { UserProfile, UserRole } from '../types';
 import { logAudit } from './db';
 

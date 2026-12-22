@@ -1,7 +1,8 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
-import { AuthGate } from './components/auth/AuthGate';
+// El login y Firebase Auth solo se descargan en /admin.
+const AuthGate = lazy(() => import('./components/auth/AuthGate').then(m => ({ default: m.AuthGate })));
 import './index.css';
 
 // /admin → sistema interno (app instalable, requiere login). Todo lo demás → web pública.
@@ -34,7 +35,9 @@ if (isAdmin) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {isAdmin ? (
-      <AuthGate>{(profile, onLogout) => <App mode="admin" profile={profile} onLogout={onLogout} />}</AuthGate>
+      <Suspense fallback={null}>
+        <AuthGate>{(profile, onLogout) => <App mode="admin" profile={profile} onLogout={onLogout} />}</AuthGate>
+      </Suspense>
     ) : (
       <App mode="public" />
     )}

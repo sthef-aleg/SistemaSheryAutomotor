@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 
 // Configuración del proyecto Firebase propio de Shery (ver .env.example).
@@ -19,7 +18,7 @@ if (!firebaseConfigured) {
 
 // Sin .env se inicializa con valores de relleno para que la app muestre el aviso
 // de configuración en lugar de romperse al cargar.
-const app = initializeApp(
+export const app = initializeApp(
   firebaseConfigured ? firebaseConfig : { ...firebaseConfig, apiKey: 'sin-configurar', projectId: 'sin-configurar', appId: 'sin-configurar' }
 );
 
@@ -28,4 +27,3 @@ const app = initializeApp(
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
 });
-export const auth = getAuth(app);
