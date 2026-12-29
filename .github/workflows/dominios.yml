@@ -1,0 +1,55 @@
+# Revisa los dominios conectados a Firebase Hosting y, si falta, agrega
+# www.sheryautomotores.com.py con redirección a sheryautomotores.com.py.
+# Se lanza a mano: GitHub > Actions > "Dominios de Firebase" > Run workflow.
+# Usa el mismo secreto que la publicación: FIREBASE_SERVICE_ACCOUNT.
+name: Dominios de Firebase
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dominios:
+    runs-on: ubuntu-latest
+    env:
+      API: https://firebasehosting.googleapis.com/v1beta1/projects/shery-automotores/sites/shery-automotores/customDomains
+      PRINCIPAL: sheryautomotores.com.py
+      WWW: www.sheryautomotores.com.py
+    steps:
+      - name: Credenciales de Firebase
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT."
+            exit 1
+          fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
+          rm -f "$RUNNER_TEMP/sa.json"
+
+      - name: Agregar www si falta
+        run: |
+          TOKEN=$(gcloud auth print-access-token)
+          curl -sf -H "Authorization: Bearer $TOKEN" "$API" > dominios.json
+          if jq -e --arg d "projects/shery-automotores/sites/shery-automotores/customDomains/$WWW" '.customDomains[]? | select(.name == $d)' dominios.json > /dev/null; then
+            echo "$WWW ya está agregado."
+          else
+            echo "Agregando $WWW con redirección a $PRINCIPAL..."
+            curl -sS --fail-with-body -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+              "$API?customDomainId=$WWW" -d "{\"redirectTarget\": \"$PRINCIPAL\"}"
+            echo
+          fi
+
+      - name: Estado de los dominios
+        run: |
+          sleep 20
+          TOKEN=$(gcloud auth print-access-token)
+          curl -sf -H "Authorization: Bearer $TOKEN" "$API" | jq '.customDomains[]? | {
+            dominio: (.name | split("/") | last),
+            redirige_a: .redirectTarget,
+            sitio: .hostState,
+            propiedad: .ownershipState,
+            certificado: .cert.state,
+            dns_requerido: [.requiredDnsUpdates.desired[]?.records[]? | {nombre: .domainName, tipo: .type, valor: .rdata}],
+            problemas: [.issues[]?.message]
+          }'
