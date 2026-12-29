@@ -35,9 +35,11 @@ jobs:
             echo "$WWW ya está agregado."
           else
             echo "Agregando $WWW con redirección a $PRINCIPAL..."
-            curl -sS --fail-with-body -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-              "$API?customDomainId=$WWW" -d "{\"redirectTarget\": \"$PRINCIPAL\"}"
-            echo
+            code=$(curl -sS -o alta.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+              "$API?customDomainId=$WWW" -d "{\"redirectTarget\": \"$PRINCIPAL\"}")
+            if [ "$code" = 409 ]; then echo "$WWW ya estaba agregado."
+            elif [ "$code" -ge 300 ]; then cat alta.json; exit 1
+            else echo "Agregado."; fi
           fi
 
       - name: Estado de los dominios
@@ -52,4 +54,15 @@ jobs:
             certificado: .cert.state,
             dns_requerido: [.requiredDnsUpdates.desired[]?.records[]? | {nombre: .domainName, tipo: .type, valor: .rdata}],
             problemas: [.issues[]?.message]
+          }'
+          echo "--- Dominios (lista de la consola) ---"
+          curl -sf -H "Authorization: Bearer $TOKEN" "${API%/customDomains}/domains" | jq '.domains[]? | {
+            dominio: .domainName,
+            redirige_a: .domainRedirect.domainName,
+            estado: .status,
+            certificado: .provisioning.certStatus,
+            dns: .provisioning.dnsStatus,
+            dns_esperado: .provisioning.expectedIps,
+            dns_encontrado: .provisioning.discoveredIps,
+            desafio_txt: .provisioning.certChallengeDns
           }'
