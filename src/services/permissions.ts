@@ -38,9 +38,19 @@ const ACCESS: Record<Module, UserRole[]> = {
   ventas: ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR'],
   comisiones: ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR'],
   finanzas: ['SUPERADMIN', 'GERENTE'],
-  usuarios: ['SUPERADMIN'],
+  usuarios: ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR'],
   configuracion: ['SUPERADMIN', 'GERENTE']
 };
+
+/**
+ * Roles que puede dar quien crea un usuario. SUPERADMIN no lo asigna nadie, y un
+ * Administrador no puede crear Dueños/Gerentes (tendría así más acceso que el suyo).
+ */
+export function assignableRoles(role: UserRole): UserRole[] {
+  if (role === 'SUPERADMIN' || role === 'GERENTE') return ['GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
+  if (role === 'ADMINISTRADOR') return ['ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
+  return [];
+}
 
 export function can(role: UserRole, module: Module): boolean {
   return ACCESS[module].includes(role);

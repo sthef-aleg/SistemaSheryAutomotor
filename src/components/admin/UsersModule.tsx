@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { UserPlus, Loader2, KeyRound, Power } from 'lucide-react';
 import { Seller, UserProfile, UserRole } from '../../types';
-import { ROLE_DESCRIPTIONS, ROLE_LABELS } from '../../services/permissions';
+import { ROLE_DESCRIPTIONS, ROLE_LABELS, assignableRoles } from '../../services/permissions';
 import {
   listUsers,
   createStaffUser,
@@ -15,13 +15,13 @@ interface UsersModuleProps {
   sellers: Seller[];
 }
 
-const ROLES: UserRole[] = ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
-// El rol Superadministrador está reservado al correo propietario: no se asigna desde aquí.
-const ASSIGNABLE: UserRole[] = ROLES.filter(r => r !== 'SUPERADMIN');
 const input =
   'w-full bg-[#283550] border border-neutral-700 focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-white outline-none';
 
 export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }) => {
+  // Dueños y administradores crean usuarios; cambiar roles o desactivar es solo del superadministrador.
+  const isSuper = currentUser.role === 'SUPERADMIN';
+  const roles = assignableRoles(currentUser.role);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
@@ -31,7 +31,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
   const load = async () => {
     setLoading(true);
     try {
-      setUsers(await listUsers());
+      setUsers(await listUsers(currentUser.role));
     } catch (err) {
       setMsg({ type: 'error', text: authErrorMessage(err) });
     } finally {
@@ -100,7 +100,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
           <input className={input} type="text" autoComplete="off" placeholder="Contraseña inicial (mín. 8)" value={form.password}
             onChange={e => setForm({ ...form, password: e.target.value })} required />
           <select className={input} value={form.role} onChange={e => setForm({ ...form, role: e.target.value as UserRole })}>
-            {ASSIGNABLE.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+            {roles.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </select>
           {form.role === 'VENDEDOR' && (
             <select className={input} value={form.sellerId} onChange={e => setForm({ ...form, sellerId: e.target.value })}>
@@ -132,16 +132,16 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
                     </p>
                     <p className="text-xs text-neutral-400 truncate">{u.email}</p>
                   </div>
-                  <select className={input + ' sm:w-48'} value={u.role} disabled={isMe}
+                  <select className={input + ' sm:w-48'} value={u.role} disabled={isMe || !isSuper}
                     onChange={e => change(u, { role: e.target.value as UserRole })}>
-                    {(u.role === 'SUPERADMIN' ? ROLES : ASSIGNABLE).map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+                    {(roles.includes(u.role) ? roles : [u.role, ...roles]).map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                   </select>
                   <div className="flex gap-2">
                     <button onClick={() => sendReset(u)} title="Enviar enlace para cambiar contraseña"
                       className="p-2 rounded-lg border border-neutral-700 text-neutral-300 hover:text-white cursor-pointer">
                       <KeyRound size={15} />
                     </button>
-                    {!isMe && (
+                    {!isMe && isSuper && (
                       <button onClick={() => change(u, { active: !u.active })}
                         title={u.active ? 'Desactivar acceso' : 'Reactivar acceso'}
                         className={`p-2 rounded-lg border cursor-pointer ${u.active ? 'border-red-500/30 text-red-300' : 'border-emerald-500/30 text-emerald-300'}`}>

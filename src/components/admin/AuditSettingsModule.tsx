@@ -212,7 +212,7 @@ export const AuditSettingsModule: React.FC<AuditSettingsModuleProps> = ({
                   <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-0.5">
                     <span>Usuario: {log.userEmail}</span>
                     <span className="font-mono bg-neutral-800 px-1.5 py-0.2 rounded text-neutral-400">
-                      {log.userRole}
+                      {log.userRole === 'SUPERADMIN' && currentRole !== 'SUPERADMIN' ? 'SISTEMA' : log.userRole}
                     </span>
                   </div>
                 </div>

@@ -21,12 +21,13 @@ if (!firebaseConfigured) {
 // La web pública y el sistema (/admin) usan cachés separadas. Con la caché compartida entre
 // pestañas, una sola hace las consultas de todas: si era la web pública (sin sesión), el
 // servidor rechazaba las lecturas del sistema y aparecía "Sin acceso".
-// El sistema conserva el nombre por defecto para no cerrar las sesiones ya iniciadas.
+// Ninguna usa el nombre por defecto: las pestañas abiertas con versiones anteriores aún lo comparten.
+// Cambiar 'sistema' obliga a todo el personal a iniciar sesión de nuevo.
 const isAdmin = window.location.pathname.startsWith('/admin');
 
 export const app = initializeApp(
   firebaseConfigured ? firebaseConfig : { ...firebaseConfig, apiKey: 'sin-configurar', projectId: 'sin-configurar', appId: 'sin-configurar' },
-  isAdmin ? undefined : 'web-publica'
+  isAdmin ? 'sistema' : 'web-publica'
 );
 
 // Caché local persistente: el sistema sigue mostrando datos sin conexión

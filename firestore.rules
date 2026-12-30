@@ -66,9 +66,17 @@ service cloud.firestore {
 
     // ---------- Usuarios del personal ----------
     match /usuarios/{uid} {
-      allow read: if (signedIn() && request.auth.uid == uid) || hasRole(['SUPERADMIN']);
-      // Alta normal: la hace el superadmin desde el módulo Usuarios.
+      // La cuenta del superadministrador solo la ve ella misma.
+      allow read: if (signedIn() && request.auth.uid == uid) || hasRole(['SUPERADMIN'])
+        || (hasRole(['GERENTE', 'ADMINISTRADOR'])
+            && resource.data.role in ['GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING']);
+      // Alta desde el módulo Usuarios. Nadie asigna SUPERADMIN, y un ADMINISTRADOR
+      // no puede crear un GERENTE (igual que assignableRoles en permissions.ts).
       allow create: if (hasRole(['SUPERADMIN']) && superadminAllowed())
+        || (hasRole(['GERENTE'])
+            && request.resource.data.role in ['GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'])
+        || (hasRole(['ADMINISTRADOR'])
+            && request.resource.data.role in ['ADMINISTRADOR', 'VENDEDOR', 'MARKETING'])
         // Primer arranque: el primer usuario se crea a sí mismo como superadmin,
         // solo mientras el sistema no está inicializado y en la misma operación.
         || (signedIn() && request.auth.uid == uid

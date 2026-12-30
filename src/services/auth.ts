@@ -7,7 +7,7 @@ import {
   signOut,
   updateProfile
 } from 'firebase/auth';
-import { collection, doc, getDoc, getDocs, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, query, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { db, firebaseConfig } from '../firebase';
 import { auth } from '../firebaseAuth';
 import { UserProfile, UserRole } from '../types';
@@ -69,15 +69,22 @@ export async function setupFirstAdmin(displayName: string, email: string, passwo
   await batch.commit();
 }
 
-export async function listUsers(): Promise<UserProfile[]> {
-  const snap = await getDocs(collection(db, USERS));
-  return snap.docs
+/** Solo el superadministrador ve su propia cuenta; los demás reciben el resto del personal. */
+export async function listUsers(viewer: UserRole): Promise<UserProfile[]> {
+  const users = collection(db, USERS);
+  const visible: UserRole[] = ['GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
+  const snaps =
+    viewer === 'SUPERADMIN'
+      ? [await getDocs(users)]
+      : await Promise.all(visible.map(r => getDocs(query(users, where('role', '==', r)))));
+  return snaps
+    .flatMap(s => s.docs)
     .map(d => ({ uid: d.id, ...d.data() } as UserProfile))
     .sort((a, b) => (a.displayName || '').localeCompare(b.displayName || ''));
 }
 
 /**
- * Crea un usuario del personal sin cerrar la sesión del superadmin:
+ * Crea un usuario del personal sin cerrar la sesión de quien lo da de alta:
  * la cuenta se crea en una instancia secundaria de Firebase.
  */
 export async function createStaffUser(params: {
