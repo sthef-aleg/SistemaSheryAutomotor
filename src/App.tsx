@@ -631,7 +631,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs transition-colors"
               >
-                <span>Chatear por WhatsApp</span>
+                <span>Contáctanos por WhatsApp</span>
               </a>
               <a
                 href={getWhatsAppLink(WHATSAPP_EXTRA.numero, 'Hola Shery Automotores, quisiera recibir asesoramiento comercial.')}
@@ -639,7 +639,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs transition-colors"
               >
-                <span>WhatsApp {WHATSAPP_EXTRA.etiqueta}</span>
+                <span>Contáctanos por WhatsApp</span>
               </a>
               <button
                 onClick={() => {

@@ -105,7 +105,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                     className="inline-flex items-center gap-1.5 text-emerald-600 font-bold hover:underline mt-1"
                   >
                     <MessageCircle size={14} />
-                    <span>Iniciar chat directo de WhatsApp</span>
+                    <span>Contáctanos por WhatsApp</span>
                   </a>
                   <a
                     href={getWhatsAppLink(WHATSAPP_EXTRA.numero, 'Hola Shery Automotores, me gustaría hacer una consulta.')}
@@ -114,7 +114,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                     className="flex items-center gap-1.5 text-emerald-600 font-bold hover:underline mt-1"
                   >
                     <MessageCircle size={14} />
-                    <span>WhatsApp {WHATSAPP_EXTRA.etiqueta}</span>
+                    <span>Contáctanos por WhatsApp</span>
                   </a>
                 </div>
               </div>
