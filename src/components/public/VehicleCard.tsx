@@ -1,7 +1,7 @@
 import React from 'react';
 import { Heart, MessageCircle, ArrowRight } from 'lucide-react';
 import { Vehicle } from '../../types';
-import { formatGs, formatKm, getWhatsAppLink } from '../../utils/formatters';
+import { formatGs, formatKm, getWhatsAppLink, formatArrivalDate } from '../../utils/formatters';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -27,7 +27,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   const waMessage = isSold
     ? `Hola Shery Automotores, vi que vendieron el ${vehicle.make} ${vehicle.model} ${vehicle.year}. ¿Pueden conseguirme uno similar?`
     : isOnTheWay
-    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ¿Cuándo llega y cómo puedo reservarlo?`
+    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ${vehicle.arrivalDate ? `Veo que llega aprox. el ${formatArrivalDate(vehicle.arrivalDate)}. ¿Cómo puedo reservarlo?` : '¿Cuándo llega y cómo puedo reservarlo?'}`
     : `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en la playa de autos?`;
 
   return (
@@ -118,6 +118,11 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           <span aria-hidden="true" className="text-slate-400">·</span>
           <span>{vehicle.transmission}</span>
         </div>
+        {isOnTheWay && vehicle.arrivalDate && (
+          <p className="text-[10px] sm:text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg px-2 py-1 mb-2 sm:mb-3 inline-block">
+            Llega aprox. {formatArrivalDate(vehicle.arrivalDate)}
+          </p>
+        )}
       </div>
 
       {/* Price & Action Row */}

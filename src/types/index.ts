@@ -22,6 +22,8 @@ export interface Vehicle {
   published: boolean;
   // false = al venderse sale del catálogo; si no, se muestra con la etiqueta VENDIDO.
   showWhenSold?: boolean;
+  // Solo autos en camino: fecha estimada de llegada (AAAA-MM-DD).
+  arrivalDate?: string;
   location: string;
   images: string[];
   description: string;

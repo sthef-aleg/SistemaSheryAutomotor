@@ -182,6 +182,7 @@ export async function saveVehicle(vehicle: Partial<Vehicle>): Promise<Vehicle> {
     published: vehicle.published !== undefined ? vehicle.published : false,
     // Solo se escribe si existe: agregar el campo de más rompería la regla del vendedor.
     ...(vehicle.showWhenSold !== undefined && { showWhenSold: vehicle.showWhenSold }),
+    ...(vehicle.arrivalDate !== undefined && { arrivalDate: vehicle.arrivalDate }),
     location: vehicle.location || '',
     images: vehicle.images || [],
     description: vehicle.description || '',

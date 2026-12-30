@@ -14,7 +14,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { Vehicle } from '../../types';
-import { formatGs, formatKm, getWhatsAppLink } from '../../utils/formatters';
+import { formatGs, formatKm, getWhatsAppLink, formatArrivalDate } from '../../utils/formatters';
 import { saveClient, logAudit } from '../../services/db';
 
 interface VehicleDetailModalProps {
@@ -109,7 +109,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
   const waMessage = isSold
     ? `Hola Shery Automotores, vi que vendieron el ${vehicle.make} ${vehicle.model} ${vehicle.year}. ¿Pueden conseguirme uno similar?`
     : vehicle.status === 'en_camino'
-    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ¿Cuándo llega y cómo puedo reservarlo?`
+    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ${vehicle.arrivalDate ? `Veo que llega aprox. el ${formatArrivalDate(vehicle.arrivalDate)}. ¿Cómo puedo reservarlo?` : '¿Cuándo llega y cómo puedo reservarlo?'}`
     : `Hola Shery Automotores, estoy viendo la ficha del ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). Quisiera coordinar una visita y conocer planes de financiación.`;
 
   return (
@@ -197,9 +197,28 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
                     <p className="text-3xl font-black text-sky-600 font-mono tracking-tight">
                       {formatGs(vehicle.priceGs)}
                     </p>
+                    {vehicle.status === 'en_camino' && (
+                      <p className="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mt-3">
+                        🚢 Auto en camino{vehicle.arrivalDate ? ` · Llega aprox. ${formatArrivalDate(vehicle.arrivalDate)}` : ''}
+                      </p>
+                    )}
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                        {vehicle.status === 'disponible' ? '✓ Disponible para entrega' : vehicle.status}
+                      <span
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
+                          vehicle.status === 'en_camino'
+                            ? 'bg-sky-500/15 text-sky-700 border-sky-500/30'
+                            : vehicle.status === 'reservado'
+                            ? 'bg-amber-500/20 text-amber-700 border-amber-500/30'
+                            : 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30'
+                        }`}
+                      >
+                        {vehicle.status === 'disponible'
+                          ? '✓ Disponible para entrega'
+                          : vehicle.status === 'en_camino'
+                          ? 'En camino'
+                          : vehicle.status === 'reservado'
+                          ? 'Reservado'
+                          : vehicle.status.replace('_', ' ')}
                       </span>
                       <span className="text-xs text-slate-600">· Despacho incluido</span>
                     </div>

@@ -13,7 +13,7 @@ import {
   X
 } from 'lucide-react';
 import { Vehicle, VehicleStatus, FuelType, TransmissionType, UserRole } from '../../types';
-import { formatGs, formatKm } from '../../utils/formatters';
+import { formatGs, formatKm , formatArrivalDate } from '../../utils/formatters';
 import { saveVehicle, deleteVehicle } from '../../services/db';
 
 interface InventoryModuleProps {
@@ -326,6 +326,9 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                         >
                           {v.status.replace('_', ' ')}
                         </span>
+                        {v.status === 'en_camino' && v.arrivalDate && (
+                          <span className="block text-[10px] text-sky-300 mt-1">Llega {formatArrivalDate(v.arrivalDate)}</span>
+                        )}
                       </td>
 
                       {/* Published Toggle */}
@@ -572,6 +575,20 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     <option value="en_preparacion">En preparación (Taller / Aduana)</option>
                     <option value="no_disponible">No disponible</option>
                   </select>
+                  {editingVehicle.status === 'en_camino' && (
+                    <div className="mt-3">
+                      <label className="text-[10px] font-bold uppercase text-neutral-400 mb-1 block">
+                        Fecha estimada de llegada
+                      </label>
+                      <input
+                        type="date"
+                        value={editingVehicle.arrivalDate || ''}
+                        onChange={e => setEditingVehicle({ ...editingVehicle, arrivalDate: e.target.value })}
+                        className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400 [color-scheme:dark]"
+                      />
+                      <p className="text-[10px] text-neutral-500 mt-1">Se muestra en la web como "Llega aprox.". Opcional.</p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-start gap-4 pt-4">

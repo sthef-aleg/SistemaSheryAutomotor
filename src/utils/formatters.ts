@@ -29,6 +29,12 @@ export function formatDate(dateString?: string): string {
   }
 }
 
+/** Fecha de llegada AAAA-MM-DD → "15/02/2027", sin correrse un día por la zona horaria. */
+export function formatArrivalDate(value?: string): string {
+  const m = (value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : value || '';
+}
+
 export function formatDateTime(dateString?: string): string {
   if (!dateString) return '-';
   try {
