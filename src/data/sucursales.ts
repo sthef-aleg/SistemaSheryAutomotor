@@ -15,7 +15,7 @@ export const SUCURSALES: Sucursal[] = [
     nombre: 'Casa Central · Playa de Autos',
     direccion: 'Zona Norte, Barrio Ofelia',
     ciudad: 'Fernando de la Mora, Paraguay',
-    mapsUrl: maps('Barrio Ofelia, Zona Norte, Fernando de la Mora, Paraguay')
+    mapsUrl: 'https://maps.app.goo.gl/UfHvoWvWPVjAHsb49'
   },
   {
     nombre: 'Sucursal Ciudad del Este',
