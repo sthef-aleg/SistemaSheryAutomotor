@@ -11,7 +11,7 @@ export const AboutSection: React.FC = () => {
             <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80"
-                alt="Showroom Shery Automotores Asunción"
+                alt="Playa de autos Shery Automotores"
                 className="w-full h-[380px] sm:h-[440px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
@@ -23,7 +23,7 @@ export const AboutSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold">Pasión Automotriz & Excelencia</h4>
-                    <p className="text-xs text-neutral-300">Asunción · Gran Asunción · Envíos a todo el país</p>
+                    <p className="text-xs text-neutral-300">Fernando de la Mora · Ciudad del Este · Envíos a todo el país</p>
                   </div>
                 </div>
               </div>
@@ -49,7 +49,7 @@ export const AboutSection: React.FC = () => {
             </p>
 
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-              Trabajamos con dos pilares comerciales: nuestro <strong className="text-slate-900">Stock Propio Permanente</strong> listo para entrega inmediata en nuestro showroom de Asunción, y nuestro exclusivo servicio de <strong className="text-slate-900">Importación por Encargo</strong>, donde traemos el vehículo configurado a la medida de tus expectativas directamente de Estados Unidos, Japón, Corea, Alemania o Chile.
+              Trabajamos con dos pilares comerciales: nuestro <strong className="text-slate-900">Stock Propio Permanente</strong> listo para entrega inmediata en nuestras playas de autos de Fernando de la Mora y Ciudad del Este, y nuestro exclusivo servicio de <strong className="text-slate-900">Importación por Encargo</strong>, donde traemos el vehículo configurado a la medida de tus expectativas directamente de Corea del Sur, Japón y Chile.
             </p>
 
             {/* 3 Value Pillars */}

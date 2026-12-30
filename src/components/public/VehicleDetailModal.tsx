@@ -108,6 +108,8 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({
   const isSold = vehicle.status === 'vendido';
   const waMessage = isSold
     ? `Hola Shery Automotores, vi que vendieron el ${vehicle.make} ${vehicle.model} ${vehicle.year}. ¿Pueden conseguirme uno similar?`
+    : vehicle.status === 'en_camino'
+    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ¿Cuándo llega y cómo puedo reservarlo?`
     : `Hola Shery Automotores, estoy viendo la ficha del ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). Quisiera coordinar una visita y conocer planes de financiación.`;
 
   return (

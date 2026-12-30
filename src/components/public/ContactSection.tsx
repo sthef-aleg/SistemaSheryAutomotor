@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle2 } from 'l
 import { CompanyConfig } from '../../types';
 import { saveClient, logAudit } from '../../services/db';
 import { getWhatsAppLink } from '../../utils/formatters';
+import { SUCURSALES, WHATSAPP_EXTRA } from '../../data/sucursales';
 
 interface ContactSectionProps {
   config: CompanyConfig;
@@ -72,14 +73,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
             </div>
 
             <div className="space-y-4 text-xs sm:text-sm text-slate-700">
-              <div className="flex items-start gap-3.5 bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200">
-                <MapPin size={20} className="text-amber-600 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-bold text-slate-900 mb-0.5">Showroom Principal</h4>
-                  <p className="text-slate-600">{config.address}</p>
-                  <p className="text-slate-600">{config.city}</p>
+              {SUCURSALES.map(s => (
+                <div key={s.nombre} className="flex items-start gap-3.5 bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200">
+                  <MapPin size={20} className="text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-bold text-slate-900 mb-0.5">{s.nombre}</h4>
+                    <p className="text-slate-600">{s.direccion}</p>
+                    <p className="text-slate-600">{s.ciudad}</p>
+                    <a
+                      href={s.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-blue-600 font-bold hover:underline mt-1"
+                    >
+                      <MapPin size={14} />
+                      <span>Ver en Google Maps</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
+              ))}
 
               <div className="flex items-start gap-3.5 bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200">
                 <Phone size={20} className="text-blue-600 shrink-0 mt-0.5" />
@@ -94,6 +106,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ config }) => {
                   >
                     <MessageCircle size={14} />
                     <span>Iniciar chat directo de WhatsApp</span>
+                  </a>
+                  <a
+                    href={getWhatsAppLink(WHATSAPP_EXTRA.numero, 'Hola Shery Automotores, me gustaría hacer una consulta.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-emerald-600 font-bold hover:underline mt-1"
+                  >
+                    <MessageCircle size={14} />
+                    <span>WhatsApp {WHATSAPP_EXTRA.etiqueta}</span>
                   </a>
                 </div>
               </div>

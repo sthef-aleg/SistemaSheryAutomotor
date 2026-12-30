@@ -30,6 +30,7 @@ import {
 } from './services/db';
 import { can } from './services/permissions';
 import { getWhatsAppLink } from './utils/formatters';
+import { WHATSAPP_EXTRA } from './data/sucursales';
 
 import { initialCompanyConfig } from './data/mockData';
 
@@ -69,7 +70,8 @@ import {
   Sparkles,
   PhoneCall,
   CheckCircle2,
-  X
+  X,
+  Ship
 } from 'lucide-react';
 
 interface AppProps {
@@ -172,6 +174,12 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       v => v.published && (v.status === 'disponible' || (v.status === 'vendido' && v.showWhenSold !== false))
     );
   }, [vehicles]);
+
+  // Autos en camino: comprados e importándose, en su propia sección.
+  const onTheWayStock = useMemo(
+    () => vehicles.filter(v => v.published && v.status === 'en_camino').sort((a, b) => (b.year || 0) - (a.year || 0)),
+    [vehicles]
+  );
 
   const filteredStock = useMemo(() => {
     return availablePublicStock.filter(v => {
@@ -510,6 +518,56 @@ export default function App({ mode, profile, onLogout }: AppProps) {
         )}
       </section>
 
+      {/* 4b. Section: Autos en camino */}
+      <section id="seccion-encamino" className="pb-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-1.5 h-8 bg-sky-500 rounded-full" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Autos en camino
+          </h2>
+        </div>
+        <p className="text-xs sm:text-sm text-slate-600 mb-8">
+          Unidades ya compradas que están llegando de Corea del Sur, Japón y Chile. Reservá la tuya antes de que llegue.
+        </p>
+
+        {onTheWayStock.length === 0 ? (
+          <div className="bg-[#FFFFFF] border border-slate-200 rounded-3xl p-10 text-center space-y-3">
+            <Ship size={40} className="mx-auto text-slate-400" />
+            <h3 className="text-base font-bold text-slate-900">Pronto llegan nuevas unidades</h3>
+            <p className="text-xs text-slate-600 max-w-md mx-auto">
+              Consultanos por WhatsApp qué autos están en camino o pedí el tuyo por encargo.
+            </p>
+            <div className="flex justify-center gap-3 pt-1">
+              <a
+                href={getWhatsAppLink(config.whatsapp, 'Hola Shery Automotores, quisiera saber qué autos tienen en camino.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold py-2.5 px-5 rounded-full"
+              >
+                Consultar por WhatsApp
+              </a>
+              <button
+                onClick={() => handleScrollTo('importacion')}
+                className="bg-amber-400 hover:bg-amber-300 text-black text-xs font-bold py-2.5 px-5 rounded-full"
+              >
+                Pedir por encargo
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {onTheWayStock.map(vehicle => (
+              <VehicleCard
+                key={vehicle.id}
+                vehicle={vehicle}
+                onSelect={setSelectedVehicle}
+                whatsappNumber={config.whatsapp}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* 5. Benefits Trust Strip matching reference bottom */}
       <TrustStrip whatsappNumber={config.whatsapp} />
 
@@ -562,6 +620,14 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs transition-colors"
               >
                 <span>Chatear por WhatsApp</span>
+              </a>
+              <a
+                href={getWhatsAppLink(WHATSAPP_EXTRA.numero, 'Hola Shery Automotores, quisiera recibir asesoramiento comercial.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs transition-colors"
+              >
+                <span>WhatsApp {WHATSAPP_EXTRA.etiqueta}</span>
               </a>
               <button
                 onClick={() => {

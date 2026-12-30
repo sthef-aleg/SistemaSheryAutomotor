@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Car, Users, Mail, Compass, Sparkles, MessageCircle } from 'lucide-react';
+import { Phone, Car, Users, Mail, Compass, Sparkles, MessageCircle, Ship } from 'lucide-react';
 import { getWhatsAppLink, whatsappLabel } from '../../utils/formatters';
 
 interface NavbarProps {
@@ -42,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav className="hidden lg:flex items-center bg-[#FFFFFF] p-1.5 rounded-full border border-slate-200 shadow-inner">
           <button
             onClick={() => onNavigate('inicio')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
               activeSection === 'inicio'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -53,49 +53,61 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => onNavigate('stock')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
               activeSection === 'stock'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <Car size={14} />
+            <Car size={14} className="hidden 2xl:block" />
             <span>Nuestro Stock</span>
           </button>
 
           <button
+            onClick={() => onNavigate('encamino')}
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
+              activeSection === 'encamino'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            <Ship size={14} className="hidden 2xl:block" />
+            <span>Autos en camino</span>
+          </button>
+
+          <button
             onClick={() => onNavigate('importacion')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
               activeSection === 'importacion'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <Compass size={14} />
+            <Compass size={14} className="hidden 2xl:block" />
             <span>Importación por Pedido</span>
           </button>
 
           <button
             onClick={() => onNavigate('nosotros')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
               activeSection === 'nosotros'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <Users size={14} />
+            <Users size={14} className="hidden 2xl:block" />
             <span>Nosotros</span>
           </button>
 
           <button
             onClick={() => onNavigate('contacto')}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-xs font-semibold transition-all ${
               activeSection === 'contacto'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <Mail size={14} />
+            <Mail size={14} className="hidden 2xl:block" />
             <span>Contacto</span>
           </button>
         </nav>
@@ -106,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={getWhatsAppLink(whatsappNumber, 'Hola Shery Automotores, me gustaría consultar por los vehículos disponibles.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 border border-slate-300 bg-[#FFFFFF] hover:bg-slate-100 text-slate-800 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
+            className="hidden sm:flex lg:hidden xl:flex items-center gap-2 border border-slate-300 bg-[#FFFFFF] hover:bg-slate-100 text-slate-800 px-3.5 py-2 rounded-full text-xs font-medium transition-all"
           >
             <MessageCircle size={15} className="text-emerald-600" />
             <span className="font-mono">{whatsappLabel(whatsappNumber)}</span>

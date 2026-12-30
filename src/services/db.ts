@@ -685,7 +685,7 @@ export async function createImportRequest(req: Partial<ImportRequest>): Promise<
     desiredColor: req.desiredColor || '',
     desiredKm: req.desiredKm || '',
     budgetGs: req.budgetGs || 0,
-    preferredCountry: req.preferredCountry || 'Estados Unidos',
+    preferredCountry: req.preferredCountry || 'Sin preferencia',
     comments: req.comments || '',
     referencePhoto: req.referencePhoto || '',
     assignedSellerId: req.assignedSellerId || '',

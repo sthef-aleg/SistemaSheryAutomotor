@@ -22,10 +22,13 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
   const isAvailable = vehicle.status === 'disponible';
   const isReserved = vehicle.status === 'reservado';
   const isSold = vehicle.status === 'vendido';
+  const isOnTheWay = vehicle.status === 'en_camino';
 
   const waMessage = isSold
     ? `Hola Shery Automotores, vi que vendieron el ${vehicle.make} ${vehicle.model} ${vehicle.year}. ¿Pueden conseguirme uno similar?`
-    : `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en el showroom?`;
+    : isOnTheWay
+    ? `Hola Shery Automotores, me interesa el ${vehicle.make} ${vehicle.model} ${vehicle.year} que está en camino (${formatGs(vehicle.priceGs)}). ¿Cuándo llega y cómo puedo reservarlo?`
+    : `Hola Shery Automotores, me interesa consultar por el vehículo disponible: ${vehicle.make} ${vehicle.model} ${vehicle.year} (${formatGs(vehicle.priceGs)}). ¿Sigue disponible para ver en la playa de autos?`;
 
   return (
     <div className="bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-slate-200 hover:border-slate-300 rounded-2xl p-2 sm:p-3.5 transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-2xl hover:shadow-slate-300/60">
@@ -57,6 +60,11 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
                 <span>✓</span> Disponible
               </span>
             )}
+            {isOnTheWay && (
+              <span className="inline-flex items-center gap-1.5 bg-sky-500/90 backdrop-blur-sm text-white font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
+                En camino
+              </span>
+            )}
             {isReserved && (
               <span className="inline-flex items-center gap-1.5 bg-amber-500/90 backdrop-blur-sm text-black font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 Reservado
@@ -67,7 +75,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
                 Vendido
               </span>
             )}
-            {!isAvailable && !isReserved && !isSold && (
+            {!isAvailable && !isReserved && !isSold && !isOnTheWay && (
               <span className="inline-flex items-center gap-1.5 bg-neutral-700/90 text-white font-medium text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full shadow-md">
                 {vehicle.status}
               </span>

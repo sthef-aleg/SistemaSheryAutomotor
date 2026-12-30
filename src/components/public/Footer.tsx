@@ -1,5 +1,6 @@
 import React from 'react';
 import { CompanyConfig } from '../../types';
+import { SUCURSALES } from '../../data/sucursales';
 
 interface FooterProps {
   config: CompanyConfig;
@@ -28,6 +29,9 @@ export const Footer: React.FC<FooterProps> = ({ config, onNavigate }) => {
           </button>
           <button onClick={() => onNavigate('stock')} className="hover:text-amber-600 transition-colors">
             Nuestro Stock
+          </button>
+          <button onClick={() => onNavigate('encamino')} className="hover:text-amber-600 transition-colors">
+            Autos en camino
           </button>
           <button onClick={() => onNavigate('importacion')} className="hover:text-amber-600 transition-colors">
             Importación por Pedido
@@ -88,7 +92,13 @@ export const Footer: React.FC<FooterProps> = ({ config, onNavigate }) => {
         {/* Legal & Location Notice */}
         <div className="text-[11px] text-slate-500 space-y-1">
           <p>© {new Date().getFullYear()} SHERY AUTOMOTORES S.A. Todos los derechos reservados.</p>
-          <p>{config.address} · {config.city}</p>
+          {SUCURSALES.map(s => (
+            <p key={s.nombre}>
+              <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-600 transition-colors">
+                {s.nombre}: {s.direccion} · {s.ciudad}
+              </a>
+            </p>
+          ))}
           <p className="pt-2">
             Desarrollado por{' '}
             <a

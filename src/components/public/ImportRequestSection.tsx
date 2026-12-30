@@ -14,7 +14,7 @@ export const ImportRequestSection: React.FC = () => {
     desiredColor: '',
     desiredKm: 'Menos de 40.000 km',
     budgetGs: 120000000,
-    preferredCountry: 'Estados Unidos (Miami / Florida)',
+    preferredCountry: 'Corea del Sur (Seúl / Busan)',
     comments: ''
   });
 
@@ -82,15 +82,14 @@ export const ImportRequestSection: React.FC = () => {
                 <Globe size={18} className="text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900">Importación Multiorigen</h4>
-                  <p className="text-[11px] text-slate-600">Estados Unidos, Japón, Corea del Sur, Alemania o Chile.</p>
+                  <p className="text-[11px] text-slate-600">Corea del Sur, Japón y Chile.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 bg-[#F1F4F9] p-3.5 rounded-2xl border border-slate-200">
                 <ShieldCheck size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900">Inspección Mecánica Previa en Origen</h4>
-                  <p className="text-[11px] text-slate-600">Revisión técnica de chasis, motor, transmisión e historial de colisiones.</p>
+                  <h4 className="text-xs font-bold text-slate-900">Inspección Mecánica y Revisión Técnica</h4>
                 </div>
               </div>
 
@@ -137,7 +136,7 @@ export const ImportRequestSection: React.FC = () => {
                         desiredColor: '',
                         desiredKm: 'Menos de 40.000 km',
                         budgetGs: 120000000,
-                        preferredCountry: 'Estados Unidos (Miami / Florida)',
+                        preferredCountry: 'Corea del Sur (Seúl / Busan)',
                         comments: ''
                       });
                     }}
@@ -314,10 +313,8 @@ export const ImportRequestSection: React.FC = () => {
                         onChange={e => setFormData({ ...formData, preferredCountry: e.target.value })}
                         className="w-full bg-[#F1F4F9] text-slate-900 text-xs py-2.5 px-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-400"
                       >
-                        <option value="Estados Unidos (Miami / Florida)">Estados Unidos (Miami / Florida)</option>
-                        <option value="Japón (Subastas oficiales)">Japón (Subastas oficiales)</option>
                         <option value="Corea del Sur (Seúl / Busan)">Corea del Sur (Seúl / Busan)</option>
-                        <option value="Alemania / Europa">Alemania / Europa</option>
+                        <option value="Japón (Subastas oficiales)">Japón (Subastas oficiales)</option>
                         <option value="Chile (Zona Franca Iquique)">Chile (Zona Franca Iquique)</option>
                         <option value="Sin preferencia / Lo que convenga">Sin preferencia / Lo que convenga</option>
                       </select>

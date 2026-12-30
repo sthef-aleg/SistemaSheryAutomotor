@@ -222,6 +222,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
           >
             <option value="all">Todos los estados</option>
             <option value="disponible">Disponibles</option>
+            <option value="en_camino">En camino</option>
             <option value="reservado">Reservados</option>
             <option value="vendido">Vendidos</option>
             <option value="en_preparacion">En preparación</option>
@@ -314,6 +315,8 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
                             v.status === 'disponible'
                               ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                              : v.status === 'en_camino'
+                              ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
                               : v.status === 'reservado'
                               ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
                               : v.status === 'vendido'
@@ -544,7 +547,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                   </label>
                   <input
                     type="text"
-                    value={editingVehicle.location || 'Showroom Central - Asunción'}
+                    value={editingVehicle.location || 'Playa de Autos - Fernando de la Mora'}
                     onChange={e => setEditingVehicle({ ...editingVehicle, location: e.target.value })}
                     className="w-full bg-[#2B3954] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
                   />
@@ -563,6 +566,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({
                     className="w-full bg-[#243147] text-white text-xs py-2.5 px-3 rounded-xl border border-neutral-700 focus:outline-none font-bold capitalize"
                   >
                     <option value="disponible">Disponible (Visible en catálogo)</option>
+                    <option value="en_camino">En camino (Visible en "Autos en camino")</option>
                     <option value="reservado">Reservado (Oculto de disponibles)</option>
                     <option value="vendido">Vendido</option>
                     <option value="en_preparacion">En preparación (Taller / Aduana)</option>

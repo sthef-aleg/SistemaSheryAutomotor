@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) =
             </h1>
 
             <p className="text-slate-700 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 max-w-xl font-normal">
-              Autos importados seleccionados · Calidad garantizada · La mejor atención personalizada de Asunción.
+              Autos importados seleccionados · Calidad garantizada · La mejor atención personalizada en Fernando de la Mora y Ciudad del Este.
             </p>
 
             {/* CTAs */}
@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) =
             </div>
           </div>
 
-          {/* Right Showroom Car Hero Display */}
+          {/* Right Car Hero Display */}
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-gradient-to-br from-slate-100 to-[#F4F6FA] group">
               <img
@@ -89,7 +89,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreStock, onRequestImport }) =
                     SA
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white leading-tight">Showroom Oficial Shery</p>
+                    <p className="text-xs font-bold text-white leading-tight">Playa de Autos Shery</p>
                     <p className="text-[11px] text-neutral-300">Vehículos en exhibición listos para entrega</p>
                   </div>
                 </div>

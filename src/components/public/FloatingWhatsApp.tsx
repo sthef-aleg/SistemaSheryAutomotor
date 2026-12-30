@@ -13,7 +13,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
   const defaultOptions = [
     'Hola, me gustaría consultar por los vehículos en stock.',
     'Quiero solicitar una cotización de importación por encargo.',
-    'Quisiera agendar una visita en el showroom de Asunción.'
+    'Quisiera agendar una visita en la playa de autos.'
   ];
 
   const handleSend = (text: string) => {

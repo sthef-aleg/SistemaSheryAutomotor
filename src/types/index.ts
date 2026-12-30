@@ -1,4 +1,5 @@
-export type VehicleStatus = 'disponible' | 'reservado' | 'vendido' | 'en_preparacion' | 'no_disponible';
+// en_camino = comprado e importándose: se muestra en la web en "Autos en camino".
+export type VehicleStatus = 'disponible' | 'en_camino' | 'reservado' | 'vendido' | 'en_preparacion' | 'no_disponible';
 export type FuelType = 'Nafta' | 'Diésel' | 'Híbrido' | 'Flex' | 'Eléctrico';
 export type TransmissionType = 'Automático' | 'Mecánico' | 'Secuencial';
 
