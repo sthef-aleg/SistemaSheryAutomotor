@@ -21,6 +21,7 @@ if (isAdmin) {
   add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
   add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
   add('meta', { name: 'apple-mobile-web-app-title', content: 'Shery Sistema' });
+  document.querySelector('meta[name="robots"]')?.remove();
   add('meta', { name: 'robots', content: 'noindex' });
 
   if ('serviceWorker' in navigator && import.meta.env.PROD) {

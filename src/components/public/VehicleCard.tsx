@@ -37,7 +37,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
         <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-2 sm:mb-3.5">
           <img
             src={primaryImage}
-            alt={`${vehicle.make} ${vehicle.model} ${vehicle.year}`}
+            alt={`${vehicle.make} ${vehicle.model} ${vehicle.year} importado en venta - Shery Automotores Paraguay`}
             className={`w-full h-full object-cover object-center transform transition-transform duration-500 group-hover:scale-105 ${isSold ? 'grayscale-[60%] opacity-80' : ''}`}
             loading="lazy"
           />
