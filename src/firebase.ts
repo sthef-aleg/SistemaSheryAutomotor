@@ -18,8 +18,15 @@ if (!firebaseConfigured) {
 
 // Sin .env se inicializa con valores de relleno para que la app muestre el aviso
 // de configuración en lugar de romperse al cargar.
+// La web pública y el sistema (/admin) usan cachés separadas. Con la caché compartida entre
+// pestañas, una sola hace las consultas de todas: si era la web pública (sin sesión), el
+// servidor rechazaba las lecturas del sistema y aparecía "Sin acceso".
+// El sistema conserva el nombre por defecto para no cerrar las sesiones ya iniciadas.
+const isAdmin = window.location.pathname.startsWith('/admin');
+
 export const app = initializeApp(
-  firebaseConfigured ? firebaseConfig : { ...firebaseConfig, apiKey: 'sin-configurar', projectId: 'sin-configurar', appId: 'sin-configurar' }
+  firebaseConfigured ? firebaseConfig : { ...firebaseConfig, apiKey: 'sin-configurar', projectId: 'sin-configurar', appId: 'sin-configurar' },
+  isAdmin ? undefined : 'web-publica'
 );
 
 // Caché local persistente: el sistema sigue mostrando datos sin conexión
