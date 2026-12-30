@@ -11,6 +11,7 @@ import {
   resetPassword,
   isSystemInitialized,
   setupFirstAdmin,
+  isOwnerAccount,
   authErrorMessage
 } from '../../services/auth';
 import { setAuditUser } from '../../services/db';
@@ -42,6 +43,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
         setState({ kind: 'signed-out', initialized });
         return;
       }
+      // Solo el correo propietario es superadministrador; otro SUPERADMIN entra como Gerente
+      // (igual que en firestore.rules).
+      const owner = await isOwnerAccount();
       // El perfil se escucha en vivo: si el superadmin cambia el rol o desactiva
       // la cuenta, se aplica sin recargar.
       unsubProfile = onSnapshot(
@@ -51,7 +55,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
             setState({ kind: 'no-access', user, reason: 'Tu cuenta no tiene un perfil asignado en el sistema.' });
             return;
           }
-          const profile = { uid: user.uid, ...snap.data() } as UserProfile;
+          const stored = { uid: user.uid, ...snap.data() } as UserProfile;
+          const profile: UserProfile =
+            stored.role === 'SUPERADMIN' && !owner ? { ...stored, role: 'GERENTE' } : stored;
           if (!profile.active) {
             setState({ kind: 'no-access', user, reason: 'Tu cuenta está desactivada. Consulta con el administrador.' });
             return;

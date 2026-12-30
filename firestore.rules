@@ -10,7 +10,28 @@ service cloud.firestore {
     function profilePath() { return /databases/$(database)/documents/usuarios/$(request.auth.uid); }
     function profile() { return get(profilePath()).data; }
     function isStaff() { return signedIn() && exists(profilePath()) && profile().active == true; }
-    function hasRole(roles) { return isStaff() && profile().role in roles; }
+    // Superadministrador bloqueado a un solo correo: el del documento sistema/propietario
+    // (se crea a mano en la Consola de Firebase; el correo no se guarda en el código).
+    // Cualquier otra cuenta con rol SUPERADMIN funciona como GERENTE.
+    function ownerPath() { return /databases/$(database)/documents/sistema/propietario; }
+    function ownerEmail() { return get(ownerPath()).data.email; }
+    function isOwner() {
+      return signedIn() && exists(ownerPath())
+        && request.auth.token.email != null && request.auth.token.email.lower() == ownerEmail();
+    }
+    function hasRole(roles) {
+      return isStaff() && (
+        (profile().role != 'SUPERADMIN' && profile().role in roles)
+        || (profile().role == 'SUPERADMIN' && isOwner() && 'SUPERADMIN' in roles)
+        || (profile().role == 'SUPERADMIN' && !isOwner() && 'GERENTE' in roles)
+      );
+    }
+    // Un perfil solo puede quedar como SUPERADMIN si es el del correo propietario.
+    function superadminAllowed() {
+      return request.resource.data.role != 'SUPERADMIN'
+        || (exists(ownerPath()) && request.resource.data.email is string
+            && request.resource.data.email.lower() == ownerEmail());
+    }
 
     function managers()   { return ['SUPERADMIN', 'GERENTE']; }
     function operations() { return ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR']; }
@@ -29,6 +50,13 @@ service cloud.firestore {
 
     // ---------- Arranque del sistema ----------
     // Solo indica si ya existe el primer superadmin; no tiene datos sensibles.
+    // Correo propietario: solo lo lee esa misma cuenta; se edita solo desde la Consola.
+    match /sistema/propietario {
+      allow read: if signedIn() && request.auth.token.email != null
+        && request.auth.token.email.lower() == resource.data.email;
+      allow write: if false;
+    }
+
     match /sistema/estado {
       allow read: if true;
       allow create: if signedIn()
@@ -40,15 +68,16 @@ service cloud.firestore {
     match /usuarios/{uid} {
       allow read: if (signedIn() && request.auth.uid == uid) || hasRole(['SUPERADMIN']);
       // Alta normal: la hace el superadmin desde el módulo Usuarios.
-      allow create: if hasRole(['SUPERADMIN'])
+      allow create: if (hasRole(['SUPERADMIN']) && superadminAllowed())
         // Primer arranque: el primer usuario se crea a sí mismo como superadmin,
         // solo mientras el sistema no está inicializado y en la misma operación.
         || (signedIn() && request.auth.uid == uid
             && request.resource.data.role == 'SUPERADMIN'
+            && superadminAllowed()
             && request.resource.data.active == true
             && !exists(/databases/$(database)/documents/sistema/estado)
             && getAfter(/databases/$(database)/documents/sistema/estado).data.inicializado == true);
-      allow update: if hasRole(['SUPERADMIN']) && request.auth.uid != uid
+      allow update: if hasRole(['SUPERADMIN']) && request.auth.uid != uid && superadminAllowed()
         || (hasRole(['SUPERADMIN']) && request.auth.uid == uid && changedOnly(['displayName']));
       allow delete: if false;
     }

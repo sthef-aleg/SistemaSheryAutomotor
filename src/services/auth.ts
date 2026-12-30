@@ -33,6 +33,20 @@ export async function getProfile(uid: string): Promise<UserProfile | null> {
   return snap.exists() ? ({ uid, ...snap.data() } as UserProfile) : null;
 }
 
+/**
+ * true si la cuenta con sesión es la del correo propietario (sistema/propietario).
+ * Las reglas solo dejan leer ese documento a esa misma cuenta: para las demás falla.
+ */
+export async function isOwnerAccount(): Promise<boolean> {
+  try {
+    const snap = await getDoc(doc(db, 'sistema', 'propietario'));
+    const email = auth.currentUser?.email?.toLowerCase();
+    return snap.exists() && !!email && snap.data().email === email;
+  } catch {
+    return false;
+  }
+}
+
 /** true cuando ya existe el primer superadministrador. */
 export async function isSystemInitialized(): Promise<boolean> {
   const snap = await getDoc(SYSTEM_STATE);

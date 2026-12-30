@@ -16,6 +16,8 @@ interface UsersModuleProps {
 }
 
 const ROLES: UserRole[] = ['SUPERADMIN', 'GERENTE', 'ADMINISTRADOR', 'VENDEDOR', 'MARKETING'];
+// El rol Superadministrador está reservado al correo propietario: no se asigna desde aquí.
+const ASSIGNABLE: UserRole[] = ROLES.filter(r => r !== 'SUPERADMIN');
 const input =
   'w-full bg-[#283550] border border-neutral-700 focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-white outline-none';
 
@@ -98,7 +100,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
           <input className={input} type="text" autoComplete="off" placeholder="Contraseña inicial (mín. 8)" value={form.password}
             onChange={e => setForm({ ...form, password: e.target.value })} required />
           <select className={input} value={form.role} onChange={e => setForm({ ...form, role: e.target.value as UserRole })}>
-            {ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+            {ASSIGNABLE.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </select>
           {form.role === 'VENDEDOR' && (
             <select className={input} value={form.sellerId} onChange={e => setForm({ ...form, sellerId: e.target.value })}>
@@ -132,7 +134,7 @@ export const UsersModule: React.FC<UsersModuleProps> = ({ currentUser, sellers }
                   </div>
                   <select className={input + ' sm:w-48'} value={u.role} disabled={isMe}
                     onChange={e => change(u, { role: e.target.value as UserRole })}>
-                    {ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+                    {(u.role === 'SUPERADMIN' ? ROLES : ASSIGNABLE).map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                   </select>
                   <div className="flex gap-2">
                     <button onClick={() => sendReset(u)} title="Enviar enlace para cambiar contraseña"
