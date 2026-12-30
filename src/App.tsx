@@ -29,8 +29,8 @@ import {
   getPublicVehicles
 } from './services/db';
 import { can } from './services/permissions';
-import { getWhatsAppLink } from './utils/formatters';
-import { WHATSAPP_EXTRA } from './data/sucursales';
+import { getWhatsAppLink, isWhatsAppUrl } from './utils/formatters';
+import { WHATSAPP_EXTRA, WHATSAPP_NUMEROS } from './data/sucursales';
 
 import { initialCompanyConfig } from './data/mockData';
 
@@ -174,6 +174,18 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       v => v.published && (v.status === 'disponible' || (v.status === 'vendido' && v.showWhenSold !== false))
     );
   }, [vehicles]);
+
+  // Los enlaces de WhatsApp Business (wa.me/message/...) no aceptan texto precargado:
+  // los botones que mandan un mensaje armado usan un número.
+  const messageNumber = isWhatsAppUrl(config.whatsapp) ? WHATSAPP_EXTRA.numero : config.whatsapp;
+  const messageNumbers = useMemo(() => {
+    const list = [...WHATSAPP_NUMEROS];
+    const ultimos9 = (n: string) => n.replace(/\D/g, '').slice(-9);
+    if (!isWhatsAppUrl(config.whatsapp) && !list.some(n => ultimos9(n.numero) === ultimos9(config.whatsapp))) {
+      list.unshift({ numero: config.whatsapp, etiqueta: config.whatsapp });
+    }
+    return list;
+  }, [config.whatsapp]);
 
   // Autos en camino: comprados e importándose, en su propia sección.
   const onTheWayStock = useMemo(
@@ -476,7 +488,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 key={vehicle.id}
                 vehicle={vehicle}
                 onSelect={setSelectedVehicle}
-                whatsappNumber={config.whatsapp}
+                whatsappNumber={messageNumber}
               />
             ))}
           </div>
@@ -539,7 +551,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
             </p>
             <div className="flex justify-center gap-3 pt-1">
               <a
-                href={getWhatsAppLink(config.whatsapp, 'Hola Shery Automotores, quisiera saber qué autos tienen en camino.')}
+                href={getWhatsAppLink(messageNumber, 'Hola Shery Automotores, quisiera saber qué autos tienen en camino.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold py-2.5 px-5 rounded-full"
@@ -561,7 +573,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
                 key={vehicle.id}
                 vehicle={vehicle}
                 onSelect={setSelectedVehicle}
-                whatsappNumber={config.whatsapp}
+                whatsappNumber={messageNumber}
               />
             ))}
           </div>
@@ -569,7 +581,7 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       </section>
 
       {/* 5. Benefits Trust Strip matching reference bottom */}
-      <TrustStrip whatsappNumber={config.whatsapp} />
+      <TrustStrip whatsappNumber={messageNumber} />
 
       {/* 6. Section: Importación por Pedido */}
       <ImportRequestSection />
@@ -587,13 +599,13 @@ export default function App({ mode, profile, onLogout }: AppProps) {
       />
 
       {/* 10. Floating WhatsApp Button */}
-      <FloatingWhatsApp whatsappNumber={config.whatsapp} />
+      <FloatingWhatsApp numbers={messageNumbers} />
 
       {/* 11. Vehicle Full Details Modal */}
       <VehicleDetailModal
         vehicle={selectedVehicle}
         onClose={() => setSelectedVehicle(null)}
-        whatsappNumber={config.whatsapp}
+        whatsappNumber={messageNumber}
       />
 
       {/* 12. Quick Consultation Modal */}

@@ -2,13 +2,21 @@ import React, { useState } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 import { getWhatsAppLink } from '../../utils/formatters';
 
-interface FloatingWhatsAppProps {
-  whatsappNumber: string;
+interface WhatsAppNumber {
+  numero: string;
+  etiqueta: string;
 }
 
-export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumber }) => {
+interface FloatingWhatsAppProps {
+  // Números que aceptan el mensaje ya escrito. Con más de uno, el visitante elige.
+  numbers: WhatsAppNumber[];
+}
+
+export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ numbers }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [customText, setCustomText] = useState('');
+  const [selected, setSelected] = useState(0);
+  const target = numbers[Math.min(selected, numbers.length - 1)];
 
   const defaultOptions = [
     'Hola, me gustaría consultar por los vehículos en stock.',
@@ -17,7 +25,8 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
   ];
 
   const handleSend = (text: string) => {
-    const link = getWhatsAppLink(whatsappNumber, text);
+    if (!target) return;
+    const link = getWhatsAppLink(target.numero, text);
     window.open(link, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
     setCustomText('');
@@ -49,6 +58,33 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
               <X size={16} />
             </button>
           </div>
+
+          {/* Número de destino */}
+          {numbers.length > 1 ? (
+            <div className="pt-3">
+              <p className="text-[11px] text-slate-600 font-medium mb-1.5">Escribir al número:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {numbers.map((n, i) => (
+                  <button
+                    key={n.numero}
+                    type="button"
+                    onClick={() => setSelected(i)}
+                    className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-colors ${
+                      i === selected
+                        ? 'bg-emerald-500 text-black border-emerald-500'
+                        : 'bg-[#F4F6FA] text-slate-700 border-slate-300 hover:border-emerald-400'
+                    }`}
+                  >
+                    {n.etiqueta}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : target ? (
+            <p className="pt-3 text-[11px] text-slate-600">
+              Te respondemos al WhatsApp <strong className="text-slate-900">{target.etiqueta}</strong>
+            </p>
+          ) : null}
 
           {/* Quick choices */}
           <div className="py-3 space-y-1.5">
