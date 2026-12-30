@@ -27,7 +27,10 @@ export const SUCURSALES: Sucursal[] = [
 
 // Números de WhatsApp que reciben los mensajes ya escritos de la web.
 // Para agregar otro, sumar una línea: el visitante podrá elegir a cuál escribir.
-export const WHATSAPP_NUMEROS = [{ numero: '595981385522', etiqueta: '0981 385 522' }];
+export const WHATSAPP_NUMEROS = [
+  { numero: '595981385522', etiqueta: '0981 385 522' },
+  { numero: '595981376919', etiqueta: '0981 376 919' }
+];
 
 // Número usado cuando el WhatsApp principal del sistema es un enlace de Business.
 export const WHATSAPP_EXTRA = WHATSAPP_NUMEROS[0];
